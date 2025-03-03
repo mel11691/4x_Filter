@@ -11,11 +11,11 @@ function Button:init(x, y, width, height, text, onClick)
     self.isHovering = false
 end
 
-function Button:update(dt)
-    self.isHovering = MouseX >= self.x and MouseX <= self.x + self.width and MouseY >= self.y and MouseY <= self.y + self.height
+function Button:update(dt, mouseX, mouseY)
+    self.isHovering = mouseX >= self.x and mouseX <= self.x + self.width and mouseY >= self.y and mouseY <= self.y + self.height
 
     if love.mouse.isDown(1) and self.isHovering then
-        self.onClick()
+        self.onClick() 
     end
 end
 

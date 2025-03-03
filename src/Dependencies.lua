@@ -14,6 +14,7 @@ require 'src/states/StartState'
 require 'src/Button'
 require 'src/Map'
 require 'src/Tile'
+require 'src/ToolTip'
 
 gFonts = {
     ['small'] = love.graphics.newFont('fonts/font.ttf', 8),

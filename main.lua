@@ -43,9 +43,6 @@ function love.keyboard.wasPressed(key)
 end
 
 function love.update(dt)
-    --Global for mouse position
-    MouseX, MouseY = love.mouse.getPosition()
-
     gStateMachine:update(dt)
 
     love.keyboard.keysPressed = {}
@@ -53,5 +50,4 @@ end
 
 function love.draw()
     gStateMachine:render()
-    --local x, y = love.mouse.getPosition()
 end
