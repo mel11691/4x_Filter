@@ -1,0 +1,34 @@
+Button = Class{}
+
+function Button:init(x, y, width, height, text, onClick)
+    self.x = x
+    self.y = y
+    self.width = width
+    self.height = height
+    self.text = text
+    self.onClick = onClick
+
+    self.isHovering = false
+end
+
+function Button:update(dt)
+    self.isHovering = MouseX >= self.x and MouseX <= self.x + self.width and MouseY >= self.y and MouseY <= self.y + self.height
+
+    if love.mouse.isDown(1) and self.isHovering then
+        self.onClick()
+    end
+end
+
+function Button:render()
+    if self.isHovering then
+        love.graphics.setColor(0.5, 0.5, 0.5, 1)
+    else
+        love.graphics.setColor(1, 1, 1, 1)
+    end
+
+    love.graphics.rectangle('fill', self.x, self.y, self.width, self.height)
+
+    love.graphics.setFont(gFonts['medium'])
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.printf(self.text, self.x, self.y + (self.height / 2) - (gFonts['medium']:getHeight() / 2), self.width, 'center')
+end
