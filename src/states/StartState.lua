@@ -7,14 +7,16 @@ function StartState:init()
 end
 
 function StartState:update(dt)
-    if love.keyboard.wasPressed('escape') then
-        love.event.quit()
-    end
-
     local mouseX, mouseY = love.mouse.getPosition()
     self.button:update(dt, mouseX, mouseY)
+end
 
-    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') then
+function StartState:mousepressed(x, y, button)
+    self.button:mousepressed(x, y, button)
+end
+
+function StartState:keypressed(key)
+    if key == 'enter' or key == 'return' then
         gStateMachine:change('play')
     end
 end

@@ -13,9 +13,11 @@ end
 
 function Button:update(dt, mouseX, mouseY)
     self.isHovering = mouseX >= self.x and mouseX <= self.x + self.width and mouseY >= self.y and mouseY <= self.y + self.height
+end
 
-    if love.mouse.isDown(1) and self.isHovering then
-        self.onClick() 
+function Button:mousepressed(x, y, button)
+    if self.isHovering and button == 1 then
+        self.onClick()
     end
 end
 

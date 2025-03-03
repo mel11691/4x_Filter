@@ -21,8 +21,6 @@ function love.load()
         ['play'] = function() return PlayState() end
     }
     gStateMachine:change('start')
-
-    love.keyboard.keysPressed = {}
 end
 
 function love.resize(w, h)
@@ -30,22 +28,27 @@ function love.resize(w, h)
     WindowHeight = h
 end
 
+function love.update(dt)
+    gStateMachine:update(dt)
+
+    love.keyboard.keysPressed = {}
+end
+
+-- Forward input to the active state
+function love.mousepressed(x, y, button)
+    gStateMachine:mousepressed(x, y, button)
+end
+
+function love.textinput(t)
+    gStateMachine:textinput(t)
+end
+
 function love.keypressed(key)
     if key == 'escape' then
         love.event.quit()
     end
 
-    love.keyboard.keysPressed[key] = true
-end
-
-function love.keyboard.wasPressed(key)
-    return love.keyboard.keysPressed[key]
-end
-
-function love.update(dt)
-    gStateMachine:update(dt)
-
-    love.keyboard.keysPressed = {}
+    gStateMachine:keypressed(key)
 end
 
 function love.draw()
