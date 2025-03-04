@@ -17,6 +17,7 @@ require 'src/Tile'
 require 'src/ToolTip'
 require 'src/InputBox'
 require 'src/SideBar'
+require 'src/Slider'
 
 gFonts = {
     ['small'] = love.graphics.newFont('fonts/font.ttf', 8),

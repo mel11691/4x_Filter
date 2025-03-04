@@ -39,6 +39,10 @@ function love.mousepressed(x, y, button)
     gStateMachine:mousepressed(x, y, button)
 end
 
+function love.mousereleased(x, y, button)
+    gStateMachine:mousereleased(x, y, button)
+end
+
 function love.textinput(t)
     gStateMachine:textinput(t)
 end

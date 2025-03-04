@@ -22,6 +22,8 @@ function PlayState:update(dt)
 
     self.map:update(dt, self.mouseX, self.mouseY)
     self:updateCamera(dt)
+
+    self.sideBar:update(dt, mouseX, mouseY)
 end
 
 function PlayState:updateCamera(dt)
@@ -40,6 +42,10 @@ end
 
 function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
+end
+
+function PlayState:mousereleased(x, y, button)
+    self.sideBar:mousereleased(x, y, button)
 end
 
 function PlayState:keypressed(key)
