@@ -1,9 +1,10 @@
 Map = Class{}
 
-function Map:init()
+function Map:init(sideBar)
     self.tiles = {}
     self.width = MAP_WIDTH
     self.height = MAP_HEIGHT
+    self.sideBar = sideBar
     self:createTiles()
 end
 
@@ -45,6 +46,27 @@ end
 function Map:update(dt, mouseX, mouseY)
     local mouseX = mouseX
     local mouseY = mouseY
+    
+    local lowerInput = self.sideBar.lowerInput
+    local upperInput = self.sideBar.upperInput
+    for _, tile in pairs(self.tiles) do
+        if lowerInput and upperInput then
+            if tile.yang >= lowerInput and tile.yang <= upperInput then
+                tile.r = 0
+                tile.g = 1
+                tile.b = 0
+            else
+                tile.r = 1
+                tile.g = 1
+                tile.b = 1
+            end
+        else
+            tile.r = 1
+            tile.g = 1
+            tile.b = 1
+        end
+    end
+
     for _, tile in pairs(self.tiles) do
         tile:update(dt, mouseX, mouseY)
     end

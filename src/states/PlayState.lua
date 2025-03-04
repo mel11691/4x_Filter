@@ -1,11 +1,16 @@
 PlayState = Class{__includes = BaseState}
 
 function PlayState:init()
-    self.map = Map()
+    self.sideBar = SideBar()
+    self.map = Map(self.sideBar)
+
+    -- Assign sidebar inputs to map after both exist
+    self.map.upperInput = self.sideBar.upperInput
+    self.map.lowerInput = self.sideBar.lowerInput
+
+    -- put camera in center of map
     self.camX = MAP_WIDTH / 2 - WindowWidth / 2
     self.camY = MAP_HEIGHT / 2 - WindowHeight / 2
-    self.lowerInputBox = InputBox(WindowWidth - 250, WindowHeight / 3, 40, 24)
-    self.upperInputBox = InputBox(WindowWidth - 150, WindowHeight / 3, 40, 24)
 end
 
 function PlayState:update(dt)
@@ -34,18 +39,15 @@ function PlayState:updateCamera(dt)
 end
 
 function PlayState:mousepressed(x, y, button)
-    self.lowerInputBox:mousepressed(x, y, button)
-    self.upperInputBox:mousepressed(x, y, button)
+    self.sideBar:mousepressed(x, y, button)
 end
 
 function PlayState:keypressed(key)
-    self.lowerInputBox:keypressed(key)
-    self.upperInputBox:keypressed(key)
+    self.sideBar:keypressed(key)
 end
 
 function PlayState:textinput(t)
-    self.lowerInputBox:textinput(t)
-    self.upperInputBox:textinput(t)
+    self.sideBar:textinput(t)
 end
 
 function PlayState:render()
@@ -57,9 +59,6 @@ function PlayState:render()
     -- Reset camera
     love.graphics.origin()
 
-    self.lowerInputBox:render()
-    self.upperInputBox:render()
+    self.sideBar:render()
 
-    love.graphics.setColor(.5, .5, .5, .5)
-    love.graphics.rectangle('fill', WindowWidth - 300, 0, 300, WindowHeight)
 end
