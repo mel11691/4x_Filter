@@ -51,20 +51,24 @@ function Slider:keypressed(key)
     if key == "left" then
         if self.selected1 then
             self.value1 = math.max(self.minValue, self.value1 - 1)
+            -- upper input effects map, text effects input box
             self.sidebar.lowerInput = self.value1
             self.sidebar.lowerInputBox.text = tostring(self.value1)
         elseif self.selected2 then
             self.value2 = math.max(self.minValue, self.value2 - 1)
+            -- upper input effects map, text effects input box
             self.sidebar.upperInput = self.value2
             self.sidebar.upperInputBox.text = tostring(self.value2)
         end
     elseif key == "right" then
         if self.selected1 then
             self.value1 = math.min(self.maxValue, self.value1 + 1)
+            -- upper input effects map, text effects input box
             self.sidebar.lowerInput = self.value1
             self.sidebar.lowerInputBox.text = tostring(self.value1)
         elseif self.selected2 then
             self.value2 = math.min(self.maxValue, self.value2 + 1)
+            -- upper input effects map, text effects input box
             self.sidebar.upperInput = self.value2
             self.sidebar.upperInputBox.text = tostring(self.value2)
         end
@@ -88,10 +92,12 @@ function Slider:updateValue(mouseX, knob)
 
     if knob == 1 then
         self.value1 = math.min(value, self.value2)
+        -- upper input effects map, text effects input box
         self.sidebar.lowerInput = self.value1
         self.sidebar.lowerInputBox.text = tostring(self.value1)
     else
         self.value2 = math.max(value, self.value1)
+        -- upper input effects map, text effects input box
         self.sidebar.upperInput = self.value2
         self.sidebar.upperInputBox.text = tostring(self.value2)
     end

@@ -8,10 +8,10 @@ function SideBar:init()
 
     self.lowerInput = 0
     self.upperInput = 100
-    self.lowerInputBox = InputBox(WindowWidth - 250, WindowHeight / 3, 40, 24, self.lowerInput ,function(text)
+    self.lowerInputBox = InputBox(WindowWidth - 250, WindowHeight / 3, 40, 24, self.lowerInput, function(text)
         self.lowerInput = tonumber(text)
     end)
-    self.upperInputBox = InputBox(WindowWidth - 250, WindowHeight / 3 + 50, 40, 24, self.upperInput ,function(text)
+    self.upperInputBox = InputBox(WindowWidth - 250, WindowHeight / 3 + 50, 40, 24, self.upperInput, function(text)
         self.upperInput = tonumber(text)
     end)
 
@@ -21,7 +21,6 @@ end
 
 function SideBar:update(dt, mouseX, mouseY)
     self.slider:update(dt, mouseX, mouseY)
-    
 end
 
 function SideBar:mousepressed(x, y, button)
