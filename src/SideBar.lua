@@ -7,21 +7,21 @@ function SideBar:init()
     self.height = WindowHeight
 
     self.lowerInput = 0
-    self.upperInput = 0
-    self.lowerInputBox = InputBox(WindowWidth - 250, WindowHeight / 3, 40, 24, function(text)
+    self.upperInput = 100
+    self.lowerInputBox = InputBox(WindowWidth - 250, WindowHeight / 3, 40, 24, self.lowerInput ,function(text)
         self.lowerInput = tonumber(text)
     end)
-    self.upperInputBox = InputBox(WindowWidth - 250, WindowHeight / 3 + 50, 40, 24, function(text)
+    self.upperInputBox = InputBox(WindowWidth - 250, WindowHeight / 3 + 50, 40, 24, self.upperInput ,function(text)
         self.upperInput = tonumber(text)
     end)
 
-    self.slider = Slider(WindowWidth - 250, WindowHeight / 3 + 100, 60, 24, 0, 1, function(value)
-        self.lowerInput = value
-    end)
+    self.slider = Slider(WindowWidth - 250, WindowHeight / 3 + 100, 60, 24, 0, 100, self)
+
 end
 
 function SideBar:update(dt, mouseX, mouseY)
     self.slider:update(dt, mouseX, mouseY)
+    
 end
 
 function SideBar:mousepressed(x, y, button)

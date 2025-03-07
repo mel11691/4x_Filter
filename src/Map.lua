@@ -47,8 +47,8 @@ function Map:update(dt, mouseX, mouseY)
     local mouseX = mouseX
     local mouseY = mouseY
     
-    local lowerInput = self.sideBar.lowerInput
-    local upperInput = self.sideBar.upperInput
+    local lowerInput = self.sideBar.lowerInput / 100
+    local upperInput = self.sideBar.upperInput / 100
     for _, tile in pairs(self.tiles) do
         if lowerInput and upperInput then
             if tile.yang >= lowerInput and tile.yang <= upperInput then

@@ -1,11 +1,11 @@
 InputBox = Class{}
 
-function InputBox:init(x, y, width, height, onSubmit)
+function InputBox:init(x, y, width, height, value, onSubmit)
     self.x = x
     self.y = y
     self.width = width
     self.height = height
-    self.text = "0"
+    self.text = tostring(value)
     self.active = false
     self.offset = 0
     self.onSubmit = onSubmit or function(text) print(text) end
@@ -15,7 +15,6 @@ function InputBox:mousepressed(x, y, button)
     if button == 1 then
         self.active = x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height
     end
-    print(self.active)
 end
 
 function InputBox:keypressed(key)
