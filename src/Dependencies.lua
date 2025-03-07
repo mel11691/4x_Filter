@@ -19,6 +19,8 @@ require 'src/InputBox'
 require 'src/SideBar'
 require 'src/Slider'
 require 'src/Filter'
+require 'src/Dropdown'
+require 'src/ToggleButton'
 
 gFonts = {
     ['small'] = love.graphics.newFont('fonts/font.ttf', 8),

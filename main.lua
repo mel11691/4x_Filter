@@ -57,4 +57,10 @@ end
 
 function love.draw()
     gStateMachine:render()
+    displayFPS()
+end
+
+function displayFPS()
+    love.graphics.setColor(0, 0, 0, 1) -- set color to green
+    love.graphics.print("FPS: " .. tostring(love.timer.getFPS()), 10, 10)
 end

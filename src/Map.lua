@@ -6,6 +6,7 @@ function Map:init(sideBar)
     self.height = MAP_HEIGHT
     self.sideBar = sideBar
     self:createTiles()
+
 end
 
 function Map:createTiles()
@@ -44,11 +45,8 @@ function Map:createTiles()
 end
 
 function Map:update(dt, mouseX, mouseY)
-    local mouseX = mouseX
-    local mouseY = mouseY
-    
-    local lowerInput = self.sideBar.yangFilter.lowerInput / 100
-    local upperInput = self.sideBar.yangFilter.upperInput / 100
+    local lowerInput = self.sideBar.filter1.lowerInput / 100
+    local upperInput = self.sideBar.filter1.upperInput / 100
     for _, tile in pairs(self.tiles) do
         if lowerInput and upperInput then
             if tile.yang >= lowerInput and tile.yang <= upperInput then
@@ -72,8 +70,24 @@ function Map:update(dt, mouseX, mouseY)
     end
 end
 
-function Map:render()
-    for _, tile in pairs(self.tiles) do
-        tile:render()
+function Map:render(camX, camY)
+    -- Render only the tiles within the camera view
+    -- Calculate the visible range of tiles based on camera position and window size
+    local padding = TILE_SIZE * 2
+
+    local startX = math.max(0, math.floor((camX - padding) / TILE_SIZE))
+    local endX = math.min(self.width / TILE_SIZE, math.ceil((camX + WindowWidth + padding) / TILE_SIZE))
+
+    local startY = math.max(0, math.floor((camY - padding) / TILE_SIZE))
+    local endY = math.min(self.height / TILE_SIZE, math.ceil((camY + WindowHeight + padding) / TILE_SIZE))
+
+    for y = startY, endY - 1 do
+        for x = startX, endX - 1 do
+            local index = y * (self.width / TILE_SIZE) + x + 1
+            local tile = self.tiles[index]
+            if tile then
+                tile:render()
+            end
+        end
     end
 end

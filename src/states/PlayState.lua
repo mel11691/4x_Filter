@@ -60,11 +60,10 @@ function PlayState:render()
     --camera
     love.graphics.translate(-self.camX, -self.camY)
 
-    self.map:render()
+    self.map:render(self.camX, self.camY)
 
     -- Reset camera
     love.graphics.origin()
 
     self.sideBar:render()
-
 end
