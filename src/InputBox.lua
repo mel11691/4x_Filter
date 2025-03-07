@@ -1,11 +1,13 @@
 InputBox = Class{}
 
-function InputBox:init(x, y, width, height, value, onSubmit)
+function InputBox:init(x, y, width, height, value, minValue, maxValue, onSubmit)
     self.x = x
     self.y = y
     self.width = width
     self.height = height
     self.text = tostring(value)
+    self.minValue = minValue
+    self.maxValue = maxValue
     self.active = false
     self.offset = 0
     self.onSubmit = onSubmit or function(text) print(text) end
@@ -25,6 +27,11 @@ function InputBox:keypressed(key)
         elseif key == "return" or key == "enter" then
             if self.text == '' then
                 self.text = '0'
+            end
+            local value = tonumber(self.text)
+            if value then
+                value = math.max(self.minValue, math.min(self.maxValue, value))
+                self.text = tostring(value)
             end
             self.onSubmit(self.text)
             self.active = false

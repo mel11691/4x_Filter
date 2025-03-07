@@ -6,7 +6,7 @@ function SideBar:init()
     self.width = 300
     self.height = WindowHeight
 
-    self.filter1 = Filter(WindowWidth - 280, WindowHeight / 3, 260, 120, self)
+    self.filter1 = Filter(WindowWidth - 280, WindowHeight / 3, 260, 140, self)
 
     self.filters = {
         self.filter1,
