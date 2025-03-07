@@ -6,50 +6,32 @@ function SideBar:init()
     self.width = 300
     self.height = WindowHeight
 
-    self.lowerInput = 0
-    self.upperInput = 100
-    self.lowerInputBox = InputBox(WindowWidth - 250, WindowHeight / 3, 40, 24, self.lowerInput, function(text)
-        self.lowerInput = tonumber(text)
-    end)
-    self.upperInputBox = InputBox(WindowWidth - 250, WindowHeight / 3 + 50, 40, 24, self.upperInput, function(text)
-        self.upperInput = tonumber(text)
-    end)
-
-    self.slider = Slider(WindowWidth - 250, WindowHeight / 3 + 100, 60, 24, 0, 100, self)
-
+    self.yangFilter = Filter(WindowWidth - 280, WindowHeight / 3, 260, 100, self)
 end
 
 function SideBar:update(dt, mouseX, mouseY)
-    self.slider:update(dt, mouseX, mouseY)
+    self.yangFilter:update(dt, mouseX, mouseY)
 end
 
 function SideBar:mousepressed(x, y, button)
-    self.lowerInputBox:mousepressed(x, y, button)
-    self.upperInputBox:mousepressed(x, y, button)
-    self.slider:mousepressed(x, y, button)
+    self.yangFilter:mousepressed(x, y, button)
 end
 
 function SideBar:mousereleased(x, y, button)
-    self.slider:mousereleased(x, y, button)
+    self.yangFilter:mousereleased(x, y, button)
 end
 
 function SideBar:keypressed(key)
-    self.lowerInputBox:keypressed(key)
-    self.upperInputBox:keypressed(key)
-    self.slider:keypressed(key)
+    self.yangFilter:keypressed(key)
 end
 
 function SideBar:textinput(t)
-    self.lowerInputBox:textinput(t)
-    self.upperInputBox:textinput(t)
+    self.yangFilter:textinput(t)
 end
 
 function SideBar:render()
     love.graphics.setColor(0.5, 0.5, 0.5, 1)
-    love.graphics.rectangle('fill', self.x, self.y , self.width, self.height)
+    love.graphics.rectangle('fill', self.x, self.y, self.width, self.height)
 
-    self.lowerInputBox:render()
-    self.upperInputBox:render()
-
-    self.slider:render()
+    self.yangFilter:render()
 end

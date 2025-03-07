@@ -1,13 +1,13 @@
 Slider = Class{}
 
-function Slider:init(x, y, width, height, minValue, maxValue, sidebar)
+function Slider:init(x, y, width, height, minValue, maxValue, filter)
     self.x = x
     self.y = y
     self.width = width
     self.height = height
     self.minValue = minValue
     self.maxValue = maxValue
-    self.sidebar = sidebar
+    self.filter = filter
 
     self.value1 = minValue
     self.value2 = maxValue
@@ -39,7 +39,6 @@ function Slider:mousepressed(x, y, button)
     end
 end
 
-
 function Slider:mousereleased(x, y, button)
     if button == 1 then
         self.dragging1 = false
@@ -52,25 +51,25 @@ function Slider:keypressed(key)
         if self.selected1 then
             self.value1 = math.max(self.minValue, self.value1 - 1)
             -- upper input effects map, text effects input box
-            self.sidebar.lowerInput = self.value1
-            self.sidebar.lowerInputBox.text = tostring(self.value1)
+            self.filter.lowerInput = self.value1
+            self.filter.lowerInputBox.text = tostring(self.value1)
         elseif self.selected2 then
             self.value2 = math.max(self.minValue, self.value2 - 1)
             -- upper input effects map, text effects input box
-            self.sidebar.upperInput = self.value2
-            self.sidebar.upperInputBox.text = tostring(self.value2)
+            self.filter.upperInput = self.value2
+            self.filter.upperInputBox.text = tostring(self.value2)
         end
     elseif key == "right" then
         if self.selected1 then
             self.value1 = math.min(self.maxValue, self.value1 + 1)
             -- upper input effects map, text effects input box
-            self.sidebar.lowerInput = self.value1
-            self.sidebar.lowerInputBox.text = tostring(self.value1)
+            self.filter.lowerInput = self.value1
+            self.filter.lowerInputBox.text = tostring(self.value1)
         elseif self.selected2 then
             self.value2 = math.min(self.maxValue, self.value2 + 1)
             -- upper input effects map, text effects input box
-            self.sidebar.upperInput = self.value2
-            self.sidebar.upperInputBox.text = tostring(self.value2)
+            self.filter.upperInput = self.value2
+            self.filter.upperInputBox.text = tostring(self.value2)
         end
     end
 end
@@ -81,25 +80,25 @@ function Slider:update(dt, mouseX, mouseY)
     elseif self.dragging2 then
         self:updateValue(mouseX, 2)
     end
-    self.value1 = self.sidebar.lowerInput
-    self.value2 = self.sidebar.upperInput
+    self.value1 = self.filter.lowerInput
+    self.value2 = self.filter.upperInput
 end
 
 function Slider:updateValue(mouseX, knob)
     local relativeX = mouseX - self.x
     local value = self.minValue + (relativeX / self.width) * (self.maxValue - self.minValue)
-    value = math.max(self.minValue, math.min(self.maxValue, value))
+    value = math.floor(math.max(self.minValue, math.min(self.maxValue, value)))
 
     if knob == 1 then
         self.value1 = math.min(value, self.value2)
         -- upper input effects map, text effects input box
-        self.sidebar.lowerInput = self.value1
-        self.sidebar.lowerInputBox.text = tostring(self.value1)
+        self.filter.lowerInput = self.value1
+        self.filter.lowerInputBox.text = tostring(self.value1)
     else
         self.value2 = math.max(value, self.value1)
         -- upper input effects map, text effects input box
-        self.sidebar.upperInput = self.value2
-        self.sidebar.upperInputBox.text = tostring(self.value2)
+        self.filter.upperInput = self.value2
+        self.filter.upperInputBox.text = tostring(self.value2)
     end
 end
 

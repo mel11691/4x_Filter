@@ -23,6 +23,9 @@ function InputBox:keypressed(key)
             self.text = self.text:sub(1, -2)
             self:updateOffset()
         elseif key == "return" or key == "enter" then
+            if self.text == '' then
+                self.text = '0'
+            end
             self.onSubmit(self.text)
             self.active = false
         end
