@@ -6,7 +6,6 @@ function Map:init(sideBar)
     self.height = MAP_HEIGHT
     self.sideBar = sideBar
     self:createTiles()
-
 end
 
 function Map:createTiles()
@@ -45,26 +44,6 @@ function Map:createTiles()
 end
 
 function Map:update(dt, mouseX, mouseY)
-    local lowerInput = self.sideBar.filter1.lowerInput / 100
-    local upperInput = self.sideBar.filter1.upperInput / 100
-    for _, tile in pairs(self.tiles) do
-        if lowerInput and upperInput then
-            if tile.yang >= lowerInput and tile.yang <= upperInput then
-                tile.r = 0
-                tile.g = 1
-                tile.b = 0
-            else
-                tile.r = 1
-                tile.g = 1
-                tile.b = 1
-            end
-        else
-            tile.r = 1
-            tile.g = 1
-            tile.b = 1
-        end
-    end
-
     for _, tile in pairs(self.tiles) do
         tile:update(dt, mouseX, mouseY)
     end
@@ -86,7 +65,24 @@ function Map:render(camX, camY)
             local index = y * (self.width / TILE_SIZE) + x + 1
             local tile = self.tiles[index]
             if tile then
-                tile:render()
+                -- Initialize RGB values
+                local r, g, b = 1, 1, 1
+
+                -- Blend colors based on active filters
+                for _, filter in pairs(self.sideBar.filters) do
+                    local selected = filter.selected
+                    if filter.isActive then
+                        local lowerInput = filter.lowerInput / 100
+                        local upperInput = filter.upperInput / 100
+                        if tile[selected] >= lowerInput and tile[selected] <= upperInput then
+                            r = filter.rInput / 100
+                            g = filter.gInput / 100
+                            b = filter.bInput / 100
+                        end
+                    end
+                end
+
+                tile:render(r, g, b)
             end
         end
     end

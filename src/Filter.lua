@@ -12,14 +12,16 @@ function Filter:init(x, y, width, height, sideBar)
     self.minValue = 0
     self.maxValue = 100
 
+    self.selected = "yin" -- Default selected value
+
     self.lowerInputBox = InputBox(x + 20, y + 40, 40, 24, self.lowerInput, self.minValue, self.maxValue,
-function(text)
-        self.lowerInput = tonumber(text)
-    end)
+        function(text)
+            self.lowerInput = tonumber(text)
+        end)
     self.upperInputBox = InputBox(x + 70, y + 40, 40, 24, self.upperInput, self.minValue, self.maxValue,
-function(text)
-        self.upperInput = tonumber(text)
-    end)
+        function(text)
+            self.upperInput = tonumber(text)
+        end)
 
     self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, self)
     
@@ -35,9 +37,9 @@ function(text)
     self.isActive = false
 
     -- RGB Input Boxes
-    self.rInput = 0
-    self.gInput = 0
-    self.bInput = 0
+    self.rInput = math.random(0, 100)
+    self.gInput = math.random(0, 100)
+    self.bInput = math.random(0, 100)
 
     self.rInputBox = InputBox(x + 20, y + 120, 40, 24, self.rInput, self.minValue, self.maxValue, function(text)
         self.rInput = tonumber(text)
