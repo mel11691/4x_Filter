@@ -12,6 +12,7 @@ function Filter:init(x, y, width, height, sideBar)
     self.minValue = 0
     self.maxValue = 100
 
+    -- Filter target
     self.selected = "yin" -- Default selected value
 
     self.lowerInputBox = InputBox(x + 20, y + 40, 40, 24, self.lowerInput, self.minValue, self.maxValue, function(text)
@@ -23,11 +24,14 @@ function Filter:init(x, y, width, height, sideBar)
 
     self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, self)
     
+    -- Menu selection of filter target
     self.dropdown = Dropdown(x + 20, y + 10, 90, 24, {"yin", "yang"}, function(selected)
         self.selected = selected
         print("Selected:", selected)
     end)
 
+
+    -- Toggle Filter
     self.toggleButton = ToggleButton(x + 135, y + 50, 20, 24, function(isActive)
         self.isActive = isActive
         print("Filter is " .. (isActive and "active" or "inactive"))
@@ -49,6 +53,7 @@ function Filter:init(x, y, width, height, sideBar)
         self.bInput = tonumber(text)
     end)
 
+    -- Remove Filter Button
     self.removeButton = Button(x + 160, y + 10, 20, 24, "X", function()
         self.sideBar:removeFilter(self)
     end)
@@ -56,6 +61,7 @@ end
 
 function Filter:update(dt, mouseX, mouseY)
     self.slider:update(dt, mouseX, mouseY)
+    self.removeButton:update(dt, mouseX, mouseY)
 end
 
 function Filter:mousepressed(x, y, button)
@@ -97,6 +103,8 @@ function Filter:render()
     self.slider:render()
     self.dropdown:render()
     self.toggleButton:render()
+
+
     self.removeButton:render()
 
     -- Render RGB Input Boxes and Labels

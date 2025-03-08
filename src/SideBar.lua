@@ -17,6 +17,8 @@ function SideBar:init()
     self.selectedFilter = self.filters[1]
 end
 
+--TODO: Move Filters up as filters are removed
+
 function SideBar:removeFilter(filter)
     for i, f in ipairs(self.filters) do
         if f == filter then
