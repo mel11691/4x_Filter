@@ -15,6 +15,9 @@ function love.load()
     WindowWidth = 1280
     WindowHeight = 720
     love.window.setMode(WindowWidth, WindowHeight, {resizable=true})
+
+    -- Seed random number generator
+    math.randomseed(os.time())
     
     gStateMachine = StateMachine {
         ['start'] = function() return StartState() end,

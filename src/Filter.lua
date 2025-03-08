@@ -14,14 +14,12 @@ function Filter:init(x, y, width, height, sideBar)
 
     self.selected = "yin" -- Default selected value
 
-    self.lowerInputBox = InputBox(x + 20, y + 40, 40, 24, self.lowerInput, self.minValue, self.maxValue,
-        function(text)
-            self.lowerInput = tonumber(text)
-        end)
-    self.upperInputBox = InputBox(x + 70, y + 40, 40, 24, self.upperInput, self.minValue, self.maxValue,
-        function(text)
-            self.upperInput = tonumber(text)
-        end)
+    self.lowerInputBox = InputBox(x + 20, y + 40, 40, 24, self.lowerInput, self.minValue, self.maxValue, function(text)
+        self.lowerInput = tonumber(text)
+    end)
+    self.upperInputBox = InputBox(x + 70, y + 40, 40, 24, self.upperInput, self.minValue, self.maxValue, function(text)
+        self.upperInput = tonumber(text)
+    end)
 
     self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, self)
     
@@ -50,6 +48,10 @@ function Filter:init(x, y, width, height, sideBar)
     self.bInputBox = InputBox(x + 140, y + 120, 40, 24, self.bInput, self.minValue, self.maxValue, function(text)
         self.bInput = tonumber(text)
     end)
+
+    self.removeButton = Button(x + 160, y + 10, 20, 24, "X", function()
+        self.sideBar:removeFilter(self)
+    end)
 end
 
 function Filter:update(dt, mouseX, mouseY)
@@ -65,6 +67,7 @@ function Filter:mousepressed(x, y, button)
     self.rInputBox:mousepressed(x, y, button)
     self.gInputBox:mousepressed(x, y, button)
     self.bInputBox:mousepressed(x, y, button)
+    self.removeButton:mousepressed(x, y, button)
 end
 
 function Filter:mousereleased(x, y, button)
@@ -94,6 +97,7 @@ function Filter:render()
     self.slider:render()
     self.dropdown:render()
     self.toggleButton:render()
+    self.removeButton:render()
 
     -- Render RGB Input Boxes and Labels
     love.graphics.setColor(0, 0, 0, 1)

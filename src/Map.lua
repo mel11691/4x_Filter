@@ -9,8 +9,8 @@ function Map:init(sideBar)
 end
 
 function Map:createTiles()
-    local previousYang = math.random()
-    local previousYin = math.random()
+    local previousYang = math.random(100)
+    local previousYin = math.random(100)
     local previousYangRow = previousYang
     local previousYinRow = previousYin
 
@@ -22,11 +22,11 @@ function Map:createTiles()
                 previousYin = previousYinRow
             end
             -- Generate new yang and yin values based on the previous tile's values
-            local yang = previousYang + (math.random() - 0.5) * 0.1
-            local yin = previousYin + (math.random() - 0.5) * 0.1
-            -- Clamp the values between 0 and 1
-            yang = math.max(0, math.min(1, yang))
-            yin = math.max(0, math.min(1, yin))
+            local yang = previousYang + (math.random() - 0.5) * 10
+            local yin = previousYin + (math.random() - 0.5) * 10
+            -- Clamp the values between 0 and 100
+            yang = math.floor(math.max(0, math.min(100, yang)))
+            yin = math.floor(math.max(0, math.min(100, yin)))
 
             local tile = Tile(x * TILE_SIZE, y * TILE_SIZE, yang, yin)
             table.insert(self.tiles, tile)
@@ -66,20 +66,31 @@ function Map:render(camX, camY)
             local tile = self.tiles[index]
             if tile then
                 -- Initialize RGB values
-                local r, g, b = 1, 1, 1
+                local r, g, b = 0, 0, 0
+                local activeFilters = 0
 
                 -- Blend colors based on active filters
                 for _, filter in pairs(self.sideBar.filters) do
                     local selected = filter.selected
                     if filter.isActive then
-                        local lowerInput = filter.lowerInput / 100
-                        local upperInput = filter.upperInput / 100
+                        local lowerInput = filter.lowerInput
+                        local upperInput = filter.upperInput
                         if tile[selected] >= lowerInput and tile[selected] <= upperInput then
-                            r = filter.rInput / 100
-                            g = filter.gInput / 100
-                            b = filter.bInput / 100
+                            r = r + filter.rInput / 100
+                            g = g + filter.gInput / 100
+                            b = b + filter.bInput / 100
+                            activeFilters = activeFilters + 1
                         end
                     end
+                end
+
+                -- Average the colors if there are active filters
+                if activeFilters > 0 then
+                    r = r / activeFilters
+                    g = g / activeFilters
+                    b = b / activeFilters
+                else
+                    r, g, b = 1, 1, 1 -- Default color if no filters are active
                 end
 
                 tile:render(r, g, b)

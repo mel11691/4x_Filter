@@ -6,37 +6,64 @@ function SideBar:init()
     self.width = 300
     self.height = WindowHeight
 
-    self.filter1 = Filter(WindowWidth - 280, WindowHeight / 3, 260, 140, self)
+    self.filters = {}
 
-    self.filters = {
-        self.filter1,
-    }
-    self.selectedFilter = self.filter1
+    self.addButton = Button(WindowWidth - 280, WindowHeight - 50, 260, 40, "Add Filter", function()
+        local newFilter = Filter(WindowWidth - 280, WindowHeight / 4 + (#self.filters * 150), 260, 140, self)
+        table.insert(self.filters, newFilter)
+    end)
+
+    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+    self.selectedFilter = self.filters[1]
+end
+
+function SideBar:removeFilter(filter)
+    for i, f in ipairs(self.filters) do
+        if f == filter then
+            table.remove(self.filters, i)
+            break
+        end
+    end
 end
 
 function SideBar:update(dt, mouseX, mouseY)
-    self.filter1:update(dt, mouseX, mouseY)
+    self.addButton:update(dt, mouseX, mouseY)
+    for _, filter in ipairs(self.filters) do
+        filter:update(dt, mouseX, mouseY)
+    end
 end
 
 function SideBar:mousepressed(x, y, button)
-    self.filter1:mousepressed(x, y, button)
+    self.addButton:mousepressed(x, y, button)
+    for _, filter in ipairs(self.filters) do
+        filter:mousepressed(x, y, button)
+    end
 end
 
 function SideBar:mousereleased(x, y, button)
-    self.filter1:mousereleased(x, y, button)
+    for _, filter in ipairs(self.filters) do
+        filter:mousereleased(x, y, button)
+    end
 end
 
 function SideBar:keypressed(key)
-    self.filter1:keypressed(key)
+    for _, filter in ipairs(self.filters) do
+        filter:keypressed(key)
+    end
 end
 
 function SideBar:textinput(t)
-    self.filter1:textinput(t)
+    for _, filter in ipairs(self.filters) do
+        filter:textinput(t)
+    end
 end
 
 function SideBar:render()
     love.graphics.setColor(0.5, 0.5, 0.5, 1)
     love.graphics.rectangle('fill', self.x, self.y, self.width, self.height)
 
-    self.filter1:render()
+    self.addButton:render()
+    for _, filter in ipairs(self.filters) do
+        filter:render()
+    end
 end
