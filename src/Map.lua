@@ -9,36 +9,19 @@ function Map:init(sideBar)
 end
 
 function Map:createTiles()
-    local previousYang = math.random(100)
-    local previousYin = math.random(100)
-    local previousYangRow = previousYang
-    local previousYinRow = previousYin
+    local noise = Noise()
+    local noiseMapYang = noise:generateNoiseMap(MAP_WIDTH / TILE_SIZE, MAP_HEIGHT / TILE_SIZE, 0.1)
+
+    local cellularAutomata = CellularAutomata()
+    local yinGrid = cellularAutomata:generate(MAP_WIDTH / TILE_SIZE, MAP_HEIGHT / TILE_SIZE, 0.5, 5, 33, 66)
 
     for y = 0, (MAP_HEIGHT / TILE_SIZE) - 1 do
         for x = 0, (MAP_WIDTH / TILE_SIZE) - 1 do
-            if x == 0 then
-                -- First tile in the row, use the previous row's values
-                previousYang = previousYangRow
-                previousYin = previousYinRow
-            end
-            -- Generate new yang and yin values based on the previous tile's values
-            local yang = previousYang + (math.random() - 0.5) * 10
-            local yin = previousYin + (math.random() - 0.5) * 10
-            -- Clamp the values between 0 and 100
-            yang = math.floor(math.max(0, math.min(100, yang)))
-            yin = math.floor(math.max(0, math.min(100, yin)))
+            local yang = noiseMapYang[y][x]
+            local yin = yinGrid[y + 1][x + 1] -- Adjust for 1-based indexing in CellularAutomata
 
             local tile = Tile(x * TILE_SIZE, y * TILE_SIZE, yang, yin)
             table.insert(self.tiles, tile)
-
-            -- Update the previous values
-            previousYang = yang
-            previousYin = yin
-            if x == 0 then
-                -- Store the first tile's values of the row
-                previousYangRow = yang
-                previousYinRow = yin
-            end
         end
     end
 end

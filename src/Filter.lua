@@ -13,7 +13,7 @@ function Filter:init(x, y, width, height, sideBar)
     self.maxValue = 100
 
     -- Filter target
-    self.selected = "yin" -- Default selected value
+    self.selected = "yang" -- Default selected value
 
     self.lowerInputBox = InputBox(x + 20, y + 40, 40, 24, self.lowerInput, self.minValue, self.maxValue, function(text)
         self.lowerInput = tonumber(text)

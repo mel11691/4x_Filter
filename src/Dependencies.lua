@@ -4,6 +4,8 @@ Class = require 'lib/class'
 -- utility
 require 'src/constants'
 require 'src/StateMachine'
+require 'src/Noise'
+require 'src/CellularAutomata'
 
 -- game states
 require 'src/states/BaseState'
