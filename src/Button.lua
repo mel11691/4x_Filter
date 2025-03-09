@@ -1,12 +1,12 @@
 Button = Class{}
 
-function Button:init(x, y, width, height, text, onClick)
+function Button:init(x, y, width, height, text, callback)
     self.x = x
     self.y = y
     self.width = width
     self.height = height
     self.text = text
-    self.onClick = onClick
+    self.callback = callback
 
     self.isHovering = false
 end
@@ -16,9 +16,11 @@ function Button:update(dt, mouseX, mouseY)
 end
 
 function Button:mousepressed(x, y, button)
-    if self.isHovering and button == 1 then
-        self.onClick()
+    if button == 1 and x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height then
+        self.callback()
+        return true
     end
+    return false
 end
 
 function Button:render()

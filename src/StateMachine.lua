@@ -54,3 +54,9 @@ function StateMachine:keypressed(key)
         self.current:keypressed(key)
     end
 end
+
+function StateMachine:wheelmoved(x, y)
+	if self.current and self.current.wheelmoved then
+		self.current:wheelmoved(x, y)
+	end
+end

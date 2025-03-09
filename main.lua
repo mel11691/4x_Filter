@@ -58,6 +58,10 @@ function love.keypressed(key)
     gStateMachine:keypressed(key)
 end
 
+function love.wheelmoved(x, y)
+    gStateMachine:wheelmoved(x, y)
+end
+
 function love.draw()
     gStateMachine:render()
     displayFPS()

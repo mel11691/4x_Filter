@@ -56,6 +56,10 @@ function PlayState:textinput(t)
     self.sideBar:textinput(t)
 end
 
+function PlayState:wheelmoved(x, y)
+    self.sideBar:wheelmoved(x, y)
+end
+
 function PlayState:render()
     --camera
     love.graphics.translate(-self.camX, -self.camY)

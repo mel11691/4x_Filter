@@ -7,19 +7,39 @@ function SideBar:init()
     self.height = WindowHeight
 
     self.filters = {}
+    self.scrollOffset = 0
+    self.maxScrollOffset = 0
 
+self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+self.selectedFilter = self.filters[1]
+self:updateScrollLimits()
+    
+    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+    self.selectedFilter = self.filters[1]
+    self:updateScrollLimits()
+    
+    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+    self.selectedFilter = self.filters[1]
+    self:updateScrollLimits()
+    
+    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+    self.selectedFilter = self.filters[1]
+    self:updateScrollLimits()
+    
     self.addButton = Button(WindowWidth - 280, WindowHeight - 50, 260, 40, "Add Filter", function()
         local newFilter = Filter(WindowWidth - 280, WindowHeight / 6 + (#self.filters * 175), 260, 140, self)
         table.insert(self.filters, newFilter)
+        self:updateScrollLimits()
     end)
+end
 
-    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
-    self.selectedFilter = self.filters[1]
+function SideBar:updateScrollLimits()
+    self.maxScrollOffset = math.max(0, (#self.filters - 2) * 175)
 end
 
 function SideBar:moveFiltersUp()
     for i, filter in ipairs(self.filters) do
-        filter.y = WindowHeight / 6 + (i - 1) * 150
+        filter.y = WindowHeight / 6 + (i - 1) * 175 - self.scrollOffset
     end
 end
 
@@ -30,10 +50,13 @@ function SideBar:removeFilter(filter)
             break
         end
     end
+    self:updateScrollLimits()
     self:moveFiltersUp()
 end
 
 function SideBar:update(dt, mouseX, mouseY)
+self.mouseX = mouseX
+    self.mouseY = mouseY
     self.addButton:update(dt, mouseX, mouseY)
     for _, filter in ipairs(self.filters) do
         filter:update(dt, mouseX, mouseY)
@@ -41,9 +64,10 @@ function SideBar:update(dt, mouseX, mouseY)
 end
 
 function SideBar:mousepressed(x, y, button)
-    self.addButton:mousepressed(x, y, button)
-    for _, filter in ipairs(self.filters) do
-        filter:mousepressed(x, y, button)
+    if not self.addButton:mousepressed(x, y, button) then
+        for _, filter in ipairs(self.filters) do
+            filter:mousepressed(x, y, button)
+        end
     end
 end
 
@@ -65,12 +89,27 @@ function SideBar:textinput(t)
     end
 end
 
+function SideBar:wheelmoved(x, y)
+if self.mouseX >= self.x and self.mouseX <= self.x + self.width and self.mouseY >= self.y and self.mouseY <= self.y + self.height then
+    self.scrollOffset = math.max(0, math.min(self.maxScrollOffset, self.scrollOffset - y * 20))
+    self:moveFiltersUp()
+end
+end
+
 function SideBar:render()
     love.graphics.setColor(0.5, 0.5, 0.5, 1)
     love.graphics.rectangle('fill', self.x, self.y, self.width, self.height)
-
-    self.addButton:render()
     for _, filter in ipairs(self.filters) do
         filter:render()
     end
+
+    -- Render scroll bar
+    if #self.filters > 2 then
+        local scrollBarHeight = self.height * (self.height / (self.height + self.maxScrollOffset))
+        local scrollBarY = self.y + (self.scrollOffset / self.maxScrollOffset) * (self.height - scrollBarHeight)
+        love.graphics.setColor(0.7, 0.7, 0.7, 1)
+        love.graphics.rectangle('fill', self.x + self.width - 10, scrollBarY, 10, scrollBarHeight)
+    end
+
+    self.addButton:render()
 end
