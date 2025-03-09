@@ -3,7 +3,7 @@
 CellularAutomata = Class{}
 
 -- Initialize a grid with random values (0-100)
-function CellularAutomata:initialize(width, height, fillChance)
+function CellularAutomata:initialize(width, height)
     self.width = width
     self.height = height
     self.grid = {}
@@ -36,15 +36,25 @@ function CellularAutomata:countNeighbors(x, y, threshold)
 end
 
 -- Adjust the tile value based on neighbors, with random flipping
-function CellularAutomata:adjustTileValue(x, y, threshold33, threshold66)
+function CellularAutomata:adjustTileValue(x, y, thresholds)
     local value = self.grid[y][x]
 
     -- Count the neighbors above each threshold
-    local count66 = self:countNeighbors(x, y, threshold66)
-    local count33 = self:countNeighbors(x, y, threshold33)
+    local counts = {}
+    for _, threshold in ipairs(thresholds) do
+        table.insert(counts, self:countNeighbors(x, y, threshold))
+    end
 
-    -- Randomly flip the tile by 25, 50, or 75 regardless of the threshold hit
-    if count66 >= 4 or count33 >= 4 then
+    -- Randomly flip the tile by 25, 50, or 75 if any threshold is met
+    local flip = false
+    for _, count in ipairs(counts) do
+        if count >= 4 then
+            flip = true
+            break
+        end
+    end
+
+    if flip then
         local flipValue = math.random(1, 3) * 25  -- Flip by 25, 50, or 75
         local sign = math.random(2) == 1 and 1 or -1  -- Randomly choose 1 or -1
         value = math.min(100, math.max(0, value + flipValue * sign))
@@ -60,14 +70,14 @@ function CellularAutomata:adjustTileValue(x, y, threshold33, threshold66)
 end
 
 -- Apply Cellular Automata rules to the grid
-function CellularAutomata:applyRules(iterations, threshold33, threshold66)
+function CellularAutomata:applyRules(iterations, thresholds)
     for _ = 1, iterations do
         local newGrid = {}
         for y = 1, self.height do
             newGrid[y] = {}
             for x = 1, self.width do
                 -- Adjust the value of each tile based on neighbors and thresholds
-                newGrid[y][x] = self:adjustTileValue(x, y, threshold33, threshold66)
+                newGrid[y][x] = self:adjustTileValue(x, y, thresholds)
             end
         end
         self.grid = newGrid
@@ -75,9 +85,9 @@ function CellularAutomata:applyRules(iterations, threshold33, threshold66)
 end
 
 -- Generate terrain
-function CellularAutomata:generate(width, height, fillChance, iterations, threshold33, threshold66)
-    self:initialize(width, height, fillChance)
-    self:applyRules(iterations, threshold33, threshold66)
+function CellularAutomata:generate(width, height, iterations, thresholds)
+    self:initialize(width, height)
+    self:applyRules(iterations, thresholds)
     return self.grid
 end
 

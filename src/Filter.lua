@@ -25,7 +25,7 @@ function Filter:init(x, y, width, height, sideBar)
     self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, self)
     
     -- Menu selection of filter target
-    self.dropdown = Dropdown(x + 20, y + 10, 90, 24, {"yin", "yang"}, function(selected)
+    self.dropdown = Dropdown(x + 20, y + 10, 90, 24, {"yang", "yin"}, function(selected)
         self.selected = selected
         print("Selected:", selected)
     end)
