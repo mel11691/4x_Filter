@@ -60,6 +60,26 @@ function Filter:init(x, y, width, height, sideBar)
 end
 
 function Filter:update(dt, mouseX, mouseY)
+     -- Update positions of components based on the filter's current position
+     self.lowerInputBox.x = self.x + 20
+     self.lowerInputBox.y = self.y + 40
+     self.upperInputBox.x = self.x + 70
+     self.upperInputBox.y = self.y + 40
+     self.slider.x = self.x + 30
+     self.slider.y = self.y + 80
+     self.dropdown.x = self.x + 20
+     self.dropdown.y = self.y + 10
+     self.toggleButton.x = self.x + 135
+     self.toggleButton.y = self.y + 50
+     self.rInputBox.x = self.x + 20
+     self.rInputBox.y = self.y + 120
+     self.gInputBox.x = self.x + 80
+     self.gInputBox.y = self.y + 120
+     self.bInputBox.x = self.x + 140
+     self.bInputBox.y = self.y + 120
+     self.removeButton.x = self.x + 160
+     self.removeButton.y = self.y + 10
+
     self.slider:update(dt, mouseX, mouseY)
     self.removeButton:update(dt, mouseX, mouseY)
 end

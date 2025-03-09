@@ -9,7 +9,7 @@ function SideBar:init()
     self.filters = {}
 
     self.addButton = Button(WindowWidth - 280, WindowHeight - 50, 260, 40, "Add Filter", function()
-        local newFilter = Filter(WindowWidth - 280, WindowHeight / 4 + (#self.filters * 150), 260, 140, self)
+        local newFilter = Filter(WindowWidth - 280, WindowHeight / 6 + (#self.filters * 175), 260, 140, self)
         table.insert(self.filters, newFilter)
     end)
 
@@ -17,7 +17,11 @@ function SideBar:init()
     self.selectedFilter = self.filters[1]
 end
 
---TODO: Move Filters up as filters are removed
+function SideBar:moveFiltersUp()
+    for i, filter in ipairs(self.filters) do
+        filter.y = WindowHeight / 6 + (i - 1) * 150
+    end
+end
 
 function SideBar:removeFilter(filter)
     for i, f in ipairs(self.filters) do
@@ -26,6 +30,7 @@ function SideBar:removeFilter(filter)
             break
         end
     end
+    self:moveFiltersUp()
 end
 
 function SideBar:update(dt, mouseX, mouseY)
