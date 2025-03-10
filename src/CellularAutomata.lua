@@ -1,3 +1,5 @@
+-- Made with ChatGPT
+
 -- 1 Indexed
 
 CellularAutomata = Class{}
@@ -17,67 +19,56 @@ function CellularAutomata:initialize(width, height)
     end
 end
 
--- Count neighboring tiles that are above a certain threshold
-function CellularAutomata:countNeighbors(x, y, threshold)
-    local count = 0
+-- Calculate the largest difference between a cell and its neighbors
+function CellularAutomata:maxNeighborDifference(x, y)
+    local value = self.grid[y][x]
+    local maxDiff = 0
+
     for dy = -1, 1 do
         for dx = -1, 1 do
             if not (dx == 0 and dy == 0) then -- Ignore self
                 local nx, ny = x + dx, y + dy
                 if nx > 0 and nx <= self.width and ny > 0 and ny <= self.height then
-                    if self.grid[ny][nx] >= threshold then
-                        count = count + 1
+                    local neighborValue = self.grid[ny][nx]
+                    local diff = math.abs(value - neighborValue)
+                    if diff > maxDiff then
+                        maxDiff = diff
                     end
                 end
             end
         end
     end
-    return count
+
+    return maxDiff
 end
 
--- Adjust the tile value based on neighbors, with random flipping
-function CellularAutomata:adjustTileValue(x, y, thresholds)
+-- Adjust the tile value based on the difference from neighbors
+function CellularAutomata:adjustTileValue(x, y, threshold)
     local value = self.grid[y][x]
+    local maxDiff = self:maxNeighborDifference(x, y)
 
-    -- Count the neighbors above each threshold
-    local counts = {}
-    for _, threshold in ipairs(thresholds) do
-        table.insert(counts, self:countNeighbors(x, y, threshold))
-    end
-
-    -- Randomly flip the tile by 25, 50, or 75 if any threshold is met
-    local flip = false
-    for _, count in ipairs(counts) do
-        if count >= 4 then
-            flip = true
-            break
-        end
-    end
-
-    if flip then
-        local flipValue = math.random(1, 3) * 25  -- Flip by 25, 50, or 75
-        local sign = math.random(2) == 1 and 1 or -1  -- Randomly choose 1 or -1
-        value = math.min(100, math.max(0, value + flipValue * sign))
+    -- If the difference exceeds the threshold, apply a random flip
+    if maxDiff >= threshold then
+        local flipAmount = (math.random(0, 1) == 0) and 25 or 60  -- Randomly pick 25 or 60 flip amount
+        value = value + ((math.random(0, 1) == 0) and -flipAmount or flipAmount)
     else
-        -- Gradually decrease value if fewer neighbors meet any threshold
-        value = math.max(0, value - 10)
+        -- If no threshold is exceeded, apply slight smoothing
+        value = value + (math.random() - 0.5) * 5
     end
 
-    -- Small random adjustment to let the value veer a bit
-    value = math.min(100, math.max(0, value + (math.random() - 0.5) * 5))
-    
-    return value
+    -- Ensure value remains in the range of 0 to 100
+    return math.max(0, math.min(100, value))
 end
 
 -- Apply Cellular Automata rules to the grid
-function CellularAutomata:applyRules(iterations, thresholds)
+function CellularAutomata:applyRules(iterations, threshold)
     for _ = 1, iterations do
         local newGrid = {}
         for y = 1, self.height do
             newGrid[y] = {}
             for x = 1, self.width do
-                -- Adjust the value of each tile based on neighbors and thresholds
-                newGrid[y][x] = self:adjustTileValue(x, y, thresholds)
+                -- Adjust each tile's value based on neighbor differences
+                newGrid[y][x] = self:adjustTileValue(x, y, threshold)
             end
         end
         self.grid = newGrid
@@ -85,10 +76,8 @@ function CellularAutomata:applyRules(iterations, thresholds)
 end
 
 -- Generate terrain
-function CellularAutomata:generate(width, height, iterations, thresholds)
+function CellularAutomata:generate(width, height, iterations, threshold)
     self:initialize(width, height)
-    self:applyRules(iterations, thresholds)
+    self:applyRules(iterations, threshold)
     return self.grid
 end
-
-return CellularAutomata

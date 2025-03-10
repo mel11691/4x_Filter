@@ -13,7 +13,7 @@ function Map:createTiles()
     local noiseMapYang = noise:generateNoiseMap(MAP_WIDTH / TILE_SIZE, MAP_HEIGHT / TILE_SIZE, 0.1)
 
     local cellularAutomata = CellularAutomata()
-    local yinGrid = cellularAutomata:generate(MAP_WIDTH / TILE_SIZE, MAP_HEIGHT / TILE_SIZE, 20, { 33, 66})
+    local yinGrid = cellularAutomata:generate(MAP_WIDTH / TILE_SIZE, MAP_HEIGHT / TILE_SIZE, 20, 40)
 
     for y = 0, (MAP_HEIGHT / TILE_SIZE) - 1 do
         for x = 0, (MAP_WIDTH / TILE_SIZE) - 1 do
