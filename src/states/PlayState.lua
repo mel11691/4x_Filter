@@ -13,6 +13,9 @@ function PlayState:init()
     self.camY = MAP_HEIGHT / 2 - WindowHeight / 2
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
+    self.startButton = Button(10, WindowHeight - 75, 200, 50, 'Start', function()
+        self.player:startPath()
+    end)
 end
 
 
@@ -26,7 +29,7 @@ function PlayState:update(dt)
     self.map:update(dt, self.mouseX, self.mouseY)
     self:updateCamera(dt)
 
-    self.sideBar:update(dt, mouseX, mouseY)
+    self.sideBar:update(dt, self.mouseX, self.mouseY)
 end
 
 function PlayState:updateCamera(dt)
@@ -46,6 +49,7 @@ end
 function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
     self.player:mousepressed(self.mouseX, self.mouseY, button)
+    self.startButton:mousepressed(x, y, button)
 end
 
 function PlayState:mousereleased(x, y, button)
@@ -79,4 +83,5 @@ function PlayState:render()
     love.graphics.origin()
 
     self.sideBar:render()
+    self.startButton:render()
 end

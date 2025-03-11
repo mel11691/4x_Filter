@@ -31,6 +31,9 @@ function Button:render()
     end
 
     love.graphics.rectangle('fill', self.x, self.y, self.width, self.height)
+    
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.rectangle('line', self.x, self.y, self.width, self.height)
 
     love.graphics.setFont(gFonts['medium'])
     love.graphics.setColor(0, 0, 0, 1)
