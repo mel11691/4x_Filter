@@ -1,3 +1,5 @@
+-- TO DO: separate tooltip from Tile class
+
 ToolTip = Class{}
 
 function ToolTip:init(x, y, width, height, message)

@@ -4,14 +4,17 @@ function PlayState:init()
     self.sideBar = SideBar()
     self.map = Map(self.sideBar)
 
-    -- Assign sidebar inputs to map after both exist
-    self.map.upperInput = self.sideBar.upperInput
-    self.map.lowerInput = self.sideBar.lowerInput
+    -- Assign sidebar inputs to map after both exist (Not Needed?)
+    --self.map.upperInput = self.sideBar.upperInput
+    --self.map.lowerInput = self.sideBar.lowerInput
 
     -- put camera in center of map
     self.camX = MAP_WIDTH / 2 - WindowWidth / 2
     self.camY = MAP_HEIGHT / 2 - WindowHeight / 2
+
+    self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
 end
+
 
 function PlayState:update(dt)
 
@@ -42,6 +45,7 @@ end
 
 function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
+    self.player:mousepressed(self.mouseX, self.mouseY, button)
 end
 
 function PlayState:mousereleased(x, y, button)
@@ -62,9 +66,14 @@ end
 
 function PlayState:render()
     --camera
-    love.graphics.translate(-self.camX, -self.camY)
+    love.graphics.translate(-math.floor(self.camX), -math.floor(self.camY))
 
     self.map:render(self.camX, self.camY)
+
+    if self.player.path then
+        self.player.path:render()
+    end
+    self.player:render()
 
     -- Reset camera
     love.graphics.origin()

@@ -12,7 +12,10 @@ function Tile:init(x, y, yang, yin)
     self.isHovering = false
     self.hoverTime = 0
 
-    self.tooltip = ToolTip(x + TILE_SIZE, y - POPUP_HEIGHT + TILE_SIZE, POPUP_WIDTH, POPUP_HEIGHT, function()
+    self.tooltipX = self.x + TILE_SIZE
+    self.tooltipY = self.y - POPUP_HEIGHT
+
+    self.tooltip = ToolTip(self.tooltipX, self.tooltipY, POPUP_WIDTH, POPUP_HEIGHT, function()
         love.graphics.setColor(0, 0, 0, 1)
         love.graphics.setFont(gFonts['small'])
         love.graphics.printf('Yang: ' .. self.yang, self.tooltip.x, self.tooltip.y + 2, self.tooltip.width - 4, 'left')
@@ -31,8 +34,8 @@ function Tile:update(dt, mouseX, mouseY)
 end
 
 function Tile:render(r, g, b)
+
     if self.isHovering and self.hoverTime > 0.5 then
-        self.tooltip:render()
         love.graphics.setColor(r / 2, g / 2, b / 2, 1)
     else
         love.graphics.setColor(r, g, b, 1)
@@ -44,4 +47,10 @@ function Tile:render(r, g, b)
     -- Draw black outline
     love.graphics.setColor(0, 0, 0, .1)
     love.graphics.rectangle('line', self.x, self.y, self.width, self.height)
+
+    if self.isHovering and self.hoverTime > 0.5 then
+        self.tooltip:render()
+    end
+
+
 end

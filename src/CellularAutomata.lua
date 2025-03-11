@@ -53,7 +53,7 @@ function CellularAutomata:adjustTileValue(x, y, threshold)
         value = value + ((math.random(0, 1) == 0) and -flipAmount or flipAmount)
     else
         -- If no threshold is exceeded, apply slight smoothing
-        value = value + (math.random() - 0.5) * 5
+        value = value + math.floor((math.random() - 0.5) * 5)
     end
 
     -- Ensure value remains in the range of 0 to 100

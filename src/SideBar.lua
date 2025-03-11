@@ -10,9 +10,9 @@ function SideBar:init()
     self.scrollOffset = 0
     self.maxScrollOffset = 0
 
-self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
-self.selectedFilter = self.filters[1]
-self:updateScrollLimits()
+    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+    self.selectedFilter = self.filters[1]
+    self:updateScrollLimits()
     
     self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
     self.selectedFilter = self.filters[1]
@@ -55,6 +55,10 @@ function SideBar:removeFilter(filter)
 end
 
 function SideBar:update(dt, mouseX, mouseY)
+self.x = WindowWidth - 300
+self.height = WindowHeight
+
+
 self.mouseX = mouseX
     self.mouseY = mouseY
     self.addButton:update(dt, mouseX, mouseY)
