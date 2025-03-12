@@ -14,7 +14,8 @@ function PlayState:init()
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
     self.startButton = Button(10, WindowHeight - 75, 200, 50, 'Start', function()
-        self.player:startPath()
+        self.player.start = true
+        print(self.player.start)
     end)
 end
 
@@ -27,6 +28,7 @@ function PlayState:update(dt)
     self.mouseY = mouseY + self.camY
 
     self.map:update(dt, self.mouseX, self.mouseY)
+    self.player:update(dt)
     self:updateCamera(dt)
 
     self.sideBar:update(dt, self.mouseX, self.mouseY)

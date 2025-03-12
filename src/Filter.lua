@@ -27,14 +27,12 @@ function Filter:init(x, y, width, height, sideBar)
     -- Menu selection of filter target
     self.dropdown = Dropdown(x + 20, y + 10, 90, 24, {"yang", "yin"}, function(selected)
         self.selected = selected
-        print("Selected:", selected)
     end)
 
 
     -- Toggle Filter
     self.toggleButton = ToggleButton(x + 135, y + 50, 20, 24, function(isActive)
         self.isActive = isActive
-        print("Filter is " .. (isActive and "active" or "inactive"))
     end)
     self.isActive = false
 

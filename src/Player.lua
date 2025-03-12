@@ -4,10 +4,44 @@ function Player:init(x, y, size)
     self.x = x
     self.y = y
     self.size = size
-    self.dx = 0
-    self.dy = 0
-    self.speed = 100
+    self.dx = PLAYER_SPEED
+    self.dy = PLAYER_SPEED
     self.selected = false
+    self.start = false
+    self.timer = 0
+end
+
+function Player:update(dt)
+    if self.start then
+        
+        local FinalX = self.line[3]
+        local FinalY = self.line[4]
+
+        local dirX = FinalX - self.x
+        local dirY = FinalY - self.y
+
+        local distance = math.sqrt(dirX * dirX + dirY * dirY)
+
+        if distance > 0 then
+            dirX = dirX / distance
+            dirY = dirY / distance
+
+            self.x = self.x + dirX * self.dx * dt
+            self.y = self.y + dirY * self.dy * dt
+            self.timer = self.timer + dt
+        end
+
+        if self.timer > 1.5 then
+            self.start = false
+            self.timer = 0
+        end
+        if distance < 1 then
+            self.start = false
+            self.timer = 0
+        end
+        print(self.timer)
+        print(self.start)
+    end
 end
 
 function Player:mousepressed(x, y, button)
@@ -17,14 +51,11 @@ function Player:mousepressed(x, y, button)
         local distanceSquared = dx * dx + dy * dy
         if distanceSquared <= self.size * self.size then
             self.selected = true
-
-            print('Player clicked')
             return true
         elseif self.selected then
-            local line = {self.x, self.y, x, y}
-            self.path = PlayerPath(line)
+            self.line = {self.x, self.y, x, y}
+            self.path = PlayerPath(self.line)
             self.selected = false
-            print('Player deselected')
             return false
         end
     end
