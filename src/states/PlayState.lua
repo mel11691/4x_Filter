@@ -1,6 +1,8 @@
 PlayState = Class{__includes = BaseState}
 
 function PlayState:init()
+    self.turn = 1
+
     self.sideBar = SideBar()
     self.map = Map(self.sideBar)
 
@@ -15,7 +17,10 @@ function PlayState:init()
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
     self.startButton = Button(10, WindowHeight - 75, 200, 50, 'Start', function()
         self.player.start = true
+        self.turn = self.turn + 1
     end)
+
+    self.timeline = Timeline(250, WindowHeight - 60, WindowWidth * 0.65, 20)
 end
 
 
@@ -31,6 +36,7 @@ function PlayState:update(dt)
     self:updateCamera(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
+    self.timeline:update(dt, mouseX, mouseY)
 end
 
 function PlayState:updateCamera(dt)
@@ -51,14 +57,17 @@ function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
     self.player:mousepressed(self.mouseX, self.mouseY, button)
     self.startButton:mousepressed(x, y, button)
+    self.timeline:mousepressed(x, y, button)
 end
 
 function PlayState:mousereleased(x, y, button)
     self.sideBar:mousereleased(x, y, button)
+    self.timeline:mousereleased(x, y, button)
 end
 
 function PlayState:keypressed(key)
     self.sideBar:keypressed(key)
+    self.timeline:keypressed(key)
 end
 
 function PlayState:textinput(t)
@@ -84,5 +93,14 @@ function PlayState:render()
     love.graphics.origin()
 
     self.sideBar:render()
+
+    love.graphics.setColor(1, 1, 1, 1)
+    love.graphics.rectangle("fill", 40, WindowHeight - 150, 65, 50)
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.rectangle("line", 40, WindowHeight - 150, 65, 50)
+    love.graphics.setColor(.1, .1, 1, 1)
+    love.graphics.setFont(gFonts['large'])
+    love.graphics.printf(string.format(self.turn), 40, WindowHeight - 145, 65, 'center')
     self.startButton:render()
+    self.timeline:render()
 end

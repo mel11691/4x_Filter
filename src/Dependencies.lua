@@ -25,6 +25,7 @@ require 'src/Dropdown'
 require 'src/ToggleButton'
 require 'src/Player'
 require 'src/PlayerPath'
+require 'src/Timeline'
 
 gFonts = {
     ['small'] = love.graphics.newFont(12),

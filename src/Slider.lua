@@ -9,7 +9,7 @@ function Slider:init(x, y, width, height, minValue, maxValue, filter, amountOfKn
     self.height = height
     self.minValue = minValue
     self.maxValue = maxValue
-    self.filter = filter
+    self.filter = filter or nil
 
     self.value1 = minValue
     self.value2 = (self.amountOfKnobs == 2) and maxValue or nil
@@ -52,26 +52,34 @@ function Slider:keypressed(key)
     if key == "left" then
         if self.selected1 then
             self.value1 = math.max(self.minValue, self.value1 - 1)
-            -- upper input effects map, text effects input box
-            self.filter.lowerInput = self.value1
-            self.filter.lowerInputBox.text = tostring(self.value1)
+            if self.filter then
+                -- upper input effects map, text effects input box
+                self.filter.lowerInput = self.value1
+                self.filter.lowerInputBox.text = tostring(self.value1)
+            end
         elseif self.amountOfKnobs == 2 and self.selected2 then
             self.value2 = math.max(self.minValue, self.value2 - 1)
-            -- upper input effects map, text effects input box
-            self.filter.upperInput = self.value2
-            self.filter.upperInputBox.text = tostring(self.value2)
+            if self.filter then
+                -- upper input effects map, text effects input box
+                self.filter.upperInput = self.value2
+                self.filter.upperInputBox.text = tostring(self.value2)
+            end
         end
     elseif key == "right" then
         if self.selected1 then
             self.value1 = math.min(self.maxValue, self.value1 + 1)
-            -- upper input effects map, text effects input box
-            self.filter.lowerInput = self.value1
-            self.filter.lowerInputBox.text = tostring(self.value1)
+            if self.filter then
+                -- upper input effects map, text effects input box
+                self.filter.lowerInput = self.value1
+                self.filter.lowerInputBox.text = tostring(self.value1)
+            end
         elseif self.amountOfKnobs == 2 and self.selected2 then
             self.value2 = math.min(self.maxValue, self.value2 + 1)
-            -- upper input effects map, text effects input box
-            self.filter.upperInput = self.value2
-            self.filter.upperInputBox.text = tostring(self.value2)
+            if self.filter then
+                -- upper input effects map, text effects input box
+                self.filter.upperInput = self.value2
+                self.filter.upperInputBox.text = tostring(self.value2)
+            end
         end
     end
 end
@@ -82,9 +90,11 @@ function Slider:update(dt, mouseX, mouseY)
     elseif self.amountOfKnobs == 2 and self.dragging2 then
         self:updateValue(mouseX, 2)
     end
-    self.value1 = self.filter.lowerInput
-    if self.amountOfKnobs == 2 then
-        self.value2 = self.filter.upperInput
+    if self.filter then
+        self.value1 = self.filter.lowerInput
+        if self.amountOfKnobs == 2 then
+            self.value2 = self.filter.upperInput
+        end
     end
 end
 
@@ -95,14 +105,18 @@ function Slider:updateValue(mouseX, knob)
 
     if knob == 1 then
         self.value1 = self.amountOfKnobs == 2 and math.min(value, self.value2) or value
-        -- upper input effects map, text effects input box
-        self.filter.lowerInput = self.value1
-        self.filter.lowerInputBox.text = tostring(self.value1)
+        if self.filter then
+            -- upper input effects map, text effects input box
+            self.filter.lowerInput = self.value1
+            self.filter.lowerInputBox.text = tostring(self.value1)
+        end
     elseif self.amountOfKnobs == 2 then
         self.value2 = math.max(value, self.value1)
-        -- upper input effects map, text effects input box
-        self.filter.upperInput = self.value2
-        self.filter.upperInputBox.text = tostring(self.value2)
+        if self.filter then
+            -- upper input effects map, text effects input box
+            self.filter.upperInput = self.value2
+            self.filter.upperInputBox.text = tostring(self.value2)
+        end
     end
 end
 
@@ -119,6 +133,8 @@ function Slider:render()
         love.graphics.setColor(1, 1, 1, 1)
     end
     love.graphics.rectangle("fill", knobX1 - 5, self.y, 10, self.height)
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.rectangle("line", knobX1 - 5, self.y, 10, self.height)
 
     -- Draw the second knob if applicable
     if self.amountOfKnobs == 2 then
@@ -129,5 +145,7 @@ function Slider:render()
             love.graphics.setColor(1, 1, 1, 1)
         end
         love.graphics.rectangle("fill", knobX2 - 5, self.y, 10, self.height)
+        love.graphics.setColor(0, 0, 0, 1)
+        love.graphics.rectangle("line", knobX2 - 5, self.y, 10, self.height)
     end
 end

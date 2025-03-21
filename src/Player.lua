@@ -13,7 +13,11 @@ end
 
 function Player:update(dt)
     if self.start then
-        
+        if not self.line or not self.line[3] or not self.line[4] then
+            self.start = false
+            return
+        end
+
         local FinalX = self.line[3]
         local FinalY = self.line[4]
 
