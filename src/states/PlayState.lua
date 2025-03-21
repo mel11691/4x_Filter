@@ -14,7 +14,7 @@ function PlayState:init()
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
     self.startButton = Button(10, WindowHeight - 75, 200, 50, 'Start', function()
-        self.player:startPath()
+        self.player.start = true
     end)
 end
 
