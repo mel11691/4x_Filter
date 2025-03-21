@@ -14,8 +14,7 @@ function PlayState:init()
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
     self.startButton = Button(10, WindowHeight - 75, 200, 50, 'Start', function()
-        self.player.start = true
-        print(self.player.start)
+        self.player:startPath()
     end)
 end
 
@@ -24,14 +23,14 @@ function PlayState:update(dt)
 
     -- translate mouse position to camera
     local mouseX, mouseY = love.mouse.getPosition()
+    -- translate mouse position to camera
     self.mouseX = mouseX + self.camX
     self.mouseY = mouseY + self.camY
 
     self.map:update(dt, self.mouseX, self.mouseY)
-    self.player:update(dt)
     self:updateCamera(dt)
 
-    self.sideBar:update(dt, self.mouseX, self.mouseY)
+    self.sideBar:update(dt, mouseX, mouseY)
 end
 
 function PlayState:updateCamera(dt)
