@@ -33,6 +33,7 @@ function PlayState:update(dt)
     self.mouseY = mouseY + self.camY
 
     self.map:update(dt, self.mouseX, self.mouseY)
+    self.player:update(dt)
     self:updateCamera(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
