@@ -22,7 +22,7 @@ function Filter:init(x, y, width, height, sideBar)
         self.upperInput = tonumber(text)
     end)
 
-    self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, self)
+    self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, self, 2)
     
     -- Menu selection of filter target
     self.dropdown = Dropdown(x + 20, y + 10, 90, 24, {"yang", "yin"}, function(selected)

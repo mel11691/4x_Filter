@@ -1,6 +1,8 @@
 Slider = Class{}
 
-function Slider:init(x, y, width, height, minValue, maxValue, filter)
+function Slider:init(x, y, width, height, minValue, maxValue, filter, amountOfKnobs)
+    -- amountOfKnobs = 2 for double slider, 1 for single slider (default)
+    self.amountOfKnobs = amountOfKnobs or 1
     self.x = x
     self.y = y
     self.width = width
@@ -10,7 +12,7 @@ function Slider:init(x, y, width, height, minValue, maxValue, filter)
     self.filter = filter
 
     self.value1 = minValue
-    self.value2 = maxValue
+    self.value2 = (self.amountOfKnobs == 2) and maxValue or nil
     self.dragging1 = false
     self.dragging2 = false
     self.selected1 = false
@@ -20,13 +22,13 @@ end
 function Slider:mousepressed(x, y, button)
     if button == 1 then
         local knobX1 = self.x + (self.value1 - self.minValue) / (self.maxValue - self.minValue) * self.width
-        local knobX2 = self.x + (self.value2 - self.minValue) / (self.maxValue - self.minValue) * self.width
+        local knobX2 = self.amountOfKnobs == 2 and self.x + (self.value2 - self.minValue) / (self.maxValue - self.minValue) * self.width or nil
 
         if x >= knobX1 - 5 and x <= knobX1 + 5 and y >= self.y and y <= self.y + self.height then
             self.dragging1 = true
             self.selected1 = true
             self.selected2 = false
-        elseif x >= knobX2 - 5 and x <= knobX2 + 5 and y >= self.y and y <= self.y + self.height then
+        elseif self.amountOfKnobs == 2 and x >= knobX2 - 5 and x <= knobX2 + 5 and y >= self.y and y <= self.y + self.height then
             self.dragging2 = true
             self.selected2 = true
             self.selected1 = false
@@ -53,7 +55,7 @@ function Slider:keypressed(key)
             -- upper input effects map, text effects input box
             self.filter.lowerInput = self.value1
             self.filter.lowerInputBox.text = tostring(self.value1)
-        elseif self.selected2 then
+        elseif self.amountOfKnobs == 2 and self.selected2 then
             self.value2 = math.max(self.minValue, self.value2 - 1)
             -- upper input effects map, text effects input box
             self.filter.upperInput = self.value2
@@ -65,7 +67,7 @@ function Slider:keypressed(key)
             -- upper input effects map, text effects input box
             self.filter.lowerInput = self.value1
             self.filter.lowerInputBox.text = tostring(self.value1)
-        elseif self.selected2 then
+        elseif self.amountOfKnobs == 2 and self.selected2 then
             self.value2 = math.min(self.maxValue, self.value2 + 1)
             -- upper input effects map, text effects input box
             self.filter.upperInput = self.value2
@@ -77,11 +79,13 @@ end
 function Slider:update(dt, mouseX, mouseY)
     if self.dragging1 then
         self:updateValue(mouseX, 1)
-    elseif self.dragging2 then
+    elseif self.amountOfKnobs == 2 and self.dragging2 then
         self:updateValue(mouseX, 2)
     end
     self.value1 = self.filter.lowerInput
-    self.value2 = self.filter.upperInput
+    if self.amountOfKnobs == 2 then
+        self.value2 = self.filter.upperInput
+    end
 end
 
 function Slider:updateValue(mouseX, knob)
@@ -90,11 +94,11 @@ function Slider:updateValue(mouseX, knob)
     value = math.floor(math.max(self.minValue, math.min(self.maxValue, value)))
 
     if knob == 1 then
-        self.value1 = math.min(value, self.value2)
+        self.value1 = self.amountOfKnobs == 2 and math.min(value, self.value2) or value
         -- upper input effects map, text effects input box
         self.filter.lowerInput = self.value1
         self.filter.lowerInputBox.text = tostring(self.value1)
-    else
+    elseif self.amountOfKnobs == 2 then
         self.value2 = math.max(value, self.value1)
         -- upper input effects map, text effects input box
         self.filter.upperInput = self.value2
@@ -116,12 +120,14 @@ function Slider:render()
     end
     love.graphics.rectangle("fill", knobX1 - 5, self.y, 10, self.height)
 
-    -- Draw the second knob
-    local knobX2 = self.x + (self.value2 - self.minValue) / (self.maxValue - self.minValue) * self.width
-    if self.selected2 then
-        love.graphics.setColor(1, 0, 0, 1)
-    else
-        love.graphics.setColor(1, 1, 1, 1)
+    -- Draw the second knob if applicable
+    if self.amountOfKnobs == 2 then
+        local knobX2 = self.x + (self.value2 - self.minValue) / (self.maxValue - self.minValue) * self.width
+        if self.selected2 then
+            love.graphics.setColor(1, 0, 0, 1)
+        else
+            love.graphics.setColor(1, 1, 1, 1)
+        end
+        love.graphics.rectangle("fill", knobX2 - 5, self.y, 10, self.height)
     end
-    love.graphics.rectangle("fill", knobX2 - 5, self.y, 10, self.height)
 end
