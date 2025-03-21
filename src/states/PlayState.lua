@@ -20,7 +20,7 @@ function PlayState:init()
         self.turn = self.turn + 1
     end)
 
-    self.timeline = Timeline(250, WindowHeight - 60, WindowWidth * 0.65, 20)
+    self.timeline = Timeline(WindowWidth * 0.2, WindowHeight - 60, WindowWidth * 0.65, 20)
 end
 
 
@@ -37,6 +37,21 @@ function PlayState:update(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
     self.timeline:update(dt, mouseX, mouseY)
+end
+
+function PlayState:resize(w, h)
+    self.sideBar.x = w - 300
+    self.sideBar.height = h
+    self.sideBar:resize(w, h)
+
+    self.timeline.x = w * 0.2
+    self.timeline.y = h - 60
+    self.timeline.width = w * 0.65
+    self.timeline:resize(w, h)
+
+
+    self.startButton.x = 10
+    self.startButton.y = WindowHeight - 75
 end
 
 function PlayState:updateCamera(dt)

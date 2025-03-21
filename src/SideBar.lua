@@ -10,24 +10,12 @@ function SideBar:init()
     self.scrollOffset = 0
     self.maxScrollOffset = 0
 
-    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
-    self.selectedFilter = self.filters[1]
-    self:updateScrollLimits()
-    
-    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
-    self.selectedFilter = self.filters[1]
-    self:updateScrollLimits()
-    
-    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
-    self.selectedFilter = self.filters[1]
-    self:updateScrollLimits()
-    
-    self.filters[1] = Filter(WindowWidth - 280, WindowHeight / 6, 260, 140, self)
+    self.filters[1] = Filter(WindowWidth - 280, WindowHeight * 0.1, 260, 140, self)
     self.selectedFilter = self.filters[1]
     self:updateScrollLimits()
     
     self.addButton = Button(WindowWidth - 280, WindowHeight - 50, 260, 40, "Add Filter", function()
-        local newFilter = Filter(WindowWidth - 280, WindowHeight / 6 + (#self.filters * 175), 260, 140, self)
+        local newFilter = Filter(WindowWidth - 280, WindowHeight * 0.1 + (#self.filters * 175), 260, 140, self)
         table.insert(self.filters, newFilter)
         self:updateScrollLimits()
     end)
@@ -39,7 +27,8 @@ end
 
 function SideBar:moveFiltersUp()
     for i, filter in ipairs(self.filters) do
-        filter.y = WindowHeight / 6 + (i - 1) * 175 - self.scrollOffset
+        filter.y = WindowHeight * 0.1 + (i - 1) * 175 - self.scrollOffset
+        filter.x = WindowWidth - 280
     end
 end
 
@@ -55,8 +44,6 @@ function SideBar:removeFilter(filter)
 end
 
 function SideBar:update(dt, mouseX, mouseY)
-self.x = WindowWidth - 300
-self.height = WindowHeight
 
 
 self.mouseX = mouseX
@@ -65,6 +52,19 @@ self.mouseX = mouseX
     for _, filter in ipairs(self.filters) do
         filter:update(dt, mouseX, mouseY)
     end
+end
+
+function SideBar:resize(w, h)
+    self.x = w - 300
+    self.y = 0
+    self.width = 300
+    self.height = h
+    self:moveFiltersUp()
+
+    --FILTERS ALREADY CHANGE POSITION ON RESIZE
+
+    self.addButton.x = w - 280
+    self.addButton.y = h - 50
 end
 
 function SideBar:mousepressed(x, y, button)

@@ -29,6 +29,7 @@ end
 function love.resize(w, h)
     WindowWidth = w
     WindowHeight = h
+    gStateMachine:resize(w, h)
 end
 
 function love.update(dt)

@@ -21,7 +21,7 @@ function ToggleButton:render()
     love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
     love.graphics.setColor(0, 0, 0, 1) -- black text
     if self.isActive then
-        love.graphics.print("X", self.x + self.width / 2 - 4, self.y + self.height / 2 - 6)
+        love.graphics.print("X", self.x + self.width / 2 - 6, self.y + self.height / 2 - 8)
     end
     love.graphics.setColor(1, 1, 1, 1) -- reset color to white
 end

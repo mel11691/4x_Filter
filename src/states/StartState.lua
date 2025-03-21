@@ -11,6 +11,11 @@ function StartState:update(dt)
     self.button:update(dt, mouseX, mouseY)
 end
 
+function StartState:resize(w, h)
+    self.button.x = WindowWidth / 2 - 100
+    self.button.y = WindowHeight / 2 + 50
+end
+
 function StartState:mousepressed(x, y, button)
     self.button:mousepressed(x, y, button)
 end

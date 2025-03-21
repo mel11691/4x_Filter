@@ -30,6 +30,12 @@ function StateMachine:render()
 	self.current:render()
 end
 
+function StateMachine:resize(w, h)
+	if self.current and self.current.resize then
+		self.current:resize(w, h)
+	end
+end
+
 -- Forward input functions
 function StateMachine:mousepressed(x, y, button)
     if self.current and self.current.mousepressed then
