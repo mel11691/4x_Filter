@@ -27,10 +27,21 @@ function love.load()
 end
 
 function love.resize(w, h)
-    WindowWidth = w
-    WindowHeight = h
-    gStateMachine:resize(w, h)
+    local minWidth, minHeight = 600, 600
+
+    if w < minWidth or h < minHeight then
+        -- If resized below the minimum, reset to minimum size
+        love.window.setMode(math.max(w,minWidth), math.max(h,minHeight), {resizable = true})
+    else
+        -- Otherwise, allow resizing larger
+        WindowWidth = w
+        WindowHeight = h
+    end
+
+    gStateMachine:resize(WindowWidth, WindowHeight)
+    print('Window resized to: ' .. WindowWidth .. 'x' .. WindowHeight)
 end
+
 
 function love.update(dt)
     gStateMachine:update(dt)

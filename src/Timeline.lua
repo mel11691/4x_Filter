@@ -1,38 +1,49 @@
 Timeline = Class()
 
-function Timeline:init(x, y, width, height)
+function Timeline:init(x, y, width, height, playState)
     self.x = x
     self.y = y
     self.width = width
     self.height = height
-    self.playButton = Button(x, y, 20, 20, '>', function() 
+
+    self.playState = playState
+
+    self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
+        self.playState.player.start = true
+        self.playState.turn = self.playState.turn + 1
+    end)
+
+    self.playButton = Button(x + 170, y, 20, 20, '>', function() 
 
     end)
-    self.pauseButton = Button(x + 30, y, 20, 20, 'II', function() 
+    self.pauseButton = Button(x + 200, y, 20, 20, 'II', function() 
 
     end)
-    self.slider = Slider(x + 75, y, width * 0.7, height, 0, 100)
-    print(self.slider.width)
+    self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
+
 end
 
 function Timeline:update(dt , mouseX, mouseY)
+    self.startButton:update(dt, mouseX, mouseY)
     self.slider:update(dt, mouseX, mouseY)
     self.playButton:update(dt, mouseX, mouseY)
     self.pauseButton:update(dt, mouseX, mouseY)
 end
 
 function Timeline:resize(w, h)
-    self.playButton.x = self.x
+    self.startButton.x = self.x
+    self.startButton.y = self.y - 10
+    self.playButton.x = self.x + 170
     self.playButton.y = self.y
-    self.pauseButton.x = self.x + 30
+    self.pauseButton.x = self.x + 200
     self.pauseButton.y = self.y
-    self.slider.x = self.x + 75
+    self.slider.x = self.x + 235
     self.slider.y = self.y
-    self.slider.width = self.width * 0.7
-    print(self.slider.width)
+    self.slider.width = (WindowWidth > 1220) and (self.width * 0.7) or (WindowWidth - 575)
 end
 
 function Timeline:mousepressed(x, y, button)
+    self.startButton:mousepressed(x, y, button)
     self.playButton:mousepressed(x, y, button)
     self.pauseButton:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
@@ -48,7 +59,16 @@ end
 
 
 function Timeline:render()
+    self.startButton:render()
     self.playButton:render()
     self.pauseButton:render()
     self.slider:render()
+
+    love.graphics.setColor(1, 1, 1, 1)
+    love.graphics.rectangle("fill", self.x + 20, self.y - 80, 65, 50)
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.rectangle("line", self.x + 20, self.y - 80, 65, 50)
+    love.graphics.setColor(.1, .1, 1, 1)
+    love.graphics.setFont(gFonts['large'])
+    love.graphics.printf(string.format(self.playState.turn), self.x + 20, self.y - 75, 65, 'center')
 end
