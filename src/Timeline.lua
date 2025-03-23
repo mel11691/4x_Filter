@@ -25,7 +25,10 @@ end
 
 function Timeline:update(dt , mouseX, mouseY)
     self.startButton:update(dt, mouseX, mouseY)
+
     self.slider:update(dt, mouseX, mouseY)
+
+
     self.playButton:update(dt, mouseX, mouseY)
     self.pauseButton:update(dt, mouseX, mouseY)
 end

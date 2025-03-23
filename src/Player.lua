@@ -13,6 +13,7 @@ end
 
 function Player:update(dt)
     if self.start then
+        self.history = {}
         if not self.line or not self.line[3] or not self.line[4] then
             self.start = false
             return
@@ -33,6 +34,9 @@ function Player:update(dt)
             self.x = self.x + dirX * self.dx * dt
             self.y = self.y + dirY * self.dy * dt
             self.timer = self.timer + dt
+            for i = .2, self.timer, .2 do
+                table.insert(self.history, {self.x, self.y})
+            end
         end
 
         if self.timer > 1.5 then
@@ -43,8 +47,6 @@ function Player:update(dt)
             self.start = false
             self.timer = 0
         end
-        print(self.timer)
-        print(self.start)
     end
 end
 

@@ -17,9 +17,13 @@ function Slider:init(x, y, width, height, minValue, maxValue, filter, amountOfKn
     self.dragging2 = false
     self.selected1 = false
     self.selected2 = false
+
+    self.actionable = true
 end
 
 function Slider:mousepressed(x, y, button)
+    if not self.actionable then return end
+
     if button == 1 then
         local knobX1 = self.x + (self.value1 - self.minValue) / (self.maxValue - self.minValue) * self.width
         local knobX2 = self.amountOfKnobs == 2 and self.x + (self.value2 - self.minValue) / (self.maxValue - self.minValue) * self.width or nil
@@ -42,6 +46,8 @@ function Slider:mousepressed(x, y, button)
 end
 
 function Slider:mousereleased(x, y, button)
+    if not self.actionable then return end
+
     if button == 1 then
         self.dragging1 = false
         self.dragging2 = false
@@ -49,6 +55,8 @@ function Slider:mousereleased(x, y, button)
 end
 
 function Slider:keypressed(key)
+    if not self.actionable then return end
+
     if key == "left" then
         if self.selected1 then
             self.value1 = math.max(self.minValue, self.value1 - 1)
@@ -85,6 +93,15 @@ function Slider:keypressed(key)
 end
 
 function Slider:update(dt, mouseX, mouseY)
+    if not self.actionable then
+        self.dragging1 = false
+        self.dragging2 = false
+        self.selected1 = false
+        self.selected2 = false
+        return 
+
+    end
+
     if self.dragging1 then
         self:updateValue(mouseX, 1)
     elseif self.amountOfKnobs == 2 and self.dragging2 then
