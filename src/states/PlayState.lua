@@ -15,12 +15,13 @@ function PlayState:init()
     self.camY = MAP_HEIGHT / 2 - WindowHeight / 2
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
-    self.startButton = Button(10, WindowHeight - 75, 200, 50, 'Start', function()
+    
+    self.startButton = Button(10, WindowHeight - 75, 150, 50, 'Start', function()
         self.player.start = true
         self.turn = self.turn + 1
     end)
 
-    self.timeline = Timeline(WindowWidth * 0.2, WindowHeight - 60, WindowWidth * 0.65, 20)
+    self.timeline = Timeline(WindowWidth * 0.15, WindowHeight - 60, WindowWidth * 0.65, 20)
 end
 
 
@@ -38,6 +39,7 @@ function PlayState:update(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
     self.timeline:update(dt, mouseX, mouseY)
+    self.startButton:update(dt, mouseX, mouseY)
 end
 
 function PlayState:resize(w, h)
@@ -45,7 +47,7 @@ function PlayState:resize(w, h)
     self.sideBar.height = h
     self.sideBar:resize(w, h)
 
-    self.timeline.x = w * 0.2
+    self.timeline.x = w * 0.15
     self.timeline.y = h - 60
     self.timeline.width = w * 0.65
     self.timeline:resize(w, h)

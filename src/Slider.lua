@@ -124,6 +124,8 @@ function Slider:render()
     -- Draw the slider track
     love.graphics.setColor(0.1, 0.1, 1, 1)
     love.graphics.rectangle("fill", self.x, self.y + self.height / 2 - 2, self.width, 4)
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.rectangle("line", self.x, self.y + self.height / 2 - 2, self.width, 4)
 
     -- Draw the first knob
     local knobX1 = self.x + (self.value1 - self.minValue) / (self.maxValue - self.minValue) * self.width
