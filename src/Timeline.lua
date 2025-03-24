@@ -8,17 +8,20 @@ function Timeline:init(x, y, width, height, playState)
 
     self.playState = playState
 
+    --for play and pause
+    self.isPlaying = false
+
     self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
         self.playState.player.start = true
         self.playState.player.history = {}
         self.playState.turn = self.playState.turn + 1
     end)
 
-    self.playButton = Button(x + 170, y, 20, 20, '>', function() 
-
+    self.playButton = Button(x + 170, y, 20, 20, '>', function()
+        self.isPlaying = true
     end)
     self.pauseButton = Button(x + 200, y, 20, 20, 'II', function() 
-
+        self.isPlaying = false
     end)
     self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
 
@@ -40,6 +43,14 @@ function Timeline:update(dt , mouseX, mouseY)
 
     self.playButton:update(dt, mouseX, mouseY)
     self.pauseButton:update(dt, mouseX, mouseY)
+
+    -- playButton update
+    if self.isPlaying and self.slider.value1 < 100 then
+        self.slider.value1 = self.slider.value1 + 1
+    end
+    if self.slider.value1 >= 100 then
+        self.isPlaying = false
+    end
 end
 
 function Timeline:resize(w, h)
