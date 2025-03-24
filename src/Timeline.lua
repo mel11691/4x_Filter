@@ -10,6 +10,7 @@ function Timeline:init(x, y, width, height, playState)
 
     self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
         self.playState.player.start = true
+        self.playState.player.history = {}
         self.playState.turn = self.playState.turn + 1
     end)
 
@@ -27,6 +28,14 @@ function Timeline:update(dt , mouseX, mouseY)
     self.startButton:update(dt, mouseX, mouseY)
 
     self.slider:update(dt, mouseX, mouseY)
+
+    --update slider value based on player timer
+    if self.playState.player.start then
+        self.slider.actionable = false
+        self.slider.value1 = self.playState.player.timer * 100 / TIMER_LENGTH
+    else
+        self.slider.actionable = true
+    end
 
 
     self.playButton:update(dt, mouseX, mouseY)
@@ -49,6 +58,7 @@ function Timeline:mousepressed(x, y, button)
     self.startButton:mousepressed(x, y, button)
     self.playButton:mousepressed(x, y, button)
     self.pauseButton:mousepressed(x, y, button)
+    self.slider:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
 end
 

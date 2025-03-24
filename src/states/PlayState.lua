@@ -14,7 +14,7 @@ function PlayState:init()
     self.camX = MAP_WIDTH / 2 - WindowWidth / 2
     self.camY = MAP_HEIGHT / 2 - WindowHeight / 2
 
-    self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE)
+    self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
     
 
 
@@ -67,6 +67,7 @@ function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
     self.player:mousepressed(self.mouseX, self.mouseY, button)
     self.timeline:mousepressed(x, y, button)
+    print('history ' .. #self.player.history)
 end
 
 function PlayState:mousereleased(x, y, button)

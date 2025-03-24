@@ -1,6 +1,6 @@
 Player = Class{}
 
-function Player:init(x, y, size)
+function Player:init(x, y, size, playState)
     self.x = x
     self.y = y
     self.size = size
@@ -9,16 +9,20 @@ function Player:init(x, y, size)
     self.selected = false
     self.start = false
     self.timer = 0
+    self.historyTimer = 0
+    self.history = {}
+    self.playState = playState
 end
 
 function Player:update(dt)
     if self.start then
-        self.history = {}
+        -- stop player movement if line is not defined
         if not self.line or not self.line[3] or not self.line[4] then
             self.start = false
             return
         end
 
+        -- Calculate direction and move player towards the end point of the line
         local FinalX = self.line[3]
         local FinalY = self.line[4]
 
@@ -34,18 +38,32 @@ function Player:update(dt)
             self.x = self.x + dirX * self.dx * dt
             self.y = self.y + dirY * self.dy * dt
             self.timer = self.timer + dt
-            for i = .2, self.timer, .2 do
+            self.historyTimer = self.historyTimer + dt
+
+            -- updates history every 0.1 seconds
+            if self.historyTimer >= 0.1 then
                 table.insert(self.history, {self.x, self.y})
+                self.historyTimer = 0
             end
         end
 
-        if self.timer > 1.5 then
+        -- Check if player reached the end point or if timer exceeded
+        if self.timer > TIMER_LENGTH then
             self.start = false
             self.timer = 0
         end
         if distance < 1 then
             self.start = false
             self.timer = 0
+        end
+
+    --Update Player position based on timeline slider value
+    else
+        if self.history and #self.history > 0 then
+            local index = math.floor(self.playState.timeline.slider.value1 / 100 * TIMER_LENGTH / 0.1) + 1
+            index = math.min(index, #self.history)
+            self.x = self.history[index][1]
+            self.y = self.history[index][2]
         end
     end
 end
@@ -57,6 +75,8 @@ function Player:mousepressed(x, y, button)
         local distanceSquared = dx * dx + dy * dy
         if distanceSquared <= self.size * self.size then
             self.selected = true
+            -- reset player to end of history if selected
+            self.playState.timeline.slider.value1 = 100
             return true
         elseif self.selected then
             self.line = {self.x, self.y, x, y}
@@ -65,6 +85,7 @@ function Player:mousepressed(x, y, button)
             return false
         end
     end
+
     return false
 end
 
