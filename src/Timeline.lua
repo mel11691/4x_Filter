@@ -46,7 +46,11 @@ function Timeline:update(dt , mouseX, mouseY)
 
     -- playButton update
     if self.isPlaying and self.slider.value1 < 100 then
-        self.slider.value1 = self.slider.value1 + 1
+        if self.isPlaying and self.slider.value1 < 100 then
+            local remainingTime = TIMER_LENGTH * (1 - self.slider.value1 / 100)
+            self.slider.value1 = self.slider.value1 + (dt / remainingTime) * (100 - self.slider.value1)
+        end
+        
     end
     if self.slider.value1 >= 100 then
         self.isPlaying = false
