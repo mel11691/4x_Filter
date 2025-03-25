@@ -8,7 +8,7 @@
 
 ]]
 
-require 'src/Dependencies'
+require 'src/utility/Dependencies'
 
 -- FPS limit
 local FPS_CAP = 300

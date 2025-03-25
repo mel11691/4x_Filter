@@ -1,11 +1,12 @@
 Class = require 'lib/class'
 
+Rules = 'src/Rules'
 
 -- utility
-require 'src/constants'
-require 'src/StateMachine'
-require 'src/Noise'
-require 'src/CellularAutomata'
+require 'src/utility/constants'
+require 'src/utility/StateMachine'
+require 'src/utility/Noise'
+require 'src/utility/CellularAutomata'
 
 -- game states
 require 'src/states/BaseState'
