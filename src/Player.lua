@@ -11,7 +11,7 @@ function Player:init(x, y, size, playState)
     self.start = false
 
     self.timer = 0
-    self.historyTimer = 0
+    self.lastHistoryTime = love.timer.getTime()
     self.history = {}
 
     self.playState = playState
@@ -41,13 +41,13 @@ function Player:update(dt)
             self.x = self.x + dirX * self.dx * dt
             self.y = self.y + dirY * self.dy * dt
             self.timer = self.timer + dt
-            self.historyTimer = self.historyTimer + dt
-        
-            -- updates history every HISTORY_INTERVAL seconds
-            while self.historyTimer >= HISTORY_INTERVAL do
-                table.insert(self.history, {self.x, self.y})
-                self.historyTimer = self.historyTimer - HISTORY_INTERVAL
-            end
+        end
+
+        local currentTime = love.timer.getTime()
+        while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
+            -- Record the player's position in history at regular intervals
+            table.insert(self.history, {self.x, self.y})
+            self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
         end
         
 

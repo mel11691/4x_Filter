@@ -12,6 +12,7 @@ function Timeline:init(x, y, width, height, playState)
     self.isPlaying = false
 
     self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
+        self.playState.player.lastHistoryTime = love.timer.getTime()
         self.playState.player.start = true
         self.playState.player.history = {}
         self.playState.turn = self.playState.turn + 1
