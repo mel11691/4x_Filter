@@ -1,6 +1,6 @@
 Slider = Class{}
 
-function Slider:init(x, y, width, height, minValue, maxValue, filter, amountOfKnobs)
+function Slider:init(x, y, width, height, minValue, maxValue, integer, filter, amountOfKnobs)
     -- amountOfKnobs = 2 for double slider, 1 for single slider (default)
     self.amountOfKnobs = amountOfKnobs or 1
     self.x = x
@@ -10,6 +10,7 @@ function Slider:init(x, y, width, height, minValue, maxValue, filter, amountOfKn
     self.minValue = minValue
     self.maxValue = maxValue
     self.filter = filter or nil
+    self.integer = integer or false -- if true, values will be rounded to integers
 
     self.value1 = minValue
     self.value2 = (self.amountOfKnobs == 2) and maxValue or nil
@@ -118,7 +119,11 @@ end
 function Slider:updateValue(mouseX, knob)
     local relativeX = mouseX - self.x
     local value = self.minValue + (relativeX / self.width) * (self.maxValue - self.minValue)
-    value = math.floor(math.max(self.minValue, math.min(self.maxValue, value)))
+    if self.integer then
+        value = math.floor(math.max(self.minValue, math.min(self.maxValue, value)))
+    else
+        value = math.max(self.minValue, math.min(self.maxValue, value))
+    end
 
     if knob == 1 then
         self.value1 = self.amountOfKnobs == 2 and math.min(value, self.value2) or value

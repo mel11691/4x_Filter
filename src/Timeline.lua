@@ -75,10 +75,12 @@ function Timeline:mousepressed(x, y, button)
     self.pauseButton:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
+    print(self.slider.value1)
 end
 
 function Timeline:mousereleased(x, y, button)
     self.slider:mousereleased(x, y, button)
+    print(self.slider.value1)
 end
 
 function Timeline:keypressed(key)

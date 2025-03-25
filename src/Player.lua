@@ -34,18 +34,19 @@ function Player:update(dt)
         if distance > 0 then
             dirX = dirX / distance
             dirY = dirY / distance
-
+        
             self.x = self.x + dirX * self.dx * dt
             self.y = self.y + dirY * self.dy * dt
             self.timer = self.timer + dt
             self.historyTimer = self.historyTimer + dt
-
-            -- updates history every 0.1 seconds
-            if self.historyTimer >= 0.1 then
+        
+            -- updates history every HISTORY_INTERVAL seconds
+            while self.historyTimer >= HISTORY_INTERVAL do
                 table.insert(self.history, {self.x, self.y})
-                self.historyTimer = 0
+                self.historyTimer = self.historyTimer - HISTORY_INTERVAL
             end
         end
+        
 
         -- Check if player reached the end point or if timer exceeded
         if self.timer > TIMER_LENGTH then
@@ -60,11 +61,25 @@ function Player:update(dt)
     --Update Player position based on timeline slider value
     else
         if self.history and #self.history > 0 then
-            local index = math.floor(self.playState.timeline.slider.value1 / 100 * TIMER_LENGTH / 0.1) + 1
+            -- Calculate how much of the timer length has been used based on recorded history
+            local usedTime = #self.history * HISTORY_INTERVAL
+            -- Maximum slider value (0-100) corresponding to the used time
+            local maxSliderValue = (usedTime / TIMER_LENGTH) * 100
+        
+            -- Clamp the current slider value so it doesn't exceed the used portion of the timer length
+            local sliderValue = math.min(self.playState.timeline.slider.value1, maxSliderValue)
+            
+            -- Convert the slider value back into an absolute time value within TIMER_LENGTH
+            local timeAtSlider = (sliderValue / 100) * TIMER_LENGTH
+        
+            -- Calculate the corresponding index in the history based on the time
+            local index = math.floor(timeAtSlider / HISTORY_INTERVAL) + 1
             index = math.min(index, #self.history)
+            
             self.x = self.history[index][1]
             self.y = self.history[index][2]
         end
+        
     end
 end
 
