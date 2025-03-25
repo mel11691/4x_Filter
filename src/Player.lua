@@ -6,11 +6,14 @@ function Player:init(x, y, size, playState)
     self.size = size
     self.dx = PLAYER_SPEED
     self.dy = PLAYER_SPEED
+
     self.selected = false
     self.start = false
+
     self.timer = 0
     self.historyTimer = 0
     self.history = {}
+
     self.playState = playState
 end
 

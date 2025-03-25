@@ -10,6 +10,11 @@
 
 require 'src/Dependencies'
 
+-- FPS limit
+local FPS_CAP = 300
+local min_dt = 1 / FPS_CAP
+local accumulator = 0
+
 function love.load()
     love.window.setTitle('4x Filter')
     WindowWidth = 1280
@@ -44,6 +49,14 @@ end
 
 
 function love.update(dt)
+
+    -- Frame cap
+    accumulator = accumulator + dt
+    if accumulator < min_dt then
+        love.timer.sleep(min_dt - accumulator)
+    end
+    accumulator = accumulator - min_dt  -- Subtract min_dt, not reset to zero
+
     gStateMachine:update(dt)
 
     love.keyboard.keysPressed = {}
