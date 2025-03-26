@@ -16,6 +16,8 @@ local min_dt = 1 / FPS_CAP
 local accumulator = 0
 
 function love.load()
+    resetLogFile()
+
     love.window.setTitle('4x Filter')
     WindowWidth = 1280
     WindowHeight = 720
@@ -95,4 +97,20 @@ end
 function displayFPS()
     love.graphics.setColor(0, 0, 0, 1) -- set color to green
     love.graphics.print("FPS: " .. tostring(love.timer.getFPS()), 10, 10)
+end
+
+function resetLogFile()
+    local file = io.open("debug_log.txt", "w") -- "w" mode overwrites the file
+    if file then
+        file:write("Debug Log Started\n")
+        file:close()
+    end
+end
+
+function logToFile(text)
+    local file = io.open("debug_log.txt", "a") -- "a" mode appends to the file
+    if file then
+        file:write(text .. "\n")
+        file:close()
+    end
 end

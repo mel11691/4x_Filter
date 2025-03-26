@@ -31,6 +31,7 @@ function PlayState:update(dt)
     self.mouseY = mouseY + self.camY
 
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
+    logToFile('Update: ' .. love.timer.getTime())
     self.player:update(dt)
     self:updateCamera(dt)
 
@@ -67,7 +68,6 @@ function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
     self.player:mousepressed(self.mouseX, self.mouseY, button)
     self.timeline:mousepressed(x, y, button)
-    print('history ' .. #self.player.history)
 end
 
 function PlayState:mousereleased(x, y, button)
@@ -93,6 +93,7 @@ function PlayState:render()
     love.graphics.translate(-math.floor(self.camX), -math.floor(self.camY))
 
     self.map:render(self.camX, self.camY)
+    logToFile('Render: ' .. love.timer.getTime())
 
     if self.player.path then
         self.player.path:render()
