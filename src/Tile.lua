@@ -46,7 +46,7 @@ function Tile:render(r, g, b)
 
     -- Draw black outline
     love.graphics.setColor(0, 0, 0, .1)
-    love.graphics.rectangle('line', self.x, self.y, self.width, self.height)
+    --love.graphics.rectangle('line', self.x, self.y, self.width, self.height)
 
     if self.isHovering and self.hoverTime > 0.5 then
         self.tooltip:render()
