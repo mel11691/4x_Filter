@@ -28,17 +28,16 @@ function Map:createTiles()
 end
 
 function Map:update(dt, mouseX, mouseY, camX, camY)
-    local padding = TILE_SIZE * 2
+    local padding = TILE_SIZE * 10
 
-    local startX = math.max(0, math.floor((camX - padding) / TILE_SIZE))
-    local endX = math.min(self.width / TILE_SIZE, math.ceil((camX + WindowWidth + padding) / TILE_SIZE))
+    local startX = math.max(0, math.floor((mouseX - padding) / TILE_SIZE))
+    local endX = math.min(self.width / TILE_SIZE, math.ceil((mouseX + WindowWidth + padding) / TILE_SIZE))
 
-    local startY = math.max(0, math.floor((camY - padding) / TILE_SIZE))
-    local endY = math.min(self.height / TILE_SIZE, math.ceil((camY + WindowHeight + padding) / TILE_SIZE))
+    local startY = math.max(0, math.floor((mouseY - padding) / TILE_SIZE))
+    local endY = math.min(self.height / TILE_SIZE, math.ceil((mouseY + WindowHeight + padding) / TILE_SIZE))
 
     for y = startY, endY - 1 do
         for x = startX, endX - 1 do
-            local index = y * (self.width / TILE_SIZE) + x + 1
             local tile = self.tiles[y][x] 
             if tile then
                 -- Update only the tiles that are within the camera view
@@ -61,7 +60,6 @@ function Map:render(camX, camY)
 
     for y = startY, endY - 1 do
         for x = startX, endX - 1 do
-            local index = y * (self.width / TILE_SIZE) + x + 1
             local tile = self.tiles[y][x] 
             if tile then
                 -- Initialize RGB values
