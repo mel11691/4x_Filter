@@ -16,19 +16,35 @@ function Map:createTiles()
     local yinGrid = cellularAutomata:generate(MAP_WIDTH / TILE_SIZE, MAP_HEIGHT / TILE_SIZE, 20, 40)
 
     for y = 0, (MAP_HEIGHT / TILE_SIZE) - 1 do
+        self.tiles[y] = self.tiles[y] or {}
         for x = 0, (MAP_WIDTH / TILE_SIZE) - 1 do
             local yang = noiseMapYang[y][x]
             local yin = yinGrid[y + 1][x + 1] -- Adjust for 1-based indexing in CellularAutomata
 
             local tile = Tile(x * TILE_SIZE, y * TILE_SIZE, yang, yin)
-            table.insert(self.tiles, tile)
+            self.tiles[y][x] = tile
         end
     end
 end
 
-function Map:update(dt, mouseX, mouseY)
-    for _, tile in pairs(self.tiles) do
-        tile:update(dt, mouseX, mouseY)
+function Map:update(dt, mouseX, mouseY, camX, camY)
+    local padding = TILE_SIZE * 2
+
+    local startX = math.max(0, math.floor((camX - padding) / TILE_SIZE))
+    local endX = math.min(self.width / TILE_SIZE, math.ceil((camX + WindowWidth + padding) / TILE_SIZE))
+
+    local startY = math.max(0, math.floor((camY - padding) / TILE_SIZE))
+    local endY = math.min(self.height / TILE_SIZE, math.ceil((camY + WindowHeight + padding) / TILE_SIZE))
+
+    for y = startY, endY - 1 do
+        for x = startX, endX - 1 do
+            local index = y * (self.width / TILE_SIZE) + x + 1
+            local tile = self.tiles[y][x] 
+            if tile then
+                -- Update only the tiles that are within the camera view
+                tile:update(dt, mouseX, mouseY)
+            end
+        end
     end
 end
 
@@ -46,7 +62,7 @@ function Map:render(camX, camY)
     for y = startY, endY - 1 do
         for x = startX, endX - 1 do
             local index = y * (self.width / TILE_SIZE) + x + 1
-            local tile = self.tiles[index]
+            local tile = self.tiles[y][x] 
             if tile then
                 -- Initialize RGB values
                 local r, g, b = 0, 0, 0
