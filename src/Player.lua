@@ -49,19 +49,14 @@ function Player:update(dt)
             table.insert(self.history, {self.x, self.y})
             self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
         end
-        
 
         -- Check if player reached the end point or if timer exceeded
-        if self.timer > TIMER_LENGTH then
-            self.start = false
-            self.timer = 0
-        end
-        if distance < 1 then
+        if self.timer > TIMER_LENGTH or distance < 2.5 then -- padding on the distance to player doesn't glitch around end
             self.start = false
             self.timer = 0
         end
 
-    --Update Player position based on timeline slider value
+    -- Update Player position based on timeline slider value
     else
         if self.history and #self.history > 0 then
             -- Calculate how much of the timer length has been used based on recorded history
@@ -82,7 +77,6 @@ function Player:update(dt)
             self.x = self.history[index][1]
             self.y = self.history[index][2]
         end
-        
     end
 end
 
