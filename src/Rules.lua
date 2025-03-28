@@ -1,9 +1,9 @@
 
-local MovementSpeed = {
+MovementSpeed = {
     double_speed = 2,
     half_speed = 0.5,
     normal_speed = 1,
-    no_speed = 0
+    no_speed = .03
 }
 
 local rules = {
@@ -15,7 +15,7 @@ local rules = {
     },
 
     YinRanges = {
-        {min = 30, max = 40, speed = MovementSpeed.no_speed}
+        {min = 30, max = 39, speed = MovementSpeed.no_speed}
     }
 }
 

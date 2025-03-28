@@ -1,6 +1,6 @@
 Class = require 'lib/class'
 
-Rules = 'src/Rules'
+Rules = require 'src/Rules'
 
 -- utility
 require 'src/utility/constants'

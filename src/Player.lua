@@ -15,6 +15,29 @@ function Player:init(x, y, size, playState)
     self.history = {}
 
     self.playState = playState
+    self:spawnCheck() -- Check if player is on no move speed
+
+end
+
+function Player:spawnCheck()
+    -- Check if player is on no move speed
+    local tile = self.playState.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
+    if tile then
+        for _, rule in ipairs(Rules.YangRanges) do
+            if tile.yang and tile.yang >= rule.min and tile.yang <= rule.max and rule.speed == MovementSpeed.no_speed then
+                self.x = self.x - TILE_SIZE
+                self.y = self.y - TILE_SIZE
+                self:spawnCheck()
+            end
+        end
+        for _, rule in ipairs(Rules.YinRanges) do
+            if tile.yin and tile.yin >= rule.min and tile.yin <= rule.max and rule.speed == MovementSpeed.no_speed then
+                self.x = self.x - TILE_SIZE
+                self.y = self.y - TILE_SIZE
+                self:spawnCheck()
+            end
+        end
+    end
 end
 
 function Player:update(dt)
@@ -34,12 +57,30 @@ function Player:update(dt)
 
         local distance = math.sqrt(dirX * dirX + dirY * dirY)
 
+
+        -- Speed based off Yang/Yin Values
+        local yangSpeedMult = 1
+        local yinSpeedMult = 1
+
+        local tile = self.playState.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
+        for _, rule in ipairs(Rules.YangRanges) do
+            if tile and tile.yang >= rule.min and tile.yang <= rule.max then
+                yangSpeedMult = rule.speed
+            end
+        end
+
+        for _, rule in ipairs(Rules.YinRanges) do
+            if tile and tile.yin >= rule.min and tile.yin <= rule.max then
+                yangSpeedMult = rule.speed
+            end
+        end
+
         if distance > 0 then
             dirX = dirX / distance
             dirY = dirY / distance
         
-            self.x = self.x + dirX * self.dx * dt
-            self.y = self.y + dirY * self.dy * dt
+            self.x = self.x + dirX * self.dx * dt * yangSpeedMult * yinSpeedMult
+            self.y = self.y + dirY * self.dy * dt * yangSpeedMult * yinSpeedMult
             self.timer = self.timer + dt
         end
 
