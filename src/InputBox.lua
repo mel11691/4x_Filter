@@ -48,8 +48,8 @@ end
 
 function InputBox:updateOffset()
     local textWidth = love.graphics.getFont():getWidth(self.text)
-    if textWidth > self.width - 10 then
-        self.offset = textWidth - (self.width - 10)
+    if textWidth > self.width then
+        self.offset = textWidth - (self.width + 20)
     else
         self.offset = 0
     end
