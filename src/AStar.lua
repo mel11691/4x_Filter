@@ -1,9 +1,5 @@
 AStar = Class{}
 
-function AStar:init(map)
-    self.map = map
-end
-
 function AStar:findPath(startX, startY, targetX, targetY, map)
     local openSet = {}
     local closedSet = {}
@@ -13,8 +9,8 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
     local fScore = {}
 
     -- Initialize the start node
-    local startNode = {x = startX / TILE_SIZE, y = startY / TILE_SIZE}
-    local targetNode = {x = targetX / TILE_SIZE, y = targetY / TILE_SIZE}
+    local startNode = {x = math.floor(startX / TILE_SIZE), y = math.floor(startY / TILE_SIZE)}
+    local targetNode = {x = math.floor(targetX / TILE_SIZE), y = math.floor(targetY / TILE_SIZE)}
 
     gScore[startNode] = 0
     fScore[startNode] = self:heuristic(startNode, targetNode)

@@ -21,23 +21,25 @@ function Timeline:init(x, y, width, height, playState)
         self.player.history = {}
         self.playState.turn = self.playState.turn + 1
 
-        --for _, enemy in ipairs(self.enemies) do
-           -- enemy.path = AStar:findPath(enemy.x, enemy.y, self.player.x, self.player.y, self.playState.map)
-           -- enemy.history = {}
-        --end
+        for _, enemy in ipairs(self.enemies) do
+            enemy.lastHistoryTime = love.timer.getTime()
+            enemy.history = {}
+            enemy.path = AStar:findPath(enemy.x, enemy.y, self.player.x, self.player.y, self.playState.map)
+            print(enemy.path and "Path found!" or "No path found!")
+        end
     end)
 
     self.playButton = Button(x + 170, y, 20, 20, '>', function()
         self.isPlaying = true
-        --for _, enemy in ipairs(self.enemies) do
-            --enemy.start = true
-        --end
+        for _, enemy in ipairs(self.enemies) do
+            enemy.start = true
+        end
     end)
     self.pauseButton = Button(x + 200, y, 20, 20, 'II', function() 
         self.isPlaying = false
-        --for _, enemy in ipairs(self.enemies) do
-            --enemy.start = false
-        --end
+        for _, enemy in ipairs(self.enemies) do
+            enemy.start = false
+        end
     end)
     self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
 
@@ -92,12 +94,10 @@ function Timeline:mousepressed(x, y, button)
     self.pauseButton:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
-    print(self.slider.value1)
 end
 
 function Timeline:mousereleased(x, y, button)
     self.slider:mousereleased(x, y, button)
-    print(self.slider.value1)
 end
 
 function Timeline:keypressed(key)

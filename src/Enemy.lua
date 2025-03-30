@@ -8,9 +8,9 @@ function Enemy:init(x, y, size, playState)
     self.dy = PLAYER_SPEED
 
     self.playState = playState
+    self.map = playState.map
     self.player = playState.player
 
-    self.timer = playState.player.timer
     self.lastHistoryTime = love.timer.getTime()
     self.history = {}
     self.path = {}
@@ -18,7 +18,7 @@ function Enemy:init(x, y, size, playState)
 end
 
 function Enemy:update(dt)
-    if self.playState.timeline.start and math.abs(self.player.x - self.x) > PLAYER_DETECTION or math.abs(self.player.y - self.y) > PLAYER_DETECTION then
+    if self.playState.timeline.start then
         if #self.path > 0 then 
             local nextNode = self.path[1] -- Get the next node in the path
 
@@ -29,22 +29,39 @@ function Enemy:update(dt)
             local distance = math.sqrt(dirX * dirX + dirY * dirY)
 
             -- Move towards the next node if within range
-            if distance < self.dx then
+            if distance < 1 then
                 self.x = nextNode.x * TILE_SIZE
                 self.y = nextNode.y * TILE_SIZE
                 table.remove(self.path, 1) -- Remove the reached node from the path
             else
-                -- Normalize direction and move towards the next node
-                local moveX = (dirX / distance) * self.dx * dt
-                local moveY = (dirY / distance) * self.dy * dt
+                local yangSpeedMult = 1
+                local yinSpeedMult = 1
 
-                self.x = self.x + moveX
-                self.y = self.y + moveY
+                local tile = self.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
+                for _, rule in ipairs(Rules.YangRanges) do
+                    if tile and tile.yang >= rule.min and tile.yang <= rule.max then
+                        yangSpeedMult = rule.speed
+                    end
+                end
+        
+                for _, rule in ipairs(Rules.YinRanges) do
+                    if tile and tile.yin >= rule.min and tile.yin <= rule.max then
+                        yangSpeedMult = rule.speed
+                    end
+                end
+
+                -- Normalize direction and move towards the next node
+                dirX = (dirX / distance) 
+                dirY = (dirY / distance) 
+
+                self.x = self.x + dirX * self.dx * dt * yangSpeedMult * yinSpeedMult
+                self.y = self.y + dirY * self.dy * dt * yangSpeedMult * yinSpeedMult
             end
         end
         local currentTime = love.timer.getTime()
-        while (currentTime - self.player.lastHistoryTime) >= HISTORY_INTERVAL do 
+        while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
             table.insert(self.history, {self.x, self.y})
+            self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
         end
     else
         if self.history and #self.history > 0 then
