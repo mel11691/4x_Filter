@@ -11,7 +11,8 @@ function Enemy:init(x, y, size, playState)
     self.map = playState.map
     self.player = playState.player
 
-    self.timer = TIMER_LENGTH
+    self.timer = 0
+    self.pathfindingCooldown = 0
     self.lastHistoryTime = love.timer.getTime()
     self.history = {}
     self.path = {}
@@ -21,10 +22,17 @@ end
 function Enemy:update(dt)
     local playerDistance = math.sqrt((self.x - self.player.x) ^ 2 + (self.y - self.player.y) ^ 2)
     if self.playState.timeline.start and playerDistance <= 720 then
-        if self.timer >= TIMER_LENGTH then
+
+        self.pathfindingCooldown = self.pathfindingCooldown - dt
+        if self.pathfindingCooldown <= 0 then
             self.path = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
-            self.timer = 0
+            self.pathfindingCooldown = TIMER_LENGTH
         end
+
+        -- aditional path find right at end
+        --if self.timer >= TIMER_LENGTH * .8 then
+            --self.path = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
+        --end
 
         if #self.path > 0 then 
             local nextNode = self.path[1] -- Get the next node in the path
@@ -64,9 +72,12 @@ function Enemy:update(dt)
                 self.x = self.x + dirX * self.dx * dt * yangSpeedMult * yinSpeedMult
                 self.y = self.y + dirY * self.dy * dt * yangSpeedMult * yinSpeedMult
             end
-
-            self.timer = self.timer + dt
         end
+        self.timer = self.timer + dt
+        if self.timer > TIMER_LENGTH then
+            self.timer = 0
+        end
+
         local currentTime = love.timer.getTime()
         while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
             table.insert(self.history, {self.x, self.y})
