@@ -98,6 +98,14 @@ function Player:update(dt)
             self.playState.timeline.start = false
             self.selectable = true
             self.timer = 0
+            print("Player History:" .. #self.history)
+            print("Enemy History:")
+            for _, enemy in ipairs(self.playState.enemies) do
+                print(#enemy.history)
+                --for _, pos in ipairs(enemy.history) do
+                    --print(string.format("(%d, %d)", pos[1], pos[2]))
+                --end
+            end
         end
 
     -- Update Player position based on timeline slider value
