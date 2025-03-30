@@ -24,7 +24,8 @@ function Timeline:init(x, y, width, height, playState)
         for _, enemy in ipairs(self.enemies) do
             enemy.lastHistoryTime = love.timer.getTime()
             enemy.history = {}
-            enemy.path = AStar:findPath(enemy.x, enemy.y, self.player.x, self.player.y, self.playState.map)
+            enemy.timer = TIMER_LENGTH
+            --enemy.path = AStar:findPath(enemy.x, enemy.y, self.player.x, self.player.y, self.playState.map)
             print(enemy.path and "Path found!" or "No path found!")
         end
     end)
