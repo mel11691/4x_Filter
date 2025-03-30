@@ -8,7 +8,7 @@ function Player:init(x, y, size, playState)
     self.dy = PLAYER_SPEED
 
     self.selected = false
-    self.start = false
+    self.selectable = true
 
     self.timer = 0
     self.lastHistoryTime = love.timer.getTime()
@@ -41,12 +41,13 @@ function Player:spawnCheck()
 end
 
 function Player:update(dt)
-    if self.start then
+    if self.playState.timeline.start then
         -- stop player movement if line is not defined
         if not self.line or not self.line[3] or not self.line[4] then
-            self.start = false
+            self.playState.timeline.start = false
             return
         end
+        self.selectable = false
 
         -- Calculate direction and move player towards the end point of the line
         local FinalX = self.line[3]
@@ -75,14 +76,15 @@ function Player:update(dt)
             end
         end
 
-        if distance > 0 then
+        if distance > 2.5 then
             dirX = dirX / distance
             dirY = dirY / distance
         
             self.x = self.x + dirX * self.dx * dt * yangSpeedMult * yinSpeedMult
             self.y = self.y + dirY * self.dy * dt * yangSpeedMult * yinSpeedMult
-            self.timer = self.timer + dt
         end
+
+        self.timer = self.timer + dt
 
         local currentTime = love.timer.getTime()
         while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
@@ -92,8 +94,9 @@ function Player:update(dt)
         end
 
         -- Check if player reached the end point or if timer exceeded
-        if self.timer > TIMER_LENGTH or distance < 2.5 then -- padding on the distance to player doesn't glitch around end
-            self.start = false
+        if self.timer > TIMER_LENGTH then
+            self.playState.timeline.start = false
+            self.selectable = true
             self.timer = 0
         end
 
@@ -122,7 +125,7 @@ function Player:update(dt)
 end
 
 function Player:mousepressed(x, y, button)
-    if button == 1 then
+    if button == 1 and self.selectable then
         local dx = x - self.x
         local dy = y - self.y
         local distanceSquared = dx * dx + dy * dy

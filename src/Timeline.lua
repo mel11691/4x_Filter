@@ -7,22 +7,37 @@ function Timeline:init(x, y, width, height, playState)
     self.height = height
 
     self.playState = playState
+    self.player = playState.player
+    self.enemies = playState.enemies
+
+    self.start = false
 
     --for play and pause
     self.isPlaying = false
 
     self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
-        self.playState.player.lastHistoryTime = love.timer.getTime()
-        self.playState.player.start = true
-        self.playState.player.history = {}
+        self.player.lastHistoryTime = love.timer.getTime()
+        self.start = true
+        self.player.history = {}
         self.playState.turn = self.playState.turn + 1
+
+        --for _, enemy in ipairs(self.enemies) do
+           -- enemy.path = AStar:findPath(enemy.x, enemy.y, self.player.x, self.player.y, self.playState.map)
+           -- enemy.history = {}
+        --end
     end)
 
     self.playButton = Button(x + 170, y, 20, 20, '>', function()
         self.isPlaying = true
+        --for _, enemy in ipairs(self.enemies) do
+            --enemy.start = true
+        --end
     end)
     self.pauseButton = Button(x + 200, y, 20, 20, 'II', function() 
         self.isPlaying = false
+        --for _, enemy in ipairs(self.enemies) do
+            --enemy.start = false
+        --end
     end)
     self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
 
@@ -34,9 +49,9 @@ function Timeline:update(dt , mouseX, mouseY)
     self.slider:update(dt, mouseX, mouseY)
 
     --update slider value based on player timer
-    if self.playState.player.start then
+    if self.start then
         self.slider.actionable = false
-        self.slider.value1 = self.playState.player.timer * 100 / TIMER_LENGTH
+        self.slider.value1 = self.player.timer * 100 / TIMER_LENGTH
     else
         self.slider.actionable = true
     end
@@ -56,6 +71,7 @@ function Timeline:update(dt , mouseX, mouseY)
     if self.slider.value1 >= 100 then
         self.isPlaying = false
     end
+
 end
 
 function Timeline:resize(w, h)

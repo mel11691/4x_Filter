@@ -25,6 +25,8 @@ require 'src/Filter'
 require 'src/Dropdown'
 require 'src/ToggleButton'
 require 'src/Player'
+require 'src/Enemy'
+require 'src/AStar'
 require 'src/PlayerPath'
 require 'src/Timeline'
 

@@ -11,13 +11,14 @@ function PlayState:init()
     --self.map.lowerInput = self.sideBar.lowerInput
 
     -- put camera in center of map
-    self.camX = MAP_WIDTH / 2 - WindowWidth / 2
-    self.camY = MAP_HEIGHT / 2 - WindowHeight / 2
+    self.camX = 0
+    self.camY = MAP_HEIGHT - WindowHeight
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
+
+    self.enemies = {}
+    self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 300, self.camY + WindowHeight / 2 + 300, PLAYER_SIZE, self)
     
-
-
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
 end
 
@@ -33,6 +34,9 @@ function PlayState:update(dt)
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
     logToFile('Update: ' .. love.timer.getTime())
     self.player:update(dt)
+    for _, enemy in ipairs(self.enemies) do
+        enemy:update(dt)
+    end
     self:updateCamera(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
@@ -99,6 +103,9 @@ function PlayState:render()
         self.player.path:render()
     end
     self.player:render()
+    for _, enemy in ipairs(self.enemies) do
+        enemy:render()
+    end
 
     -- Reset camera
     love.graphics.origin()

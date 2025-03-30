@@ -1,0 +1,75 @@
+Enemy = Class()
+
+function Enemy:init(x, y, size, playState)
+    self.x = x
+    self.y = y
+    self.size = size
+    self.dx = PLAYER_SPEED
+    self.dy = PLAYER_SPEED
+
+    self.playState = playState
+    self.player = playState.player
+
+    self.timer = playState.player.timer
+    self.lastHistoryTime = love.timer.getTime()
+    self.history = {}
+    self.path = {}
+
+end
+
+function Enemy:update(dt)
+    if self.playState.timeline.start and math.abs(self.player.x - self.x) > PLAYER_DETECTION or math.abs(self.player.y - self.y) > PLAYER_DETECTION then
+        if #self.path > 0 then 
+            local nextNode = self.path[1] -- Get the next node in the path
+
+            -- Calculate direction to the next node
+            local dirX = (nextNode.x * TILE_SIZE) - self.x
+            local dirY = (nextNode.y * TILE_SIZE) - self.y
+
+            local distance = math.sqrt(dirX * dirX + dirY * dirY)
+
+            -- Move towards the next node if within range
+            if distance < self.dx then
+                self.x = nextNode.x * TILE_SIZE
+                self.y = nextNode.y * TILE_SIZE
+                table.remove(self.path, 1) -- Remove the reached node from the path
+            else
+                -- Normalize direction and move towards the next node
+                local moveX = (dirX / distance) * self.dx * dt
+                local moveY = (dirY / distance) * self.dy * dt
+
+                self.x = self.x + moveX
+                self.y = self.y + moveY
+            end
+        end
+        local currentTime = love.timer.getTime()
+        while (currentTime - self.player.lastHistoryTime) >= HISTORY_INTERVAL do 
+            table.insert(self.history, {self.x, self.y})
+        end
+    else
+        if self.history and #self.history > 0 then
+            -- Calculate how much of the timer length has been used based on recorded history
+            local usedTime = #self.history * HISTORY_INTERVAL
+            -- Maximum slider value (0-100) corresponding to the used time
+            local maxSliderValue = (usedTime / TIMER_LENGTH) * 100
+        
+            -- Clamp the current slider value so it doesn't exceed the used portion of the timer length
+            local sliderValue = math.min(self.playState.timeline.slider.value1, maxSliderValue)
+            
+            -- Convert the slider value back into an absolute time value within TIMER_LENGTH
+            local timeAtSlider = (sliderValue / 100) * TIMER_LENGTH
+        
+            -- Calculate the corresponding index in the history based on the time
+            local index = math.floor(timeAtSlider / HISTORY_INTERVAL) + 1
+            index = math.min(index, #self.history)
+            
+            self.x = self.history[index][1]
+            self.y = self.history[index][2]
+        end
+    end
+end
+
+function Enemy:render()
+    love.graphics.setColor(1, 0, 0) -- Red color for the enemy
+    love.graphics.circle("fill", self.x, self.y, self.size) -- Draw the enemy as a filled circle
+end
