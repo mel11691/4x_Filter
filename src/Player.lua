@@ -149,9 +149,10 @@ function Player:mousepressed(x, y, button)
             self.line = {self.x, self.y, x, y}
             self.path = PlayerPath(self.line)
             self.selected = false
-            return false
+            return true
         end
     end
+    return false
 end
 
 function Player:render()
