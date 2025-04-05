@@ -139,6 +139,9 @@ function Player:mousepressed(x, y, button)
         local distanceSquared = dx * dx + dy * dy
         if distanceSquared <= self.size * self.size then
             self.selected = true
+            if self.path then
+                self.path.selected = false
+            end
             -- reset player to end of history if selected
             self.playState.timeline.slider.value1 = 100
             return true
@@ -149,8 +152,6 @@ function Player:mousepressed(x, y, button)
             return false
         end
     end
-
-    return false
 end
 
 function Player:render()
