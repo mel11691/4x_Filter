@@ -9,7 +9,7 @@ function PlayerPath:init(line)
     self.selected = false
     self.buttonActive = false -- Add a flag to control button activation
 
-    self.waypoint = Button(self.line[2].x, self.line[2].y, 10, 10, '', function() 
+    self.waypoint = Button(math.abs(5 - self.line[2].x), math.abs(5 -self.line[2].y), 10, 10, '', function() 
         if self.selected then
             self.selected = false
         else
@@ -34,12 +34,9 @@ function PlayerPath:update(dt, mouseX, mouseY)
 
     -- Update the button only if it is active
     if self.buttonActive then
-        self.waypoint.x = self.line[self.endNode].x
-        self.waypoint.y = self.line[self.endNode].y
         self.waypoint:update(dt, mouseX, mouseY)
     end
 
-    print("Path selected: ", self.selected)
 end
 
 function PlayerPath:keypressed(key)
@@ -59,6 +56,8 @@ function PlayerPath:mousepressed(x, y, button)
            (x < self.line[self.endNode].x or x > self.line[self.endNode].x + 10 or 
             y < self.line[self.endNode].y or y > self.line[self.endNode].y + 10) then
             self.line[self.endNode + 1] = {x = x, y = y}
+            self.waypoint.x = math.abs(5 - x)
+            self.waypoint.y = math.abs(5 - y)
             self.selected = false
             return true
         end
