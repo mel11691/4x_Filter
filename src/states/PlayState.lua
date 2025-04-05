@@ -37,6 +37,10 @@ function PlayState:update(dt)
     for _, enemy in ipairs(self.enemies) do
         enemy:update(dt)
     end
+    if self.player.path then
+        self.player.path:update(dt, self.mouseX, self.mouseY)
+    end
+
     self:updateCamera(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
@@ -72,6 +76,9 @@ function PlayState:mousepressed(x, y, button)
     self.sideBar:mousepressed(x, y, button)
     self.player:mousepressed(self.mouseX, self.mouseY, button)
     self.timeline:mousepressed(x, y, button)
+    if self.player.path then
+        self.player.path:mousepressed(self.mouseX, self.mouseY, button)
+    end
 end
 
 function PlayState:mousereleased(x, y, button)
@@ -82,6 +89,9 @@ end
 function PlayState:keypressed(key)
     self.sideBar:keypressed(key)
     self.timeline:keypressed(key)
+    if self.player.path then
+        self.player.path:keypressed(key)
+    end
 end
 
 function PlayState:textinput(t)
