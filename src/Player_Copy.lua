@@ -41,7 +41,41 @@ function Player:spawnCheck()
 end
 
 function Player:update(dt)
-    
+    if self.playState.timeline.start and self.player.path then
+        self:preCalcHistory()
+        
+        if self.history and #self.history > 0 then
+            -- Calculate the time elapsed since the last history update
+            local elapsedTime = love.timer.getTime() - self.lastHistoryTime
+            -- Calculate how many history intervals have passed
+            local intervalsPassed = math.floor(elapsedTime / HISTORY_INTERVAL)
+            
+            -- Update the player's position based on the history
+            local index = math.min(intervalsPassed + 1, #self.history)
+            self.x = self.history[index][1]
+            self.y = self.history[index][2]
+        end
+    else
+        if self.history and #self.history > 0 then
+            -- Calculate how much of the timer length has been used based on recorded history
+            local usedTime = #self.history * HISTORY_INTERVAL
+            -- Maximum slider value (0-100) corresponding to the used time
+            local maxSliderValue = (usedTime / TIMER_LENGTH) * 100
+        
+            -- Clamp the current slider value so it doesn't exceed the used portion of the timer length
+            local sliderValue = math.min(self.playState.timeline.slider.value1, maxSliderValue)
+            
+            -- Convert the slider value back into an absolute time value within TIMER_LENGTH
+            local timeAtSlider = (sliderValue / 100) * TIMER_LENGTH
+        
+            -- Calculate the corresponding index in the history based on the time
+            local index = math.floor(timeAtSlider / HISTORY_INTERVAL) + 1
+            index = math.min(index, #self.history)
+            
+            self.x = self.history[index][1]
+            self.y = self.history[index][2]
+        end
+    end
 end
 
 function Player:mousepressed(x, y, button)
@@ -51,6 +85,9 @@ function Player:mousepressed(x, y, button)
         local distanceSquared = dx * dx + dy * dy
         if distanceSquared <= self.size * self.size then
             self.selected = true
+            if self.path then
+                self.path.selected = false
+            end
             -- reset player to end of history if selected
             self.playState.timeline.slider.value1 = 100
             return true
@@ -58,10 +95,9 @@ function Player:mousepressed(x, y, button)
             self.line = {self.x, self.y, x, y}
             self.path = PlayerPath(self.line)
             self.selected = false
-            return false
+            return true
         end
     end
-
     return false
 end
 
@@ -84,4 +120,16 @@ function Player:render()
     local mouthRadius = self.size / 2
     local mouthYOffset = self.size / 4
     love.graphics.arc('line', self.x, self.y + mouthYOffset, mouthRadius, 0, math.pi) -- Smiling mouth
+end
+
+function Player:preCalcHistory()
+    -- Pre-calculate the history for the player
+    self.history = {}
+    local currentTime = love.timer.getTime()
+    while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
+        for 
+        -- Record the player's position in history at regular intervals
+        table.insert(self.history, {self.x, self.y})
+        self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
+    end
 end
