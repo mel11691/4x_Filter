@@ -19,6 +19,7 @@ function Player:init(x, y, size, playState)
 
 end
 
+
 function Player:spawnCheck()
     -- Check if player is on no move speed
     local tile = self.playState.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
@@ -43,6 +44,8 @@ end
 function Player:update(dt)
     if self.playState.timeline.start and self.player.path then
         self:preCalcHistory()
+        self.lastHistoryTime = love.timer.getTime()
+        
         
         if self.history and #self.history > 0 then
             -- Calculate the time elapsed since the last history update
@@ -126,10 +129,67 @@ function Player:preCalcHistory()
     -- Pre-calculate the history for the player
     self.history = {}
     local currentTime = love.timer.getTime()
-    while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
-        for 
-        -- Record the player's position in history at regular intervals
-        table.insert(self.history, {self.x, self.y})
-        self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
+
+    local playerX = self.x
+    local playerY = self.y
+
+    local yangSpeedMult = 1
+    local yinSpeedMult = 1
+
+    local endNodeX = self.path.line[2].x
+    local endNodeY = self.path.line[2].y
+
+    local index = 2
+
+
+
+    while self.timer < TIMER_LENGTH do
+        currentTime = love.timer.getTime()
+
+        local tile = self.playState.map.tiles[math.floor(playerY / TILE_SIZE)][math.floor(playerX / TILE_SIZE)]
+        for _, rule in ipairs(Rules.YangRanges) do
+            if tile and tile.yang >= rule.min and tile.yang <= rule.max then
+                yangSpeedMult = rule.speed
+            end
+        end
+        for _, rule in ipairs(Rules.YinRanges) do
+            if tile and tile.yin >= rule.min and tile.yin <= rule.max then
+                yinSpeedMult = rule.speed
+            end
+        end
+
+        local dirX = endNodeX - playerX
+        local dirY = endNodeY - playerY
+
+        local distance = math.sqrt(dirX * dirX + dirY * dirY)
+
+        while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do 
+            if distance > 2.5 then
+                -- Normalize the direction vector
+                dirX = dirX / distance
+                dirY = dirY / distance
+    
+                -- Move towards the next node based on speed multipliers
+                playerX = playerX + (dirX * self.dx * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+                playerY = playerY + (dirY * self.dy * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+            else
+                -- If close enough to the node, snap to it and remove it from the path
+                playerX = endNodeX
+                playerY = endNodeY
+                index = index + 1
+            end
+
+            -- Record the player's position in history at regular intervals
+            table.insert(self.history, {playerX, playerY})
+            self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
+            self.timer = self.timer + HISTORY_INTERVAL
+
+            if index <= #self.path.line then
+                endNodeX = self.path.line[index].x
+                endNodeY = self.path.line[index].y
+            else
+                break -- Exit the loop if there are no more nodes in the path
+            end
+        end
     end
 end
