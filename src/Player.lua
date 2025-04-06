@@ -87,6 +87,7 @@ function Player:update(dt)
         self.timer = self.timer + dt
 
         local currentTime = love.timer.getTime()
+        -- lassHistoryTime is reset in timeline
         while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
             -- Record the player's position in history at regular intervals
             table.insert(self.history, {self.x, self.y})
