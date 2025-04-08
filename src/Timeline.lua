@@ -32,6 +32,9 @@ function Timeline:init(x, y, width, height, playState)
     end)
 
     self.playButton = Button(x + 170, y, 20, 20, '>', function()
+        if self.slider.value1 >= 100 then
+            self.slider.value1 = 0
+        end
         self.isPlaying = true
         --for _, enemy in ipairs(self.enemies) do
             --enemy.start = true
@@ -56,7 +59,7 @@ function Timeline:update(dt , mouseX, mouseY)
     --update slider value based on player timer
     if self.start then
         self.slider.actionable = false
-        self.slider.value1 = self.player.historyIndex / #self.player.history * 100 - 1
+        self.slider.value1 = self.player.historyIndex / #self.player.history * 100
 
     else
         self.slider.actionable = true
