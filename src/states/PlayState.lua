@@ -16,8 +16,8 @@ function PlayState:init()
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
 
-    self.enemies = {}
-    self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 300, self.camY + WindowHeight / 2 - 300, PLAYER_SIZE, self)
+    --self.enemies = {}
+    --self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 300, self.camY + WindowHeight / 2 - 300, PLAYER_SIZE, self)
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
 end
@@ -34,9 +34,9 @@ function PlayState:update(dt)
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
     logToFile('Update: ' .. love.timer.getTime())
     self.player:update(dt)
-    for _, enemy in ipairs(self.enemies) do
-        enemy:update(dt)
-    end
+    --for _, enemy in ipairs(self.enemies) do
+       -- enemy:update(dt)
+   -- end
     if self.player.path then
         self.player.path:update(dt, self.mouseX, self.mouseY)
     end
@@ -113,9 +113,9 @@ function PlayState:render()
         self.player.path:render()
     end
     self.player:render()
-    for _, enemy in ipairs(self.enemies) do
-        enemy:render()
-    end
+    --for _, enemy in ipairs(self.enemies) do
+        --enemy:render()
+    --end
 
     -- Reset camera
     love.graphics.origin()

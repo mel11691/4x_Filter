@@ -10,14 +10,16 @@ function Player:init(x, y, size, playState)
     self.selected = false
     self.selectable = true
 
-    self.timer = 0
+    self.historyIndex = 1
     self.lastHistoryTime = love.timer.getTime()
     self.history = {}
+    self.preCalced = false
 
     self.playState = playState
     self:spawnCheck() -- Check if player is on no move speed
 
 end
+
 
 function Player:spawnCheck()
     -- Check if player is on no move speed
@@ -41,76 +43,28 @@ function Player:spawnCheck()
 end
 
 function Player:update(dt)
-    if self.playState.timeline.start then
-        -- stop player movement if line is not defined
-        if not self.line or not self.line[3] or not self.line[4] then
-            self.playState.timeline.start = false
-            return
-        end
-        self.selectable = false
-
-        -- Calculate direction and move player towards the end point of the line
-        local FinalX = self.line[3]
-        local FinalY = self.line[4]
-
-        local dirX = FinalX - self.x
-        local dirY = FinalY - self.y
-
-        local distance = math.sqrt(dirX * dirX + dirY * dirY)
-
-
-        -- Speed based off Yang/Yin Values
-        local yangSpeedMult = 1
-        local yinSpeedMult = 1
-
-        local tile = self.playState.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
-        for _, rule in ipairs(Rules.YangRanges) do
-            if tile and tile.yang >= rule.min and tile.yang <= rule.max then
-                yangSpeedMult = rule.speed
+    --print("Start: ".. tostring(self.playState.timeline.start), "Path: " .. tostring(self.path), "PreCalced: " .. tostring(self.preCalced))
+    if self.playState.timeline.start and self.path and self.preCalced then
+        if self.history and #self.history > 0 then
+            -- Calculate the time elapsed since the last history update
+            local elapsedTime = love.timer.getTime() - self.lastHistoryTime
+            -- Calculate how many history intervals have passed
+            local intervalsPassed = math.floor(elapsedTime / HISTORY_INTERVAL)
+            
+            -- Update the player's position based on the history
+            self.historyIndex = math.min(intervalsPassed + 1, #self.history)
+            --print("History Index:", self.historyIndex, "History size:", #self.history)
+            self.x = self.history[self.historyIndex][1]
+            self.y = self.history[self.historyIndex][2]
+            if self.historyIndex >= #self.history then
+                print("End of history reached")
+                self.playState.timeline.start = false
+                self.preCalced = false
             end
         end
 
-        for _, rule in ipairs(Rules.YinRanges) do
-            if tile and tile.yin >= rule.min and tile.yin <= rule.max then
-                yangSpeedMult = rule.speed
-            end
-        end
-
-        if distance > 2.5 then
-            dirX = dirX / distance
-            dirY = dirY / distance
-        
-            self.x = self.x + dirX * self.dx * dt * yangSpeedMult * yinSpeedMult
-            self.y = self.y + dirY * self.dy * dt * yangSpeedMult * yinSpeedMult
-        end
-
-        self.timer = self.timer + dt
-
-        local currentTime = love.timer.getTime()
-        -- lassHistoryTime is reset in timeline
-        while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
-            -- Record the player's position in history at regular intervals
-            table.insert(self.history, {self.x, self.y})
-            self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
-        end
-
-        -- Check if player reached the end point or if timer exceeded
-        if self.timer > TIMER_LENGTH then
-            self.playState.timeline.start = false
-            self.selectable = true
-            self.timer = 0
-            print("Player History:" .. #self.history)
-            print("Enemy History:")
-            for _, enemy in ipairs(self.playState.enemies) do
-                print(#enemy.history)
-                --for _, pos in ipairs(enemy.history) do
-                    --print(string.format("(%d, %d)", pos[1], pos[2]))
-                --end
-            end
-        end
-
-    -- Update Player position based on timeline slider value
-    else
+    --Update the player position based on the slider value
+    elseif not self.playState.timeline.start then
         if self.history and #self.history > 0 then
             -- Calculate how much of the timer length has been used based on recorded history
             local usedTime = #self.history * HISTORY_INTERVAL
@@ -126,6 +80,8 @@ function Player:update(dt)
             -- Calculate the corresponding index in the history based on the time
             local index = math.floor(timeAtSlider / HISTORY_INTERVAL) + 1
             index = math.min(index, #self.history)
+            --print("Index:", index, "History size:", #self.history)
+            --print("X: " .. self.history[index][1], "Y: " .. self.history[index][2])
             
             self.x = self.history[index][1]
             self.y = self.history[index][2]
@@ -175,4 +131,78 @@ function Player:render()
     local mouthRadius = self.size / 2
     local mouthYOffset = self.size / 4
     love.graphics.arc('line', self.x, self.y + mouthYOffset, mouthRadius, 0, math.pi) -- Smiling mouth
+end
+
+function Player:preCalcHistory()
+    -- Pre-calculate the history for the player
+    self.history = {}
+    local currentTime = love.timer.getTime()
+
+    local playerX = self.x
+    local playerY = self.y
+
+    local yangSpeedMult = 1
+    local yinSpeedMult = 1
+
+    local endNodeX = self.path.line[2].x
+    local endNodeY = self.path.line[2].y
+
+    local index = 2
+    local timer = 0
+
+
+
+    while timer < TIMER_LENGTH do
+        currentTime = love.timer.getTime()
+
+        local tile = self.playState.map.tiles[math.floor(playerY / TILE_SIZE)][math.floor(playerX / TILE_SIZE)]
+        for _, rule in ipairs(Rules.YangRanges) do
+            if tile and tile.yang >= rule.min and tile.yang <= rule.max then
+                yangSpeedMult = rule.speed
+            end
+        end
+        for _, rule in ipairs(Rules.YinRanges) do
+            if tile and tile.yin >= rule.min and tile.yin <= rule.max then
+                yinSpeedMult = rule.speed
+            else
+                yinSpeedMult = 1
+            end
+        end
+
+        local dirX = endNodeX - playerX
+        local dirY = endNodeY - playerY
+
+        local distance = math.sqrt(dirX * dirX + dirY * dirY)
+
+        while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do 
+            if distance > 2.5 then
+                -- Normalize the direction vector
+                dirX = dirX / distance
+                dirY = dirY / distance
+    
+                -- Move towards the next node based on speed multipliers
+                playerX = playerX + (dirX * self.dx * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+                playerY = playerY + (dirY * self.dy * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+            else
+                -- If close enough to the node, snap to it and remove it from the path
+                playerX = endNodeX
+                playerY = endNodeY
+                index = index + 1
+            end
+
+            -- Record the player's position in history at regular intervals
+            table.insert(self.history, {playerX, playerY})
+            --print(#self.history, "X :" .. self.history[#self.history][1], "Y :" .. self.history[#self.history][2])
+            self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
+            timer = timer + HISTORY_INTERVAL
+
+            if index <= #self.path.line then
+                endNodeX = self.path.line[index].x
+                endNodeY = self.path.line[index].y
+            else
+                break -- Exit the loop if there are no more nodes in the path
+            end
+        end
+        self.preCalced = true
+    end
 end

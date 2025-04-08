@@ -18,29 +18,30 @@ function Timeline:init(x, y, width, height, playState)
     self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
         self.player.lastHistoryTime = love.timer.getTime()
         self.start = true
-        self.player.history = {}
+        self.player:preCalcHistory()
+        self.player.historyIndex = 1
+        self.player.lastHistoryTime = love.timer.getTime()
         self.playState.turn = self.playState.turn + 1
 
-        for _, enemy in ipairs(self.enemies) do
-            enemy.lastHistoryTime = love.timer.getTime()
-            enemy.history = {}
-            enemy.timer = 0
-            --enemy.path = AStar:findPath(enemy.x, enemy.y, self.player.x, self.player.y, self.playState.map)
-            print(enemy.path and "Path found!" or "No path found!")
-        end
+       --  for _, enemy in ipairs(self.enemies) do
+          --  enemy.lastHistoryTime = love.timer.getTime()
+            --enemy.history = {}
+            --enemy.timer = 0
+            --print(enemy.path and "Path found!" or "No path found!")
+        --end 
     end)
 
     self.playButton = Button(x + 170, y, 20, 20, '>', function()
         self.isPlaying = true
-        for _, enemy in ipairs(self.enemies) do
-            enemy.start = true
-        end
+        --for _, enemy in ipairs(self.enemies) do
+            --enemy.start = true
+        --end
     end)
     self.pauseButton = Button(x + 200, y, 20, 20, 'II', function() 
         self.isPlaying = false
-        for _, enemy in ipairs(self.enemies) do
-            enemy.start = false
-        end
+        --for _, enemy in ipairs(self.enemies) do
+            --enemy.start = false
+        --end
     end)
     self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
 
@@ -50,11 +51,13 @@ function Timeline:update(dt , mouseX, mouseY)
     self.startButton:update(dt, mouseX, mouseY)
 
     self.slider:update(dt, mouseX, mouseY)
+    
 
     --update slider value based on player timer
     if self.start then
         self.slider.actionable = false
-        self.slider.value1 = self.player.timer * 100 / TIMER_LENGTH
+        self.slider.value1 = self.player.historyIndex / #self.player.history * 100 - 1
+
     else
         self.slider.actionable = true
     end
