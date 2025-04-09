@@ -33,6 +33,7 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
         nodesTraversed = nodesTraversed + 1
         if (current.x == targetNode.x and current.y == targetNode.y) or nodesTraversed >= ASTAR_RADIUS then
             print("Path found2!")
+            logToFile("Path found2!")
             return self:reconstructPath(cameFrom, current)
         end
 
@@ -41,7 +42,7 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
         for _, neighbor in ipairs(self:getNeighbors(current)) do
             if not self:isInSet(closedSet, neighbor) then
                 local tentativeGScore = gScore[current] + self:getCost(current, neighbor, map)
-                logToFile("Neighbor: X " .. neighbor.x .. ' Y '.. neighbor.y .. " Tentative GScore: " .. tentativeGScore)
+                --logToFile("Neighbor: X " .. neighbor.x .. ' Y '.. neighbor.y .. " Tentative GScore: " .. tentativeGScore)
 
                 if not self:isInSet(openSet, neighbor) or tentativeGScore < (gScore[neighbor] or math.huge) then
                     cameFrom[neighbor] = current
@@ -49,7 +50,7 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
                     fScore[neighbor] = gScore[neighbor] + self:heuristic(neighbor, targetNode)
 
                     if not self:isInSet(openSet, neighbor) then
-                        logToFile("Adding to openSet: X " .. neighbor.x .. " Y " .. neighbor.y)
+                        --logToFile("Adding to openSet: X " .. neighbor.x .. " Y " .. neighbor.y)
                         table.insert(openSet, neighbor)
                     end
                 end
