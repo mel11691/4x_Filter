@@ -137,6 +137,8 @@ function Player:preCalcHistory()
     -- Pre-calculate the history for the player
     self.history = {}
     local currentTime = love.timer.getTime()
+    self.lastHistoryTime = currentTime
+    self.historyIndex = 1
 
     local playerX = self.x
     local playerY = self.y
@@ -203,6 +205,6 @@ function Player:preCalcHistory()
                 break -- Exit the loop if there are no more nodes in the path
             end
         end
-        self.preCalced = true
+        --self.preCalced = true
     end
 end

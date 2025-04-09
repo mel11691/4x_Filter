@@ -19,16 +19,17 @@ function Timeline:init(x, y, width, height, playState)
         self.player.lastHistoryTime = love.timer.getTime()
         self.start = true
         self.player:preCalcHistory()
-        self.player.historyIndex = 1
-        self.player.lastHistoryTime = love.timer.getTime()
         self.playState.turn = self.playState.turn + 1
 
-       --  for _, enemy in ipairs(self.enemies) do
-          --  enemy.lastHistoryTime = love.timer.getTime()
-            --enemy.history = {}
-            --enemy.timer = 0
-            --print(enemy.path and "Path found!" or "No path found!")
-        --end 
+        for _, enemy in ipairs(self.enemies) do
+            if enemy.playerDistance < PLAYER_RANGE then
+                enemy.lastHistoryTime = love.timer.getTime()
+                enemy.history = {}
+                enemy.timer = 0
+                enemy:preCalcHistory()
+            end
+        end
+        self.player.preCalced = true
     end)
 
     self.playButton = Button(x + 170, y, 20, 20, '>', function()
@@ -36,15 +37,9 @@ function Timeline:init(x, y, width, height, playState)
             self.slider.value1 = 0
         end
         self.isPlaying = true
-        --for _, enemy in ipairs(self.enemies) do
-            --enemy.start = true
-        --end
     end)
     self.pauseButton = Button(x + 200, y, 20, 20, 'II', function() 
         self.isPlaying = false
-        --for _, enemy in ipairs(self.enemies) do
-            --enemy.start = false
-        --end
     end)
     self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
 

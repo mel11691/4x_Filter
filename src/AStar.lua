@@ -20,6 +20,8 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
 
     table.insert(openSet, startNode)
 
+    local nodesTraversed = 0
+
     while #openSet > 0 do
         table.sort(openSet, function(a, b)
             return (fScore[a] or math.huge) < (fScore[b] or math.huge)
@@ -28,7 +30,8 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
 
         logToFile("Current Node: X " .. current.x .. " Y " .. current.y)
 
-        if current.x == targetNode.x and current.y == targetNode.y then
+        nodesTraversed = nodesTraversed + 1
+        if (current.x == targetNode.x and current.y == targetNode.y) or nodesTraversed >= ASTAR_RADIUS then
             print("Path found2!")
             return self:reconstructPath(cameFrom, current)
         end
@@ -59,9 +62,9 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
 end
 
 function AStar:heuristic(node, target)
-    -- Use Manhattan distance as the heuristic
-    local distance = math.abs(node.x - target.x) + math.abs(node.y - target.y)
-    return distance / 1.5 -- Adjust the heuristic to account for movement speed (1.5 is a scaling factor)
+    local dx = node.x - target.x
+    local dy = node.y - target.y
+    return math.min(math.sqrt(dx * dx + dy * dy), ASTAR_RADIUS) / 2
 end
 
 function AStar:getNeighbors(node)
@@ -70,7 +73,11 @@ function AStar:getNeighbors(node)
         {x = 0, y = -1}, -- Up
         {x = 0, y = 1},  -- Down
         {x = -1, y = 0}, -- Left
-        {x = 1, y = 0}   -- Right
+        {x = 1, y = 0},  -- Right
+        {x = -1, y = -1}, -- Up-Left (Diagonal)
+        {x = 1, y = -1},  -- Up-Right (Diagonal)
+        {x = -1, y = 1},  -- Down-Left (Diagonal)
+        {x = 1, y = 1}    -- Down-Right (Diagonal)
     }
 
     for _, dir in ipairs(directions) do
@@ -111,7 +118,10 @@ function AStar:getCost(current, neighbor, map)
         end
     end
 
-    return 1 / speed -- Lower speed means higher cost
+    -- Adjust cost for diagonal movement
+    local isDiagonal = (math.abs(current.x - neighbor.x) == 1 and math.abs(current.y - neighbor.y) == 1)
+    local baseCost = 1 / speed
+    return isDiagonal and baseCost * math.sqrt(2) or baseCost
 end
 
 function AStar:isInSet(set, node)
