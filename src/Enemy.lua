@@ -85,10 +85,11 @@ function Enemy:preCalcHistory()
 
     local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
     if pathSegment then
-        if #self.history > 0 and (self.player.history[#self.history].x == lastX and self.player.history[#self.history].y == lastY) or #self.history >= #self.player.history then
+        if (#self.history > 0 and (self.player.history[#self.history].x == lastX and self.player.history[#self.history].y == lastY)) or #self.history >= #self.player.history then
             -- end pathfinding
             self.preCalced = true
         else
+            --print("timer: " .. timer)
             while timer < TIMER_LENGTH do
                 print("lastX: " .. lastX .. " lastY: " .. lastY)
                 currentTime = love.timer.getTime()
