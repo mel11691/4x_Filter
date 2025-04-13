@@ -12,8 +12,8 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
     local targetNode = {}
     startNode.x, startNode.y = self:pixelToNode(startX, startY)
     targetNode.x, targetNode.y = self:pixelToNode(targetX, targetY)
-    print("Start Node:", startNode.x, startNode.y)
-    print("Target Node:", targetNode.x, targetNode.y)
+    logToFile("Start Node: X " .. startNode.x .. " Y " .. startNode.y)
+    logToFile("Target Node: X " .. targetNode.x .. " Y " .. targetNode.y)
 
     gScore[startNode] = 0
     fScore[startNode] = self:heuristic(startNode, targetNode)

@@ -152,12 +152,10 @@ function Player:preCalcHistory()
     local index = 2
     local timer = 0
 
-
-
     while timer < TIMER_LENGTH do
-        currentTime = love.timer.getTime()
-
         local tile = self.playState.map.tiles[math.floor(playerY / TILE_SIZE)][math.floor(playerX / TILE_SIZE)]
+        
+        -- Calculate speed multipliers
         for _, rule in ipairs(Rules.YangRanges) do
             if tile and tile.yang >= rule.min and tile.yang <= rule.max then
                 yangSpeedMult = rule.speed
@@ -173,38 +171,28 @@ function Player:preCalcHistory()
 
         local dirX = endNodeX - playerX
         local dirY = endNodeY - playerY
-
         local distance = math.sqrt(dirX * dirX + dirY * dirY)
 
-        while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do 
-            if distance > 2.5 then
-                -- Normalize the direction vector
-                dirX = dirX / distance
-                dirY = dirY / distance
-    
-                -- Move towards the next node based on speed multipliers
-                playerX = playerX + (dirX * self.dx * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
-                playerY = playerY + (dirY * self.dy * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
-            else
-                -- If close enough to the node, snap to it and remove it from the path
-                playerX = endNodeX
-                playerY = endNodeY
-                index = index + 1
-            end
-
-            -- Record the player's position in history at regular intervals
-            table.insert(self.history, {playerX, playerY})
-            --print(#self.history, "X :" .. self.history[#self.history][1], "Y :" .. self.history[#self.history][2])
-            self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
-            timer = timer + HISTORY_INTERVAL
-
-            if index <= #self.path.line then
-                endNodeX = self.path.line[index].x
-                endNodeY = self.path.line[index].y
-            else
-                break -- Exit the loop if there are no more nodes in the path
-            end
+        if distance > 2.5 then
+            -- Normalize and move
+            dirX = dirX / distance
+            dirY = dirY / distance
+            playerX = playerX + (dirX * self.dx * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+            playerY = playerY + (dirY * self.dy * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+        else
+            playerX = endNodeX
+            playerY = endNodeY
+            index = index + 1
         end
-        --self.preCalced = true
+
+        table.insert(self.history, {playerX, playerY})
+        timer = timer + HISTORY_INTERVAL
+
+        if index <= #self.path.line then
+            endNodeX = self.path.line[index].x
+            endNodeY = self.path.line[index].y
+        else
+            break
+        end
     end
 end
