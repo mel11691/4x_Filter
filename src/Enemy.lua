@@ -72,8 +72,6 @@ end
 
 function Enemy:preCalcHistory()
     self.history = {}
-    self.lastHistoryTime = love.timer.getTime()
-    local currentTime = love.timer.getTime()
     local timer = 0
 
     local lastX = self.x
@@ -84,62 +82,63 @@ function Enemy:preCalcHistory()
     local pathIndex = 1
 
     local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
+
+    local currentTime = love.timer.getTime()
+    self.lastHistoryTime = currentTime
+    
     if pathSegment then
         if (#self.history > 0 and (self.player.history[#self.history].x == lastX and self.player.history[#self.history].y == lastY)) or #self.history >= #self.player.history then
             -- end pathfinding
             self.preCalced = true
         else
-            --print("timer: " .. timer)
             while timer < TIMER_LENGTH do
-                print("lastX: " .. lastX .. " lastY: " .. lastY)
-                currentTime = love.timer.getTime()
-                for _, tileNode in ipairs(pathSegment) do
-                    local tile = self.map.tiles[math.floor(tileNode.y)][math.floor(tileNode.x)]
-                    local dirX = tile.x - lastX
-                    local dirY = tile.y - lastY
-                    print("DirX: " .. dirX .. " DirY: " .. dirY)
-
-                    local distance = math.sqrt(dirX * dirX + dirY * dirY)
-
-                    for _, rule in ipairs(Rules.YangRanges) do
-                        if tile and tile.yang >= rule.min and tile.yang <= rule.max then
-                            yangSpeedMult = rule.speed
-                        end
-                    end
-                    for _, rule in ipairs(Rules.YinRanges) do
-                        if tile and tile.yin >= rule.min and tile.yin <= rule.max then
-                            yinSpeedMult = rule.speed
-                        else
-                            yinSpeedMult = 1
-                        end
-                    end
-
-                    while (currentTime - self.lastHistoryTime) >= HISTORY_INTERVAL do
-                        if distance > 1 then
-                            print("Distance: " .. distance)
-                            -- Normalize direction and move towards the next node
-                            dirX = (dirX / distance)
-                            dirY = (dirY / distance)
-
-                            lastX = lastX + dirX * PLAYER_SPEED * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult
-                            lastY = lastY + dirY * PLAYER_SPEED * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult
-                        else
-                            print("Distance: " .. distance .. " lastX: " .. lastX .. " lastY: " .. lastY)
-                            lastX = tile.x
-                            lastY = tile.y
-                        end
-
-                        table.insert(self.history, {lastX, lastY})
-                        self.lastHistoryTime = self.lastHistoryTime + HISTORY_INTERVAL
-                        timer = timer + HISTORY_INTERVAL
+                local tile = self.map.tiles[math.floor(lastY / TILE_SIZE)][math.floor(lastX / TILE_SIZE)]
+                
+                -- Get speed multipliers from current tile
+                for _, rule in ipairs(Rules.YangRanges) do
+                    if tile and tile.yang >= rule.min and tile.yang <= rule.max then
+                        yangSpeedMult = rule.speed
                     end
                 end
+                for _, rule in ipairs(Rules.YinRanges) do
+                    if tile and tile.yin >= rule.min and tile.yin <= rule.max then
+                        yinSpeedMult = rule.speed
+                    else
+                        yinSpeedMult = 1
+                    end
+                end
+
+                -- Calculate direction to next node
+                local dirX = tile.x - lastX
+                local dirY = tile.y - lastY
+                local distance = math.sqrt(dirX * dirX + dirY * dirY)
+
+                if distance > 1 then
+                    -- Normalize the direction vector
+                    dirX = dirX / distance
+                    dirY = dirY / distance
+
+                    -- Move towards the next node based on speed multipliers
+                    lastX = lastX + (dirX * PLAYER_SPEED * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+                    lastY = lastY + (dirY * PLAYER_SPEED * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
+                    logToFile("Moving to node: " .. lastX .. ", " .. lastY)
+                else
+                    -- If close enough to the node, snap to it
+                    lastX = tile.x
+                    lastY = tile.y
+                    logToFile("Reached node: " .. lastX .. ", " .. lastY)
+                end
+
+                -- Record position and increment timer
+                table.insert(self.history, {lastX, lastY})
+                timer = timer + HISTORY_INTERVAL
+                    
                 if #self.history <= #self.player.history then
                     print("History Index:" .. #self.history)
                     local playerX = self.player.history[#self.history][1]
                     local playerY = self.player.history[#self.history][2]
-                    print("Player X: " .. playerX .. " Player Y: " .. playerY)
-                    print("lastX: " .. lastX .. " lastY: " .. lastY)
+                    --print("Player X: " .. playerX .. " Player Y: " .. playerY)
+                    --print("lastX: " .. lastX .. " lastY: " .. lastY)
                     pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map)
                     pathIndex = pathIndex + 1
                     print("Path Index: " .. pathIndex)
