@@ -92,7 +92,10 @@ function Enemy:preCalcHistory()
             self.preCalced = true
         else
             while timer < TIMER_LENGTH do
-                local tile = self.map.tiles[math.floor(lastY / TILE_SIZE)][math.floor(lastX / TILE_SIZE)]
+
+                local currentTileX = pathSegment[1].x
+                local currentTileY = pathSegment[1].y
+                local tile = self.map.tiles[math.floor(currentTileY)][math.floor(currentTileX)]
                 
                 -- Get speed multipliers from current tile
                 for _, rule in ipairs(Rules.YangRanges) do
@@ -113,7 +116,7 @@ function Enemy:preCalcHistory()
                 local dirY = tile.y - lastY
                 local distance = math.sqrt(dirX * dirX + dirY * dirY)
 
-                if distance > 1 then
+                if distance > 2.5 then
                     -- Normalize the direction vector
                     dirX = dirX / distance
                     dirY = dirY / distance
@@ -126,6 +129,7 @@ function Enemy:preCalcHistory()
                     -- If close enough to the node, snap to it
                     lastX = tile.x
                     lastY = tile.y
+                    table.remove(pathSegment, 1)
                     logToFile("Reached node: " .. lastX .. ", " .. lastY)
                 end
 
@@ -139,14 +143,16 @@ function Enemy:preCalcHistory()
                     local playerY = self.player.history[#self.history][2]
                     --print("Player X: " .. playerX .. " Player Y: " .. playerY)
                     --print("lastX: " .. lastX .. " lastY: " .. lastY)
-                    pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map)
-                    pathIndex = pathIndex + 1
+                    if not pathSegment then
+                        --print("Recalculating path")
+                        pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map)
+                        pathIndex = pathIndex + 1
+                    end
                     --print("Path Index: " .. pathIndex)
-                end
-
-                if not pathSegment then
-                    print("Break")
-                    break -- Exit the loop if no path is found
+                else
+                    --print("End of path segment")
+                    self.preCalced = true
+                    break
                 end
             end
         end
