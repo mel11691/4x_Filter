@@ -32,7 +32,7 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
 
         nodesTraversed = nodesTraversed + 1
         if (current.x == targetNode.x and current.y == targetNode.y) or nodesTraversed >= ASTAR_RADIUS then
-            print("Path found2!")
+            --print("Path found2!")
             logToFile("Path found2!")
             return self:reconstructPath(cameFrom, current)
         end

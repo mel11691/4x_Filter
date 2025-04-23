@@ -195,4 +195,5 @@ function Player:preCalcHistory()
             break
         end
     end
+    print("History Index:" .. #self.history)
 end

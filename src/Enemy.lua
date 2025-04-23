@@ -36,7 +36,7 @@ function Enemy:update(dt)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
             if self.historyIndex >= #self.history then
-                print("End of history reached")
+                --print("End of history reached")
                 self.playState.timeline.start = false
                 self.preCalced = false
             end
@@ -134,14 +134,14 @@ function Enemy:preCalcHistory()
                 timer = timer + HISTORY_INTERVAL
                     
                 if #self.history <= #self.player.history then
-                    print("History Index:" .. #self.history)
+                    --print("History Index:" .. #self.history)
                     local playerX = self.player.history[#self.history][1]
                     local playerY = self.player.history[#self.history][2]
                     --print("Player X: " .. playerX .. " Player Y: " .. playerY)
                     --print("lastX: " .. lastX .. " lastY: " .. lastY)
                     pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map)
                     pathIndex = pathIndex + 1
-                    print("Path Index: " .. pathIndex)
+                    --print("Path Index: " .. pathIndex)
                 end
 
                 if not pathSegment then
