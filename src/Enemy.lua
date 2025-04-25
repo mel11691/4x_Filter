@@ -33,7 +33,6 @@ function Enemy:update(dt)
             
             -- Update the player's position based on the history
             self.historyIndex = math.min(intervalsPassed + 1, #self.history)
-            --print("History Index:", self.historyIndex, "History size:", #self.history)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
         end

@@ -9,7 +9,7 @@ function PlayerPath:init(line)
     self.selected = false
     self.buttonActive = false -- Add a flag to control button activation
 
-    self.waypoint = Button(math.abs(5 - self.line[2].x), math.abs(5 -self.line[2].y), 10, 10, '', function() 
+    self.waypoint = Button(math.abs(5 - self.line[2].x), math.abs(5 -self.line[2].y), 15, 15, '', function() 
         if self.selected then
             self.selected = false
         else
@@ -43,6 +43,9 @@ function PlayerPath:keypressed(key)
     if self.selected and self.endNode > 2 then
         if key == 'delete' or key == 'backspace' then
             table.remove(self.line, self.endNode)
+            self.endNode = #self.line
+            self.waypoint.x = math.abs(5 - self.line[self.endNode].x)
+            self.waypoint.y = math.abs(5 - self.line[self.endNode].y)
             self.selected = false
         end
     end
@@ -53,8 +56,8 @@ function PlayerPath:mousepressed(x, y, button)
     if self.buttonActive then
         -- If you change waypoint size, change this
         if button == 1 and self.selected and 
-           (x < self.line[self.endNode].x or x > self.line[self.endNode].x + 10 or 
-            y < self.line[self.endNode].y or y > self.line[self.endNode].y + 10) then
+           (x < self.line[self.endNode].x or x > self.line[self.endNode].x + 15 or 
+            y < self.line[self.endNode].y or y > self.line[self.endNode].y + 15) then
             self.line[self.endNode + 1] = {x = x, y = y}
             self.waypoint.x = math.abs(5 - x)
             self.waypoint.y = math.abs(5 - y)

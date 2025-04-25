@@ -52,7 +52,6 @@ function Player:update(dt)
             
             -- Update the player's position based on the history
             self.historyIndex = math.min(intervalsPassed + 1, #self.history)
-            --print("History Index:", self.historyIndex, "History size:", #self.history)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
             if self.historyIndex >= #self.history then
@@ -79,8 +78,6 @@ function Player:update(dt)
             -- Calculate the corresponding index in the history based on the time
             local index = math.floor(timeAtSlider / HISTORY_INTERVAL) + 1
             index = math.min(index, #self.history)
-            --print("Index:", index, "History size:", #self.history)
-            --print("X: " .. self.history[index][1], "Y: " .. self.history[index][2])
             
             self.x = self.history[index][1]
             self.y = self.history[index][2]
