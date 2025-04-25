@@ -3,7 +3,7 @@ MovementSpeed = {
     double_speed = 2,
     normal_speed = 1,
     half_speed = 0.5,
-    no_speed = .03
+    no_speed = .1
 }
 
 local rules = {

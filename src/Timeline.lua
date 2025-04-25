@@ -11,6 +11,7 @@ function Timeline:init(x, y, width, height, playState)
     self.enemies = playState.enemies
 
     self.start = false
+    self.preCalced = false
 
     --for play and pause
     self.isPlaying = false
@@ -29,7 +30,7 @@ function Timeline:init(x, y, width, height, playState)
                 enemy:preCalcHistory()
             end
         end
-        self.player.preCalced = true
+        self.preCalced = true
     end)
 
     self.playButton = Button(x + 170, y, 20, 20, '>', function()

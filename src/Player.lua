@@ -13,7 +13,7 @@ function Player:init(x, y, size, playState)
     self.historyIndex = 1
     self.lastHistoryTime = love.timer.getTime()
     self.history = {}
-    self.preCalced = false
+
 
     self.playState = playState
     self:spawnCheck() -- Check if player is on no move speed
@@ -43,8 +43,7 @@ function Player:spawnCheck()
 end
 
 function Player:update(dt)
-    --print("Start: ".. tostring(self.playState.timeline.start), "Path: " .. tostring(self.path), "PreCalced: " .. tostring(self.preCalced))
-    if self.playState.timeline.start and self.path and self.preCalced then
+    if self.playState.timeline.start and self.path and self.playState.timeline.preCalced then
         if self.history and #self.history > 0 then
             -- Calculate the time elapsed since the last history update
             local elapsedTime = love.timer.getTime() - self.lastHistoryTime
@@ -59,7 +58,7 @@ function Player:update(dt)
             if self.historyIndex >= #self.history then
                 print("End of history reached")
                 self.playState.timeline.start = false
-                self.preCalced = false
+                self.playState.timeline.preCalced = false
             end
         end
 

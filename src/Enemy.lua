@@ -16,7 +16,6 @@ function Enemy:init(x, y, size, playState)
     self.history = {}
     self.path = {}
     self.playerDistance = math.sqrt((self.x - self.player.x) ^ 2 + (self.y - self.player.y) ^ 2)
-    self.preCalced = false
     self.historyIndex = 1
 
     self.caught = false
@@ -25,7 +24,7 @@ end
 
 function Enemy:update(dt)
     self.playerDistance = math.sqrt((self.x - self.player.x) ^ 2 + (self.y - self.player.y) ^ 2)
-    if self.playState.timeline.start and self.preCalced then
+    if self.playState.timeline.start and self.playState.timeline.preCalced then
         if self.history and #self.history > 0 then
             -- Calculate the time elapsed since the last history update
             local elapsedTime = love.timer.getTime() - self.lastHistoryTime
@@ -37,9 +36,6 @@ function Enemy:update(dt)
             --print("History Index:", self.historyIndex, "History size:", #self.history)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
-            if self.historyIndex >= #self.history then
-                self.preCalced = false
-            end
         end
 
     elseif not self.playState.timeline.start then
@@ -94,14 +90,12 @@ function Enemy:preCalcHistory()
 
             if #self.history >= #self.player.history then
                 -- end pathfinding
-                self.preCalced = true
                 timer = TIMER_LENGTH
             elseif playerDistance <= TILE_SIZE * 2 then
                 -- If close enough to the player, snap to player's position
                 lastX = self.player.history[#self.history][1]
                 lastY = self.player.history[#self.history][2]
                 table.insert(self.history, {lastX, lastY})
-                self.preCalced = true
                 self.caught = true
                 print("Enemy caught the player!")
                 timer = TIMER_LENGTH
@@ -159,7 +153,6 @@ function Enemy:preCalcHistory()
                         local playerY = self.player.history[#self.player.history][2]
 
                         pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map, false)
-                        self.preCalced = true
                     end
                 end
             end
