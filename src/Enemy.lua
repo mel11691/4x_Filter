@@ -19,6 +19,8 @@ function Enemy:init(x, y, size, playState)
     self.preCalced = false
     self.historyIndex = 1
 
+    self.caught = false
+
 end
 
 function Enemy:update(dt)
@@ -88,12 +90,24 @@ function Enemy:preCalcHistory()
     local currentTime = love.timer.getTime()
     self.lastHistoryTime = currentTime
     
-    if pathSegment then
-        if (#self.history > 0 and (self.player.history[#self.history].x == lastX and self.player.history[#self.history].y == lastY)) or #self.history >= #self.player.history then
-            -- end pathfinding
-            self.preCalced = true
-        else
-            while timer < TIMER_LENGTH do
+    if pathSegment then    
+        while timer < TIMER_LENGTH do
+            local playerDistance = math.sqrt((self.player.history[#self.player.history][1] - lastX) ^ 2 + (self.player.history[#self.player.history][2] - lastY) ^ 2)
+
+            if #self.history >= #self.player.history then
+                -- end pathfinding
+                self.preCalced = true
+                timer = TIMER_LENGTH
+            elseif playerDistance <= TILE_SIZE * 2 then
+                -- If close enough to the player, snap to player's position
+                lastX = self.player.x
+                lastY = self.player.y
+                table.insert(self.history, {lastX, lastY})
+                self.preCalced = true
+                self.caught = true
+                print("Enemy caught the player!")
+                timer = TIMER_LENGTH
+            else
 
                 local currentTileX = pathSegment[1].x
                 local currentTileY = pathSegment[1].y

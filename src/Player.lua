@@ -192,6 +192,11 @@ function Player:preCalcHistory()
             endNodeX = self.path.line[index].x
             endNodeY = self.path.line[index].y
         else
+            while timer < TIMER_LENGTH do
+                -- If we reach the end of the path, keep the last position
+                table.insert(self.history, {playerX, playerY})
+                timer = timer + HISTORY_INTERVAL
+            end
             break
         end
     end
