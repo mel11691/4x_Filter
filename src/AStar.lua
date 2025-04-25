@@ -63,7 +63,7 @@ end
 function AStar:heuristic(node, target)
     local dx = node.x - target.x
     local dy = node.y - target.y
-    return math.sqrt(dx * dx + dy * dy)
+    return math.sqrt(dx * dx + dy * dy) / .5
 end
 
 function AStar:getNeighbors(node)
