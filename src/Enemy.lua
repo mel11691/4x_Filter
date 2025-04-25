@@ -82,12 +82,7 @@ function Enemy:preCalcHistory()
     local pathIndex = 1
 
     local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
-    print("lastX: " .. lastX / TILE_SIZE .. " lastY: " .. lastY / TILE_SIZE)
-    print("Player X: " .. self.player.x / TILE_SIZE .. " Player Y: " .. self.player.y / TILE_SIZE)
-    print("Path Segment Length: " .. #pathSegment)
-    for i, segment in ipairs(pathSegment) do
-        print("Path Segment[" .. i .. "] X: " .. segment.x .. " Y: " .. segment.y)
-    end
+
 
 
     local currentTime = love.timer.getTime()
