@@ -12,8 +12,9 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
     local targetNode = {}
     startNode.x, startNode.y = self:pixelToNode(startX, startY)
     targetNode.x, targetNode.y = self:pixelToNode(targetX, targetY)
-    logToFile("Start Node: X " .. startNode.x .. " Y " .. startNode.y)
-    logToFile("Target Node: X " .. targetNode.x .. " Y " .. targetNode.y)
+    startNode.depth = 0         -- initialize depth
+    --logToFile("Start Node: X " .. startNode.x .. " Y " .. startNode.y)
+    --logToFile("Target Node: X " .. targetNode.x .. " Y " .. targetNode.y)
 
     gScore[startNode] = 0
     fScore[startNode] = self:heuristic(startNode, targetNode)
@@ -28,11 +29,10 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
         end)
         local current = table.remove(openSet, 1)
 
-        logToFile("Current Node: X " .. current.x .. " Y " .. current.y)
+        --logToFile("Current Node: X " .. current.x .. " Y " .. current.y)
 
-        nodesTraversed = nodesTraversed + 1
-        if (current.x == targetNode.x and current.y == targetNode.y) or nodesTraversed >= ASTAR_RADIUS then
-            --print("Path found2!")
+        -- Terminate if target reached or depth limit reached:
+        if (current.x == targetNode.x and current.y == targetNode.y) or current.depth >= ASTAR_RADIUS then
             logToFile("Path found2!")
             return self:reconstructPath(cameFrom, current)
         end
@@ -42,15 +42,13 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
         for _, neighbor in ipairs(self:getNeighbors(current)) do
             if not self:isInSet(closedSet, neighbor) then
                 local tentativeGScore = gScore[current] + self:getCost(current, neighbor, map)
-                --logToFile("Neighbor: X " .. neighbor.x .. ' Y '.. neighbor.y .. " Tentative GScore: " .. tentativeGScore)
-
                 if not self:isInSet(openSet, neighbor) or tentativeGScore < (gScore[neighbor] or math.huge) then
                     cameFrom[neighbor] = current
                     gScore[neighbor] = tentativeGScore
                     fScore[neighbor] = gScore[neighbor] + self:heuristic(neighbor, targetNode)
+                    neighbor.depth = current.depth + 1    -- set neighbor depth
 
                     if not self:isInSet(openSet, neighbor) then
-                        --logToFile("Adding to openSet: X " .. neighbor.x .. " Y " .. neighbor.y)
                         table.insert(openSet, neighbor)
                     end
                 end
@@ -65,7 +63,7 @@ end
 function AStar:heuristic(node, target)
     local dx = node.x - target.x
     local dy = node.y - target.y
-    return math.min(math.sqrt(dx * dx + dy * dy), ASTAR_RADIUS) / 2
+    return math.sqrt(dx * dx + dy * dy)
 end
 
 function AStar:getNeighbors(node)
@@ -135,10 +133,10 @@ function AStar:isInSet(set, node)
 end
 
 function AStar:reconstructPath(cameFrom, current)
-    local path = {current}
+    local path = { { x = current.x * NODE_SIZE, y = current.y * NODE_SIZE } }
     while cameFrom[current] do
         current = cameFrom[current]
-        local tile = {x = current.x * NODE_SIZE, y = current.y * NODE_SIZE}
+        local tile = { x = current.x * NODE_SIZE, y = current.y * NODE_SIZE }
         table.insert(path, 1, tile)
     end
     return path
