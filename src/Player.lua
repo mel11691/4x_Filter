@@ -196,7 +196,9 @@ function Player:preCalcHistory()
                 -- If we reach the end of the path, keep the last position
                 table.insert(self.history, {playerX, playerY})
                 timer = timer + HISTORY_INTERVAL
+                
             end
+            print("Reached end. History size: " .. #self.history)
             break
         end
     end

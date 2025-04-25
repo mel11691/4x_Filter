@@ -38,8 +38,6 @@ function Enemy:update(dt)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
             if self.historyIndex >= #self.history then
-                --print("End of history reached")
-                self.playState.timeline.start = false
                 self.preCalced = false
             end
         end
@@ -100,8 +98,8 @@ function Enemy:preCalcHistory()
                 timer = TIMER_LENGTH
             elseif playerDistance <= TILE_SIZE * 2 then
                 -- If close enough to the player, snap to player's position
-                lastX = self.player.x
-                lastY = self.player.y
+                lastX = self.player.history[#self.history][1]
+                lastY = self.player.history[#self.history][2]
                 table.insert(self.history, {lastX, lastY})
                 self.preCalced = true
                 self.caught = true
