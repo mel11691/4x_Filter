@@ -1,6 +1,6 @@
 AStar = Class{}
 
-function AStar:findPath(startX, startY, targetX, targetY, map)
+function AStar:findPath(startX, startY, targetX, targetY, map, partial)
     local openSet = {}
     local closedSet = {}
     local cameFrom = {}
@@ -32,7 +32,7 @@ function AStar:findPath(startX, startY, targetX, targetY, map)
         --logToFile("Current Node: X " .. current.x .. " Y " .. current.y)
 
         -- Terminate if target reached or depth limit reached:
-        if (current.x == targetNode.x and current.y == targetNode.y) or current.depth >= ASTAR_RADIUS then
+        if (current.x == targetNode.x and current.y == targetNode.y) or partial and current.depth >= ASTAR_RADIUS then
             logToFile("Path found2!")
             return self:reconstructPath(cameFrom, current)
         end

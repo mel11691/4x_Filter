@@ -81,7 +81,7 @@ function Enemy:preCalcHistory()
     local yinSpeedMult = 1
     local pathIndex = 1
 
-    local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
+    local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map, true)
 
 
 
@@ -138,25 +138,16 @@ function Enemy:preCalcHistory()
                 timer = timer + HISTORY_INTERVAL
                 if  #pathSegment == 0 then
                     if #self.history <= #self.player.history then
-                        --print("History Index:" .. #self.history)
                         local playerX = self.player.history[#self.history][1]
                         local playerY = self.player.history[#self.history][2]
-                        --print("Player X: " .. playerX .. " Player Y: " .. playerY)
-                        --print("lastX: " .. lastX .. " lastY: " .. lastY)
                         
-                        pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map)
-                        print("lastX: " .. lastX / TILE_SIZE .. " lastY: " .. lastY / TILE_SIZE)
-                        print("Player X: " .. playerX / TILE_SIZE .. " Player Y: " .. playerY / TILE_SIZE)
-                        print("Path Segment Length: " .. #pathSegment)
-                        for i, segment in ipairs(pathSegment) do
-                            print("Path Segment[" .. i .. "] X: " .. segment.x .. " Y: " .. segment.y)
-                        end
-                        pathIndex = pathIndex + 1
-                        --print("Path Index: " .. pathIndex)
+                        pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map, true)
                     else
-                        print("End of path segment")
+                        local playerX = self.player.history[#self.player.history][1]
+                        local playerY = self.player.history[#self.player.history][2]
+
+                        pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map, false)
                         self.preCalced = true
-                        break
                     end
                 end
             end
