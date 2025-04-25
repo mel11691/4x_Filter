@@ -82,6 +82,13 @@ function Enemy:preCalcHistory()
     local pathIndex = 1
 
     local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map)
+    print("lastX: " .. lastX / TILE_SIZE .. " lastY: " .. lastY / TILE_SIZE)
+    print("Player X: " .. self.player.x / TILE_SIZE .. " Player Y: " .. self.player.y / TILE_SIZE)
+    print("Path Segment Length: " .. #pathSegment)
+    for i, segment in ipairs(pathSegment) do
+        print("Path Segment[" .. i .. "] X: " .. segment.x .. " Y: " .. segment.y)
+    end
+
 
     local currentTime = love.timer.getTime()
     self.lastHistoryTime = currentTime
@@ -124,35 +131,38 @@ function Enemy:preCalcHistory()
                     -- Move towards the next node based on speed multipliers
                     lastX = lastX + (dirX * PLAYER_SPEED * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
                     lastY = lastY + (dirY * PLAYER_SPEED * HISTORY_INTERVAL * yangSpeedMult * yinSpeedMult)
-                    logToFile("Moving to node: " .. lastX .. ", " .. lastY)
                 else
                     -- If close enough to the node, snap to it
                     lastX = tile.x
                     lastY = tile.y
                     table.remove(pathSegment, 1)
-                    logToFile("Reached node: " .. lastX .. ", " .. lastY)
                 end
 
                 -- Record position and increment timer
                 table.insert(self.history, {lastX, lastY})
                 timer = timer + HISTORY_INTERVAL
-                    
-                if #self.history <= #self.player.history then
-                    --print("History Index:" .. #self.history)
-                    local playerX = self.player.history[#self.history][1]
-                    local playerY = self.player.history[#self.history][2]
-                    --print("Player X: " .. playerX .. " Player Y: " .. playerY)
-                    --print("lastX: " .. lastX .. " lastY: " .. lastY)
-                    if not pathSegment then
-                        --print("Recalculating path")
+                if  #pathSegment == 0 then
+                    if #self.history <= #self.player.history then
+                        --print("History Index:" .. #self.history)
+                        local playerX = self.player.history[#self.history][1]
+                        local playerY = self.player.history[#self.history][2]
+                        --print("Player X: " .. playerX .. " Player Y: " .. playerY)
+                        --print("lastX: " .. lastX .. " lastY: " .. lastY)
+                        
                         pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map)
+                        print("lastX: " .. lastX / TILE_SIZE .. " lastY: " .. lastY / TILE_SIZE)
+                        print("Player X: " .. playerX / TILE_SIZE .. " Player Y: " .. playerY / TILE_SIZE)
+                        print("Path Segment Length: " .. #pathSegment)
+                        for i, segment in ipairs(pathSegment) do
+                            print("Path Segment[" .. i .. "] X: " .. segment.x .. " Y: " .. segment.y)
+                        end
                         pathIndex = pathIndex + 1
+                        --print("Path Index: " .. pathIndex)
+                    else
+                        print("End of path segment")
+                        self.preCalced = true
+                        break
                     end
-                    --print("Path Index: " .. pathIndex)
-                else
-                    --print("End of path segment")
-                    self.preCalced = true
-                    break
                 end
             end
         end
