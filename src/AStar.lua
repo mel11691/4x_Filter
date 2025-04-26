@@ -105,7 +105,7 @@ function AStar:getCost(current, neighbor, map)
     local speed = 1
     for _, rule in ipairs(Rules.YangRanges) do
         if tile.yang and tile.yang >= rule.min and tile.yang <= rule.max then
-            speed = rule.speed
+            speed = math.min(rule.speed, 1)
             break
         end
     end

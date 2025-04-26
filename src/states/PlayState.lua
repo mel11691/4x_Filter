@@ -128,8 +128,10 @@ function PlayState:render()
     self.sideBar:render()
     self.timeline:render()
 
-    if self.enemies[1].caught then
-        love.graphics.setColor(1, 0, 0, 1) -- Red color for caught message
-        love.graphics.printf("You caught the enemy!", 0, WindowHeight / 2 - 20, WindowWidth, 'center')
+    for _, enemy in ipairs(self.enemies) do
+        if enemy.caught then
+            love.graphics.setColor(1, 0, 0, 1) -- Red color for caught message
+        love.graphics.printf("Enemy caught you!", 0, WindowHeight / 2 - 20, WindowWidth, 'center')
+        end
     end
 end

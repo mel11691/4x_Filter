@@ -36,8 +36,18 @@ function Enemy:update(dt)
             self.historyIndex = math.min(intervalsPassed + 1, #self.history)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
+            
+            --Precalced history catching logic
             if self.historyIndex >= #self.history and self.willCatch then
+                print("Enemy preCalced history caught the player!" .. love.timer.getTime())
+                --self.caught = true
+                --self.playState.timeline.start = false
+            end
+
+            --Alternate realtime collision detection
+            if self.playerDistance + 2 <= self.size + self.player.size then
                 self.caught = true
+                print("Enemy caught the player live!" .. love.timer.getTime())
                 self.playState.timeline.start = false
             end
         end
@@ -95,14 +105,18 @@ function Enemy:preCalcHistory()
             if #self.history >= #self.player.history then
                 -- end pathfinding
                 timer = TIMER_LENGTH
-            elseif playerDistance <= TILE_SIZE * 2 then
+            --[[
+                THIS WHOLE LINE IF NEEDED, WILL NEED SOME WORK
+
+                elseif playerDistance <= TILE_SIZE * 2 then
                 -- If close enough to the player, snap to player's position
                 lastX = self.player.history[#self.history][1]
                 lastY = self.player.history[#self.history][2]
                 table.insert(self.history, {lastX, lastY})
                 self.willCatch = true
-                print("Enemy caught the player!")
-                timer = TIMER_LENGTH
+                print("Enemy will catch the player!")
+                timer = TIMER_LENGTH 
+                ]]
             else
 
                 local currentTileX = pathSegment[1].x
