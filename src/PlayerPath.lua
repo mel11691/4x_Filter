@@ -5,7 +5,8 @@ function PlayerPath:init(line)
     self.line[1] = {x = line[1], y = line[2]}
     self.line[2] = {x = line[3], y = line[4]}
 
-    self.endnode = #self.line
+    self.endNode = #self.line
+    print("line length: " .. #self.line)
     self.selected = false
     self.buttonActive = false -- Add a flag to control button activation
 
@@ -30,7 +31,7 @@ function PlayerPath:update(dt, mouseX, mouseY)
         end
     end
 
-    self.endNode = #self.line
+    
 
     -- Update the button only if it is active
     if self.buttonActive then
@@ -59,6 +60,7 @@ function PlayerPath:mousepressed(x, y, button)
            (x < self.line[self.endNode].x or x > self.line[self.endNode].x + 15 or 
             y < self.line[self.endNode].y or y > self.line[self.endNode].y + 15) then
             self.line[self.endNode + 1] = {x = x, y = y}
+            self.endNode = #self.line
             self.waypoint.x = math.abs(5 - x)
             self.waypoint.y = math.abs(5 - y)
             self.selected = false
