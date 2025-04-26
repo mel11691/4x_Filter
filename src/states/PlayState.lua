@@ -17,7 +17,12 @@ function PlayState:init()
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
 
     self.enemies = {}
-    self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 300, self.camY + WindowHeight / 2 - 300, PLAYER_SIZE, self)
+    self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
+    for i = 2, 10 do
+        local x = math.random(1000, MAP_WIDTH)
+        local y = math.random(0, MAP_HEIGHT)
+        self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
+    end
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
 end
