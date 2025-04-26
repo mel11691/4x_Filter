@@ -115,5 +115,6 @@ function SideBar:render()
         love.graphics.rectangle('fill', self.x + self.width - 10, scrollBarY, 10, scrollBarHeight)
     end
 
+    love.graphics.setColor(1, 1, 1, 1)
     self.addButton:render()
 end

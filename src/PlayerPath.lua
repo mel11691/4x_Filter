@@ -76,6 +76,9 @@ function PlayerPath:render()
     for i = 1, #self.line - 1 do
         love.graphics.line(self.line[i].x, self.line[i].y, self.line[i + 1].x, self.line[i + 1].y)
     end
+    
+    --light yellow
+    love.graphics.setColor(1, 1, 0, 1)
     self.waypoint:render()
 
 end

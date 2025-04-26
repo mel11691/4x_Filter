@@ -16,6 +16,9 @@ function PlayState:init()
 
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
 
+    self.scrolls = {}
+    self.scrolls[1] = Button(self.camX + WindowWidth / 2 + 150, self.camY + WindowHeight / 2 - 150, 55, 65, 'Scroll', self.sideBar)
+
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
     for i = 2, 10 do
@@ -44,6 +47,12 @@ function PlayState:update(dt)
     end
     if self.player.path then
         self.player.path:update(dt, self.mouseX, self.mouseY)
+    end
+
+    for _, scroll in ipairs(self.scrolls) do
+        if scroll.activated then
+            scroll:update(dt, self.mouseX, self.mouseY)
+        end
     end
 
     self:updateCamera(dt)
@@ -84,6 +93,10 @@ function PlayState:mousepressed(x, y, button)
     if self.player.path then
         self.player.path:mousepressed(self.mouseX, self.mouseY, button)
     end
+
+    for _, scroll in ipairs(self.scrolls) do
+        scroll:mousepressed(x, y, button)
+    end
 end
 
 function PlayState:mousereleased(x, y, button)
@@ -114,6 +127,11 @@ function PlayState:render()
     self.map:render(self.camX, self.camY)
     logToFile('Render: ' .. love.timer.getTime())
 
+    for _, scroll in ipairs(self.scrolls) do
+        love.graphics.setColor(0.8, 0.52, 0.25, 1) -- Light brown color
+        scroll:render()
+    end
+
     if self.player.path then
         self.player.path:render()
     end
@@ -121,6 +139,8 @@ function PlayState:render()
     for _, enemy in ipairs(self.enemies) do
         enemy:render()
     end
+
+  
 
     -- Reset camera
     love.graphics.origin()

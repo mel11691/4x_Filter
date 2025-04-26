@@ -109,8 +109,11 @@ end
 
 
 function Timeline:render()
+    love.graphics.setColor(0, 0, .8, .7)
     self.startButton:render()
+    love.graphics.setColor(0, 0, .8, .7)
     self.playButton:render()
+    love.graphics.setColor(0, 0, .8, .7)
     self.pauseButton:render()
     self.slider:render()
 
