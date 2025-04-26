@@ -18,6 +18,7 @@ function Enemy:init(x, y, size, playState)
     self.playerDistance = math.sqrt((self.x - self.player.x) ^ 2 + (self.y - self.player.y) ^ 2)
     self.historyIndex = 1
 
+    self.willCatch = false
     self.caught = false
 
 end
@@ -35,6 +36,10 @@ function Enemy:update(dt)
             self.historyIndex = math.min(intervalsPassed + 1, #self.history)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
+            if self.historyIndex >= #self.history and self.willCatch then
+                self.caught = true
+                self.playState.timeline.start = false
+            end
         end
 
     elseif not self.playState.timeline.start then
@@ -95,7 +100,7 @@ function Enemy:preCalcHistory()
                 lastX = self.player.history[#self.history][1]
                 lastY = self.player.history[#self.history][2]
                 table.insert(self.history, {lastX, lastY})
-                self.caught = true
+                self.willCatch = true
                 print("Enemy caught the player!")
                 timer = TIMER_LENGTH
             else
