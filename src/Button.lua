@@ -9,6 +9,7 @@ function Button:init(x, y, width, height, text, callback)
     self.callback = callback
 
     self.isHovering = false
+    self.selected = false
 end
 
 function Button:update(dt, mouseX, mouseY)
@@ -24,7 +25,7 @@ function Button:mousepressed(x, y, button)
 end
 
 function Button:render()
-    if self.isHovering then
+    if self.isHovering or self.selected then
         love.graphics.setColor(0.5, 0.5, 0.5, 1)
     else
         love.graphics.setColor(1, 1, 1, 1)

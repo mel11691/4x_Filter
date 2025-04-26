@@ -7,14 +7,13 @@ function PlayerPath:init(line)
 
     self.endNode = #self.line
     print("line length: " .. #self.line)
-    self.selected = false
     self.buttonActive = false -- Add a flag to control button activation
 
     self.waypoint = Button(math.abs(5 - self.line[2].x), math.abs(5 -self.line[2].y), 15, 15, '', function() 
-        if self.selected then
-            self.selected = false
+        if self.waypoint.selected then
+            self.waypoint.selected = false
         else
-            self.selected = true
+            self.waypoint.selected = true
         end
     end)
 
@@ -41,13 +40,13 @@ function PlayerPath:update(dt, mouseX, mouseY)
 end
 
 function PlayerPath:keypressed(key)
-    if self.selected and self.endNode > 2 then
+    if self.waypoint.selected and self.endNode > 2 then
         if key == 'delete' or key == 'backspace' then
             table.remove(self.line, self.endNode)
             self.endNode = #self.line
             self.waypoint.x = math.abs(5 - self.line[self.endNode].x)
             self.waypoint.y = math.abs(5 - self.line[self.endNode].y)
-            self.selected = false
+            self.waypoint.selected = false
         end
     end
 end
@@ -55,15 +54,14 @@ end
 function PlayerPath:mousepressed(x, y, button)
     -- Only process mouse presses if the button is active
     if self.buttonActive then
-        -- If you change waypoint size, change this
-        if button == 1 and self.selected and 
-           (x < self.line[self.endNode].x or x > self.line[self.endNode].x + 15 or 
-            y < self.line[self.endNode].y or y > self.line[self.endNode].y + 15) then
+        if button == 1 and self.waypoint.selected and 
+           (x < self.waypoint.x or x > self.waypoint.x + self.waypoint.width or 
+            y < self.waypoint.y or y > self.waypoint.y + self.waypoint.height) then
             self.line[self.endNode + 1] = {x = x, y = y}
             self.endNode = #self.line
             self.waypoint.x = math.abs(5 - x)
             self.waypoint.y = math.abs(5 - y)
-            self.selected = false
+            self.waypoint.selected = false
             return true
         end
 
