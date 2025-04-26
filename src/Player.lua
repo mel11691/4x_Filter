@@ -13,6 +13,7 @@ function Player:init(x, y, size, playState)
     self.historyIndex = 1
     self.lastHistoryTime = love.timer.getTime()
     self.history = {}
+    self.lineIndex = 2
 
 
     self.playState = playState
@@ -101,6 +102,7 @@ function Player:mousepressed(x, y, button)
         elseif self.selected then
             self.line = {self.x, self.y, x, y}
             self.path = PlayerPath(self.line)
+            self.lineIndex = 2
             self.selected = false
             return true
         end
@@ -145,7 +147,6 @@ function Player:preCalcHistory()
     local endNodeX = self.path.line[2].x
     local endNodeY = self.path.line[2].y
 
-    local index = 2
     local timer = 0
 
     while timer < TIMER_LENGTH do
@@ -178,15 +179,15 @@ function Player:preCalcHistory()
         else
             playerX = endNodeX
             playerY = endNodeY
-            index = index + 1
+            self.lineIndex = self.lineIndex + 1
         end
 
         table.insert(self.history, {playerX, playerY})
         timer = timer + HISTORY_INTERVAL
 
-        if index <= #self.path.line then
-            endNodeX = self.path.line[index].x
-            endNodeY = self.path.line[index].y
+        if self.lineIndex <= #self.path.line then
+            endNodeX = self.path.line[self.lineIndex].x
+            endNodeY = self.path.line[self.lineIndex].y
         else
             while timer < TIMER_LENGTH do
                 -- If we reach the end of the path, keep the last position

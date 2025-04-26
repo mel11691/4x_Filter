@@ -1,5 +1,9 @@
 PlayerPath = Class{}
 
+--[[
+    TODO: FIX PLAYER ROUTING WHEN LEAVING UP WAYPOINTS
+]]
+
 function PlayerPath:init(line)
     self.line = {}
     self.line[1] = {x = line[1], y = line[2]}
