@@ -17,7 +17,15 @@ function PlayState:init()
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
 
     self.scrolls = {}
-    self.scrolls[1] = Button(self.camX + WindowWidth / 2 + 150, self.camY + WindowHeight / 2 - 150, 55, 65, 'Scroll', self.sideBar)
+    self.scrolls[1] = Button(self.camX + WindowWidth / 2 + 150, self.camY + WindowHeight / 2 - 150, 55, 65, 'Scroll', function()
+        print('Scroll button clicked')
+        self.scrolls[1].selected = true
+        self.scrolls[1].metaText = 'Scroll 1'
+        self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
+            self.scrolls[1].selected = false
+            self.closeButton = nil -- Remove close button after clicking
+        end)
+    end)
 
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
@@ -50,12 +58,18 @@ function PlayState:update(dt)
     end
 
     for _, scroll in ipairs(self.scrolls) do
-        if scroll.activated then
+        --if scroll.activated then
             scroll:update(dt, self.mouseX, self.mouseY)
-        end
+        --end
     end
 
+
     self:updateCamera(dt)
+
+    
+    if self.closeButton then
+        self.closeButton:update(dt, mouseX, mouseY)
+    end
 
     self.sideBar:update(dt, mouseX, mouseY)
     self.timeline:update(dt, mouseX, mouseY)
@@ -95,7 +109,11 @@ function PlayState:mousepressed(x, y, button)
     end
 
     for _, scroll in ipairs(self.scrolls) do
-        scroll:mousepressed(x, y, button)
+        scroll:mousepressed(self.mouseX, self.mouseY, button)
+    end
+
+    if self.closeButton then
+        self.closeButton:mousepressed(x, y, button)
     end
 end
 
@@ -145,8 +163,26 @@ function PlayState:render()
     -- Reset camera
     love.graphics.origin()
 
+
+
     self.sideBar:render()
     self.timeline:render()
+
+    for _, scroll in ipairs(self.scrolls) do
+        if scroll.selected then
+            love.graphics.setColor(1, 1, 1, 1)
+            love.graphics.rectangle('fill', 40, 40, WindowWidth - 380, WindowHeight - 120)
+            love.graphics.setColor(0, 0, 0, 1)
+            love.graphics.rectangle('line', 40, 40, WindowWidth - 380, WindowHeight - 120)
+            love.graphics.setFont(gFonts['medium'])
+            love.graphics.printf("Scroll selected: " .. scroll.metaText, 40, 50, WindowWidth - 380, 'center')
+        end
+    end
+
+    if self.closeButton then
+        love.graphics.setColor(1, 0, 0, 1)
+        self.closeButton:render()
+    end
 
     for _, enemy in ipairs(self.enemies) do
         if enemy.caught then
