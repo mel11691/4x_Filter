@@ -8,15 +8,15 @@ MovementSpeed = {
 }
 
 local mireMin = math.random(1, 70)
-local mireMax = math.min(math.max(math.random(mireMin + 20, 100), mireMin + 50), 100)
+local mireMax = math.min(math.min(math.random(mireMin + 20, 100), mireMin + 50), 100)
 
 
 local boostMin, boostMax
 if mireMin > 50 then
-    boostMin = math.random(1, mireMin - 20)
-    boostMax = math.random(boostMin + 20, mireMin - 1)
+    boostMax = math.random(20, mireMin - 1)
+    boostMin = math.random(1, boostMax - 20)
 else
-    boostMin = math.random(51, 80)
+    boostMin = math.random(mireMax + 1, 80)
     boostMax = math.random(boostMin + 20, 100)
 end
 
