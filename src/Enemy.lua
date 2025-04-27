@@ -121,6 +121,9 @@ function Enemy:preCalcHistory()
                 ]]
             else
 
+                local yangSpeedMult = 1
+                local yinSpeedMult = 1
+
                 local currentTileX = pathSegment[1].x
                 local currentTileY = pathSegment[1].y
                 local tile = self.map.tiles[math.floor(currentTileY)][math.floor(currentTileX)]
@@ -129,15 +132,14 @@ function Enemy:preCalcHistory()
                 for _, rule in ipairs(self.rules.YangRanges) do
                     if tile and tile.yang >= rule.min and tile.yang <= rule.max then
                         yangSpeedMult = rule.speed
-                    else
-                        yangSpeedMult = 1
+                        break
                     end
                 end
+        
                 for _, rule in ipairs(self.rules.YinRanges) do
                     if tile and tile.yin >= rule.min and tile.yin <= rule.max then
                         yinSpeedMult = rule.speed
-                    else
-                        yinSpeedMult = 1
+                        break
                     end
                 end
 

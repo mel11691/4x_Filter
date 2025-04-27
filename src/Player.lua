@@ -142,9 +142,6 @@ function Player:preCalcHistory()
     local playerX = self.x
     local playerY = self.y
 
-    local yangSpeedMult = 1
-    local yinSpeedMult = 1
-
     local endNodeX = self.path.line[2].x
     local endNodeY = self.path.line[2].y
 
