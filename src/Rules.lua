@@ -12,12 +12,12 @@ local mireMax = math.min(math.min(math.random(mireMin + 20, 100), mireMin + 50),
 
 
 local boostMin, boostMax
-if mireMin > 50 then
+if mireMin > 40 then
     boostMax = math.random(20, mireMin - 1)
     boostMin = math.random(1, boostMax - 20)
 else
-    boostMin = math.random(mireMax + 1, 80)
-    boostMax = math.random(boostMin + 20, 100)
+    boostMin = math.random(mireMax + 1, 91)
+    boostMax = math.random(boostMin + 9, 100)
 end
 
 
