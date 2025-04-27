@@ -22,20 +22,18 @@ function PlayState:init()
 
     self.scrolls = {}
 
-    local noSpeedMin, noSpeedMax
-    local halfSpeedMin, halfSpeedMax
-    for _, range in ipairs(Rules.YangRanges) do
+    local noSpeedMin
+    local halfSpeedMax
+    for _, range in ipairs(self.rules.YangRanges) do
         if range.speed == MovementSpeed.no_speed then
             noSpeedMin = range.min
-            noSpeedMax = range.max
         elseif range.speed == MovementSpeed.half_speed then
-            halfSpeedMin = range.min
             halfSpeedMax = range.max
         end
     end
 
-    local mireMin = math.min(noSpeedMin, halfSpeedMin)
-    local mireMax = math.max(noSpeedMax, halfSpeedMax)
+    local mireMin = noSpeedMin
+    local mireMax = halfSpeedMax
 
     self.scrolls[1] = Button(self.camX + WindowWidth / 2 + 150, self.camY + WindowHeight / 2 - 150, 55, 65, 'Scroll', function()
         print('Scroll button clicked')

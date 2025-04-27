@@ -114,12 +114,15 @@ function AStar:getCost(current, neighbor, map)
         end
     end
 
+    --[[ 
+        NERFS ENEMY PATH FINDING
     for _, rule in ipairs(self.rules.YinRanges) do
         if tile.yin and tile.yin >= rule.min and tile.yin <= rule.max then
             speed = rule.speed * speed -- Combine speeds if both Yang and Yin self.rules apply
             break
         end
     end
+    ]]
 
     -- Adjust cost for diagonal movement
     local isDiagonal = (math.abs(current.x - neighbor.x) == 1 and math.abs(current.y - neighbor.y) == 1)

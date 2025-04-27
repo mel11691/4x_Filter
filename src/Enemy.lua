@@ -129,6 +129,8 @@ function Enemy:preCalcHistory()
                 for _, rule in ipairs(self.rules.YangRanges) do
                     if tile and tile.yang >= rule.min and tile.yang <= rule.max then
                         yangSpeedMult = rule.speed
+                    else
+                        yangSpeedMult = 1
                     end
                 end
                 for _, rule in ipairs(self.rules.YinRanges) do

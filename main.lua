@@ -16,6 +16,8 @@ if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
     require("lldebugger").start()
   end
 
+math.randomseed(os.time())
+
 require 'src/utility/Dependencies'
 
 -- FPS limit
@@ -31,8 +33,6 @@ function love.load()
     WindowHeight = 720
     love.window.setMode(WindowWidth, WindowHeight, {resizable=true})
 
-    -- Seed random number generator
-    math.randomseed(os.time())
     
     gStateMachine = StateMachine {
         ['start'] = function() return StartState() end,

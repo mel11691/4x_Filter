@@ -151,19 +151,23 @@ function Player:preCalcHistory()
     local timer = 0
 
     while timer < TIMER_LENGTH do
+        local yangSpeedMult = 1
+        local yinSpeedMult = 1
+
         local tile = self.playState.map.tiles[math.floor(playerY / TILE_SIZE)][math.floor(playerX / TILE_SIZE)]
         
         -- Calculate speed multipliers
         for _, rule in ipairs(self.rules.YangRanges) do
             if tile and tile.yang >= rule.min and tile.yang <= rule.max then
                 yangSpeedMult = rule.speed
+                break
             end
         end
+
         for _, rule in ipairs(self.rules.YinRanges) do
             if tile and tile.yin >= rule.min and tile.yin <= rule.max then
                 yinSpeedMult = rule.speed
-            else
-                yinSpeedMult = 1
+                break
             end
         end
 
