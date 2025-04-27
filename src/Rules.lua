@@ -21,6 +21,5 @@ local rules = {
 
 return rules
 
--- AStar:hueristic might need to be adjusted, it assumes a max speed of 2
 
 

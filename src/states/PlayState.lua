@@ -3,6 +3,10 @@ PlayState = Class{__includes = BaseState}
 function PlayState:init()
     self.turn = 1
 
+    self.rules = Rules
+    self.aStar = AStar(self.rules)
+
+
     self.sideBar = SideBar()
     self.map = Map(self.sideBar)
 
@@ -17,10 +21,26 @@ function PlayState:init()
     self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
 
     self.scrolls = {}
+
+    local noSpeedMin, noSpeedMax
+    local halfSpeedMin, halfSpeedMax
+    for _, range in ipairs(Rules.YangRanges) do
+        if range.speed == MovementSpeed.no_speed then
+            noSpeedMin = range.min
+            noSpeedMax = range.max
+        elseif range.speed == MovementSpeed.half_speed then
+            halfSpeedMin = range.min
+            halfSpeedMax = range.max
+        end
+    end
+
+    local mireMin = math.min(noSpeedMin, halfSpeedMin)
+    local mireMax = math.max(noSpeedMax, halfSpeedMax)
+
     self.scrolls[1] = Button(self.camX + WindowWidth / 2 + 150, self.camY + WindowHeight / 2 - 150, 55, 65, 'Scroll', function()
         print('Scroll button clicked')
         self.scrolls[1].selected = true
-        self.scrolls[1].metaText = 'Scroll 1'
+        self.scrolls[1].metaText = 'AVOID THE MIRE\n\n\nYang: ' .. mireMin .. ' - ' .. mireMax
         self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
             self.scrolls[1].selected = false
             self.closeButton = nil -- Remove close button after clicking
@@ -175,7 +195,7 @@ function PlayState:render()
             love.graphics.setColor(0, 0, 0, 1)
             love.graphics.rectangle('line', 40, 40, WindowWidth - 380, WindowHeight - 120)
             love.graphics.setFont(gFonts['medium'])
-            love.graphics.printf("Scroll selected: " .. scroll.metaText, 40, 50, WindowWidth - 380, 'center')
+            love.graphics.printf(scroll.metaText, 40, WindowHeight / 2 - 150, WindowWidth - 380, 'center')
         end
     end
 

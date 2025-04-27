@@ -17,6 +17,7 @@ function Player:init(x, y, size, playState)
 
 
     self.playState = playState
+    self.rules = playState.rules
     self:spawnCheck() -- Check if player is on no move speed
 
 end
@@ -26,14 +27,14 @@ function Player:spawnCheck()
     -- Check if player is on no move speed
     local tile = self.playState.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
     if tile then
-        for _, rule in ipairs(Rules.YangRanges) do
+        for _, rule in ipairs(self.rules.YangRanges) do
             if tile.yang and tile.yang >= rule.min and tile.yang <= rule.max and rule.speed == MovementSpeed.no_speed then
                 self.x = self.x - TILE_SIZE
                 self.y = self.y - TILE_SIZE
                 self:spawnCheck()
             end
         end
-        for _, rule in ipairs(Rules.YinRanges) do
+        for _, rule in ipairs(self.rules.YinRanges) do
             if tile.yin and tile.yin >= rule.min and tile.yin <= rule.max and rule.speed == MovementSpeed.no_speed then
                 self.x = self.x - TILE_SIZE
                 self.y = self.y - TILE_SIZE
@@ -153,12 +154,12 @@ function Player:preCalcHistory()
         local tile = self.playState.map.tiles[math.floor(playerY / TILE_SIZE)][math.floor(playerX / TILE_SIZE)]
         
         -- Calculate speed multipliers
-        for _, rule in ipairs(Rules.YangRanges) do
+        for _, rule in ipairs(self.rules.YangRanges) do
             if tile and tile.yang >= rule.min and tile.yang <= rule.max then
                 yangSpeedMult = rule.speed
             end
         end
-        for _, rule in ipairs(Rules.YinRanges) do
+        for _, rule in ipairs(self.rules.YinRanges) do
             if tile and tile.yin >= rule.min and tile.yin <= rule.max then
                 yinSpeedMult = rule.speed
             else

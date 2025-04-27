@@ -1,5 +1,9 @@
 AStar = Class{}
 
+function AStar:init(rules)
+    self.rules = rules
+end
+
 function AStar:findPath(startX, startY, targetX, targetY, map, partial)
     local openSet = {}
     local closedSet = {}
@@ -103,16 +107,16 @@ function AStar:getCost(current, neighbor, map)
 
     -- Determine movement speed based on Rules
     local speed = 1
-    for _, rule in ipairs(Rules.YangRanges) do
+    for _, rule in ipairs(self.rules.YangRanges) do
         if tile.yang and tile.yang >= rule.min and tile.yang <= rule.max then
             speed = math.min(rule.speed, 1)
             break
         end
     end
 
-    for _, rule in ipairs(Rules.YinRanges) do
+    for _, rule in ipairs(self.rules.YinRanges) do
         if tile.yin and tile.yin >= rule.min and tile.yin <= rule.max then
-            speed = rule.speed * speed -- Combine speeds if both Yang and Yin rules apply
+            speed = rule.speed * speed -- Combine speeds if both Yang and Yin self.rules apply
             break
         end
     end

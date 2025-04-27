@@ -10,6 +10,8 @@ function Enemy:init(x, y, size, playState)
     self.playState = playState
     self.map = playState.map
     self.player = playState.player
+    self.rules = playState.rules
+    self.aStar = playState.aStar
 
     self.timer = 0
     self.lastHistoryTime = love.timer.getTime()
@@ -91,7 +93,7 @@ function Enemy:preCalcHistory()
     local yinSpeedMult = 1
     local pathIndex = 1
 
-    local pathSegment = AStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map, true)
+    local pathSegment = self.aStar:findPath(self.x, self.y, self.player.x, self.player.y, self.map, true)
 
 
 
@@ -124,12 +126,12 @@ function Enemy:preCalcHistory()
                 local tile = self.map.tiles[math.floor(currentTileY)][math.floor(currentTileX)]
                 
                 -- Get speed multipliers from current tile
-                for _, rule in ipairs(Rules.YangRanges) do
+                for _, rule in ipairs(self.rules.YangRanges) do
                     if tile and tile.yang >= rule.min and tile.yang <= rule.max then
                         yangSpeedMult = rule.speed
                     end
                 end
-                for _, rule in ipairs(Rules.YinRanges) do
+                for _, rule in ipairs(self.rules.YinRanges) do
                     if tile and tile.yin >= rule.min and tile.yin <= rule.max then
                         yinSpeedMult = rule.speed
                     else
@@ -165,12 +167,12 @@ function Enemy:preCalcHistory()
                         local playerX = self.player.history[#self.history][1]
                         local playerY = self.player.history[#self.history][2]
                         
-                        pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map, true)
+                        pathSegment = self.aStar:findPath(lastX, lastY, playerX, playerY, self.map, true)
                     else
                         local playerX = self.player.history[#self.player.history][1]
                         local playerY = self.player.history[#self.player.history][2]
 
-                        pathSegment = AStar:findPath(lastX, lastY, playerX, playerY, self.map, false)
+                        pathSegment = self.aStar:findPath(lastX, lastY, playerX, playerY, self.map, false)
                     end
                 end
             end
