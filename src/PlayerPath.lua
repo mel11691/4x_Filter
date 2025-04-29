@@ -19,7 +19,7 @@ function PlayerPath:init(line)
     end)
 
     -- Enable the button after a delay (e.g., 1 second)
-    self.enableButtonTimer = 1 -- Delay in seconds
+    self.enableButtonTimer = .1 -- Delay in seconds
 end
 
 function PlayerPath:update(dt, mouseX, mouseY)
