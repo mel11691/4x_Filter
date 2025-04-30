@@ -29,6 +29,7 @@ require 'src/Enemy'
 require 'src/AStar'
 require 'src/PlayerPath'
 require 'src/Timeline'
+require 'src/Goal'
 
 gFonts = {
     ['small'] = love.graphics.newFont(12),

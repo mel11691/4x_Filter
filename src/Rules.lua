@@ -20,7 +20,7 @@ else
     boostMax = math.random(boostMin + 9, 100)
 end
 
-
+-- Playstate assumes that no_speed comes before half_speed
 local rules = {
     YangRanges = {
         {min = mireMin, max = (mireMax - mireMin) / 2 + mireMin, speed = MovementSpeed.no_speed},

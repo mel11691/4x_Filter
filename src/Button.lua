@@ -10,17 +10,21 @@ function Button:init(x, y, width, height, text, callback)
 
     self.isHovering = false
     self.selected = false
-    self.activated = false
+    self.activated = true
 end
 
 function Button:update(dt, mouseX, mouseY)
-    self.isHovering = mouseX >= self.x and mouseX <= self.x + self.width and mouseY >= self.y and mouseY <= self.y + self.height
+    if self.activated then
+        self.isHovering = mouseX >= self.x and mouseX <= self.x + self.width and mouseY >= self.y and mouseY <= self.y + self.height
+    end
 end
 
 function Button:mousepressed(x, y, button)
-    if button == 1 and x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height then
-        self.callback()
-        return true
+    if self.activated then
+        if button == 1 and x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height then
+            self.callback()
+            return true
+        end
     end
     return false
 end

@@ -44,6 +44,7 @@ function PlayState:init()
             self.closeButton = nil -- Remove close button after clicking
         end)
     end)
+    --self.scrolls[1].activated = false
 
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
@@ -54,6 +55,7 @@ function PlayState:init()
     end
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
+    self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
 end
 
 
@@ -81,6 +83,7 @@ function PlayState:update(dt)
         --end
     end
 
+    self.goal:update(dt)
 
     self:updateCamera(dt)
 
@@ -176,7 +179,7 @@ function PlayState:render()
         enemy:render()
     end
 
-  
+    self.goal:render()
 
     -- Reset camera
     love.graphics.origin()
