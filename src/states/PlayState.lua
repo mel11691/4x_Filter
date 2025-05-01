@@ -137,6 +137,11 @@ function PlayState:resize(w, h)
     self.timeline.y = h - 60
     self.timeline.width = w * 0.75
     self.timeline:resize(w, h)
+
+    if self.closeButton then
+        self.closeButton.x = w - 370
+        self.closeButton.y = 50
+    end
 end
 
 function PlayState:updateCamera(dt)

@@ -1,11 +1,11 @@
 Goal = Class{}
 
-function Goal:init(x, y, width, height, playstate)
+function Goal:init(x, y, width, height, player)
     self.x = x
     self.y = y
     self.width = width
     self.height = height
-    self.player = playstate.player
+    self.player = player
     self.goalReached = false
 end
 
