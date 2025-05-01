@@ -2,7 +2,9 @@ StartState = Class{__includes = BaseState}
 
 function StartState:init()
     self.button = Button(WindowWidth / 2 - 100, WindowHeight / 2 + 50, 200, 50, 'Play', function()
-        gStateMachine:change('play')
+        gStateMachine:change('play', {
+            level = 1,
+        })
     end)
 end
 
@@ -22,7 +24,9 @@ end
 
 function StartState:keypressed(key)
     if key == 'enter' or key == 'return' then
-        gStateMachine:change('play')
+        gStateMachine:change('play', {
+            level = 1,
+        })
     end
 end
 

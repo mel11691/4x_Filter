@@ -1,5 +1,18 @@
 PlayState = Class{__includes = BaseState}
 
+function PlayState:enter(params)
+    self.level = params.level
+
+    for i = 2, self.level * 2 + 2 do
+        local x = math.random(1000, MAP_WIDTH)
+        local y = math.random(0, MAP_HEIGHT)
+        self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
+    end
+
+        --self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+        self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self)
+end
+
 function PlayState:init()
     self.turn = 1
 
@@ -48,15 +61,9 @@ function PlayState:init()
 
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
-    for i = 2, 10 do
-        local x = math.random(1000, MAP_WIDTH)
-        local y = math.random(0, MAP_HEIGHT)
-        self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
-    end
+    
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
-    --self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
-    self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self.player)
 
 end
 
