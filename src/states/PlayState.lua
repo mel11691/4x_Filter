@@ -44,7 +44,7 @@ function PlayState:init()
             self.closeButton = nil -- Remove close button after clicking
         end)
     end)
-    --self.scrolls[1].activated = false
+    self.scrolls[1].activated = true
 
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
@@ -56,6 +56,7 @@ function PlayState:init()
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
     self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+
 end
 
 
@@ -66,6 +67,8 @@ function PlayState:update(dt)
     -- translate mouse position to camera
     self.mouseX = mouseX + self.camX
     self.mouseY = mouseY + self.camY
+
+    self.mouseOverPlayer = math.sqrt((self.mouseX - self.player.x) ^ 2 + (self.mouseY - self.player.y) ^ 2)
 
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
     logToFile('Update: ' .. love.timer.getTime())
@@ -78,9 +81,10 @@ function PlayState:update(dt)
     end
 
     for _, scroll in ipairs(self.scrolls) do
-        --if scroll.activated then
-            scroll:update(dt, self.mouseX, self.mouseY)
-        --end
+        scroll:update(dt, self.mouseX, self.mouseY)
+        if self.mouseOverPlayer <= self.player.size * 2 then
+            scroll.isHovering = false
+        end
     end
 
     self.goal:update(dt)
@@ -130,7 +134,9 @@ function PlayState:mousepressed(x, y, button)
     end
 
     for _, scroll in ipairs(self.scrolls) do
-        scroll:mousepressed(self.mouseX, self.mouseY, button)
+        if self.mouseOverPlayer > self.player.size * 2 then
+            scroll:mousepressed(self.mouseX, self.mouseY, button)
+        end
     end
 
     if self.closeButton then
