@@ -44,7 +44,7 @@ function PlayState:init()
             self.closeButton = nil -- Remove close button after clicking
         end)
     end)
-    self.scrolls[1].activated = true
+    self.scrolls[1].activated = false
 
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
@@ -55,7 +55,8 @@ function PlayState:init()
     end
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
-    self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+    --self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+    self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self.player)
 
 end
 
@@ -82,6 +83,16 @@ function PlayState:update(dt)
 
     for _, scroll in ipairs(self.scrolls) do
         scroll:update(dt, self.mouseX, self.mouseY)
+        local closestX = math.max(scroll.x, math.min(self.player.x, scroll.x + scroll.width))
+        local closestY = math.max(scroll.y, math.min(self.player.y, scroll.y + scroll.height))
+
+        local dx = self.player.x - closestX
+        local dy = self.player.y - closestY
+
+        if (dx * dx + dy * dy) < (self.player.size * self.player.size) then
+            scroll.activated = true
+        end
+
         if self.mouseOverPlayer <= self.player.size * 2 then
             scroll.isHovering = false
         end
