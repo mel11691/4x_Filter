@@ -33,5 +33,5 @@ function Goal:render()
     love.graphics.rectangle("line", self.x, self.y, self.width, self.height)
 
     love.graphics.setFont(gFonts["medium"])
-    love.graphics.printf("Goaaallll!!!!!", self.x + 5, self.y + self.height / 2 - gFonts["medium"]:getHeight() / 2, self.width - 10, "center")
+    love.graphics.printf("Goaaall!!!!!", self.x + 5, self.y + self.height / 2 - gFonts["medium"]:getHeight() / 2, self.width - 10, "center")
 end
