@@ -6,7 +6,7 @@ function Goal:init(x, y, width, height, playstate)
     self.width = width
     self.height = height
     self.player = playstate.player
-    self.level = playstate.level
+    self.goalReached = false
 end
 
 function Goal:update(dt)
@@ -19,9 +19,7 @@ function Goal:update(dt)
 
     -- Check if the distance from the player to the rectangle is less than the player's radius
     if (dx * dx + dy * dy) < (self.player.size * self.player.size) then
-        gStateMachine:change('play', {
-            level = self.level + 1,
-        })
+        self.goalReached = true
     end
 end
 

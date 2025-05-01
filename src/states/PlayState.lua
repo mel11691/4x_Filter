@@ -64,7 +64,6 @@ function PlayState:init()
     
     
     self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
-
 end
 
 
@@ -116,6 +115,18 @@ function PlayState:update(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
     self.timeline:update(dt, mouseX, mouseY)
+
+    if self.goal.goalReached then
+        self.nextLevelButton = Button(WindowWidth / 2 - 175, WindowHeight / 2, 200, 50, 'Next Level', function()
+            gStateMachine:change('play', {
+                level = self.level + 1,
+            })
+        end)
+    end
+
+    if self.nextLevelButton then
+        self.nextLevelButton:update(dt, mouseX, mouseY)
+    end
 end
 
 function PlayState:resize(w, h)
@@ -159,6 +170,10 @@ function PlayState:mousepressed(x, y, button)
 
     if self.closeButton then
         self.closeButton:mousepressed(x, y, button)
+    end
+
+    if self.nextLevelButton then
+        self.nextLevelButton:mousepressed(x, y, button)
     end
 end
 
@@ -234,5 +249,9 @@ function PlayState:render()
             love.graphics.setColor(1, 0, 0, 1) -- Red color for caught message
         love.graphics.printf("Enemy caught you!", 0, WindowHeight / 2 - 20, WindowWidth, 'center')
         end
+    end
+
+    if self.nextLevelButton then
+        self.nextLevelButton:render()
     end
 end
