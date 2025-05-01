@@ -9,8 +9,7 @@ function PlayState:enter(params)
         self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
     end
 
-        --self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
-        self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self)
+        self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
 end
 
 function PlayState:init()
@@ -254,4 +253,8 @@ function PlayState:render()
     if self.nextLevelButton then
         self.nextLevelButton:render()
     end
+
+    love.graphics.setFont(gFonts['large'])
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.printf('Level: ' .. self.level, 0, 10, WindowWidth - 75, 'center')
 end
