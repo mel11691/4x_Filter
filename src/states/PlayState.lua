@@ -30,7 +30,7 @@ function PlayState:init()
     self.camX = 0
     self.camY = MAP_HEIGHT - WindowHeight
 
-    self.player = Player(self.camX + WindowWidth / 2, self.camY + WindowHeight / 2, PLAYER_SIZE, self)
+    self.player = Player(400, MAP_HEIGHT - 400, PLAYER_SIZE, self)
 
     self.scrolls = {}
 
@@ -47,7 +47,7 @@ function PlayState:init()
     local mireMin = noSpeedMin
     local mireMax = halfSpeedMax
 
-    self.scrolls[1] = Button(self.camX + WindowWidth / 2 + 150, self.camY + WindowHeight / 2 - 150, 55, 65, 'Scroll', function()
+    self.scrolls[1] = Button(500, MAP_HEIGHT - 500, 55, 65, 'Scroll', function()
         print('Scroll button clicked')
         self.scrolls[1].selected = true
         self.scrolls[1].metaText = 'AVOID THE MIRE\n\n\nYang: ' .. mireMin .. ' - ' .. mireMax
@@ -57,6 +57,21 @@ function PlayState:init()
         end)
     end)
     self.scrolls[1].activated = false
+
+    for i = 2, 6 do
+        local x = math.random(1100, MAP_WIDTH)
+        local y = math.random(0, MAP_HEIGHT)
+        self.scrolls[i] = Button(x, y, 55, 65, 'Scroll', function()
+            print('Scroll button clicked')
+            self.scrolls[i].selected = true
+            self.scrolls[i].metaText = 'AVOID THE MIRE\n\n\nYang: ' .. mireMin .. ' - ' .. mireMax
+            self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
+                self.scrolls[i].selected = false
+                self.closeButton = nil -- Remove close button after clicking
+            end)
+        end)
+        self.scrolls[i].activated = false
+    end
 
     self.enemies = {}
     self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
