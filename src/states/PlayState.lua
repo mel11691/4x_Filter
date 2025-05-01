@@ -4,7 +4,7 @@ function PlayState:enter(params)
     self.level = params.level
 
     for i = 2, self.level * 2 + 2 do
-        local x = math.random(1000, MAP_WIDTH)
+        local x = math.random(1100, MAP_WIDTH)
         local y = math.random(0, MAP_HEIGHT)
         self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
     end
