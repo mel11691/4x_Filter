@@ -122,7 +122,7 @@ function Filter:render()
     self.dropdown:render()
     self.toggleButton:render()
 
-
+    love.graphics.setColor(1, 0, 0, 1)
     self.removeButton:render()
 
     -- Render RGB Input Boxes and Labels

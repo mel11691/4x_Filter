@@ -74,10 +74,10 @@ function StartState:render()
         love.graphics.setFont(gFonts['medium'])
         love.graphics.printf(
             [[
-            Click the PLAYER and then the map to set out a PATH.
+            Click the PLAYER and then the map to set out a PATH. Click the PLAYER again to reset the PATH.
             
             
-            Click again on the WAYPOINT on the PATH to add another WAYPOINT. While the WAYPOINT is selected, hit delete to delete it.
+            Click on the WAYPOINT on the PATH to add another WAYPOINT. While the WAYPOINT is selected, hit delete to delete it.
 
 
             Hit START to start the simulation. The PLAYER will follow the PATH you set out.
