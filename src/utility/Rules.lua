@@ -20,16 +20,19 @@ else
     boostMax = math.random(boostMin + 9, 100)
 end
 
+local yinMin = math.random(0, 90)
+local yinMax = yinMin + 8
+
 -- Playstate assumes that no_speed comes before half_speed
 local rules = {
     YangRanges = {
-        {min = mireMin, max = (mireMax - mireMin) / 2 + mireMin, speed = MovementSpeed.no_speed},
-        {min = (mireMax - mireMin) / 2 + mireMin + 1, max = mireMax, speed = MovementSpeed.half_speed},
+        {min = mireMin, max = math.floor((mireMax - mireMin) / 2 + mireMin), speed = MovementSpeed.no_speed},
+        {min = math.floor((mireMax - mireMin) / 2 + mireMin) + 1, max = mireMax, speed = MovementSpeed.half_speed},
         {min = boostMin, max = boostMax, speed = MovementSpeed.double_speed}
     },
 
     YinRanges = {
-        {min = 30, max = 39, speed = MovementSpeed.no_speed}
+        {min = yinMin, max = yinMax, speed = MovementSpeed.no_speed}
     }
 }
 

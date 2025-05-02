@@ -83,6 +83,9 @@ function StartState:render()
             Hit START to start the simulation. The PLAYER will follow the PATH you set out.
 
 
+            Move the camera with WASD.
+
+
             Activate the SCROLLS by having the PLAYER touch them. The SCROLLS will give you knowledge.
 
 

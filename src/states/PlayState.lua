@@ -3,19 +3,28 @@ PlayState = Class{__includes = BaseState}
 function PlayState:enter(params)
     self.level = params.level
 
-    for i = 2, self.level * 2 + 2 do
+    package.loaded['src.utility.Rules'] = nil
+    self.rules = require 'src.utility.Rules'
+
+    self.enemies = {}
+    for i = 1, self.level * 2 + 1 do
         local x = math.random(1100, MAP_WIDTH)
         local y = math.random(0, MAP_HEIGHT)
         self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
     end
 
-        self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+    
+
+    self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
+
+
+
 end
 
 function PlayState:init()
     self.turn = 1
 
-    self.rules = Rules
+    self.rules = require 'src.utility.Rules'
     self.aStar = AStar(self.rules)
 
 
@@ -35,49 +44,73 @@ function PlayState:init()
     self.scrolls = {}
 
     local noSpeedMin
-    local halfSpeedMax
+    local halfSpeedMin, halfSpeedMax
+    local boostMin, boostMax
+    local yinMin, yinMax
     for _, range in ipairs(self.rules.YangRanges) do
         if range.speed == MovementSpeed.no_speed then
             noSpeedMin = range.min
         elseif range.speed == MovementSpeed.half_speed then
+            halfSpeedMin = range.min
             halfSpeedMax = range.max
+        elseif range.speed == MovementSpeed.double_speed then
+            boostMin = range.min
+            boostMax = range.max
+        end
+    end
+
+    for _, range in ipairs(self.rules.YinRanges) do
+        if range.speed == MovementSpeed.no_speed then
+            yinMin = range.min
+            yinMax = range.max
         end
     end
 
     local mireMin = noSpeedMin
     local mireMax = halfSpeedMax
 
+    local scrollsText = {
+        'AVOID THE MIRE\n\n\nYang: ' .. mireMin .. ' - ' .. mireMax,
+
+        'AVOID The stones of Yin\n\n\nYin: ' .. yinMin .. ' - ' .. yinMax,
+
+        'Start your HASTE!\n\n\nYang: ' .. boostMin,
+
+        'The precipice of your ALACRITY\n\n\nYang: ' .. boostMax,
+
+        'You may want to venture into the SHALLOWS of the MIRE\n\n\nYang: ' .. halfSpeedMin,
+    }
+
     self.scrolls[1] = Button(500, MAP_HEIGHT - 500, 55, 65, 'Scroll', function()
         print('Scroll button clicked')
         self.scrolls[1].selected = true
-        self.scrolls[1].metaText = 'AVOID THE MIRE\n\n\nYang: ' .. mireMin .. ' - ' .. mireMax
+        self.scrolls[1].metaText = scrollsText[1]
         self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
             self.scrolls[1].selected = false
             self.closeButton = nil -- Remove close button after clicking
         end)
     end)
-    self.scrolls[1].activated = false
+    self.scrolls[1].activated = true
 
-    for i = 2, 6 do
-        local x = math.random(1100, MAP_WIDTH)
-        local y = math.random(0, MAP_HEIGHT)
+    for i = 2, 5 do
+        local x = math.random(1100, MAP_WIDTH - 600)
+        local y = math.random(0, MAP_HEIGHT - 100)
         self.scrolls[i] = Button(x, y, 55, 65, 'Scroll', function()
             print('Scroll button clicked')
             self.scrolls[i].selected = true
-            self.scrolls[i].metaText = 'AVOID THE MIRE\n\n\nYang: ' .. mireMin .. ' - ' .. mireMax
+            -- in util/text
+            self.scrolls[i].metaText = scrollsText[i]
             self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
                 self.scrolls[i].selected = false
                 self.closeButton = nil -- Remove close button after clicking
             end)
         end)
-        self.scrolls[i].activated = false
+        self.scrolls[i].activated = true
     end
 
-    self.enemies = {}
-    self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
+        --self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+        self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self.player)
     
-    
-    self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
 end
 
 
