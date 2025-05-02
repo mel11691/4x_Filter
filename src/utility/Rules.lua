@@ -7,16 +7,20 @@ MovementSpeed = {
     no_speed = .1
 }
 
-local mireMin = math.random(1, 70)
-local mireMax = math.min(math.min(math.random(mireMin + 20, 100), mireMin + 50), 100)
+local stopMin = math.random(1, 70)
+local slowMax = math.min(math.min(math.random(stopMin + 20, 100), stopMin + 50), 100)
+
+local stopMax = math.floor((slowMax - stopMin) / 2 + stopMin + math.random(-10, 10))
+local slowMin = stopMax + 1
+
 
 
 local boostMin, boostMax
-if mireMin > 40 then
-    boostMax = math.random(20, mireMin - 1)
+if stopMin > 40 then
+    boostMax = math.random(20,stopMin - 1)
     boostMin = math.random(1, boostMax - 20)
 else
-    boostMin = math.random(mireMax + 1, 91)
+    boostMin = math.random(slowMax + 1, 91)
     boostMax = math.random(boostMin + 9, 100)
 end
 
@@ -26,8 +30,8 @@ local yinMax = yinMin + 8
 -- Playstate assumes that no_speed comes before half_speed
 local rules = {
     YangRanges = {
-        {min = mireMin, max = math.floor((mireMax - mireMin) / 2 + mireMin), speed = MovementSpeed.no_speed},
-        {min = math.floor((mireMax - mireMin) / 2 + mireMin) + 1, max = mireMax, speed = MovementSpeed.half_speed},
+        {min = stopMin, max = stopMax, speed = MovementSpeed.no_speed},
+        {min = slowMin, max = slowMax, speed = MovementSpeed.half_speed},
         {min = boostMin, max = boostMax, speed = MovementSpeed.double_speed}
     },
 
@@ -35,11 +39,6 @@ local rules = {
         {min = yinMin, max = yinMax, speed = MovementSpeed.no_speed}
     }
 }
-
-print('Yang ranges:')
-for _, range in ipairs(rules.YangRanges) do
-    print(string.format('Min: %d, Max: %d, Speed: %.1f', range.min, range.max, range.speed))
-end
 
 return rules
 
