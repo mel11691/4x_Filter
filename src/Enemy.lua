@@ -149,7 +149,7 @@ function Enemy:preCalcHistory()
                 local dirY = tile.y - lastY
                 local distance = math.sqrt(dirX * dirX + dirY * dirY)
 
-                if distance > 2.5 then
+                if distance >= 2 then
                     -- Normalize the direction vector
                     dirX = dirX / distance
                     dirY = dirY / distance

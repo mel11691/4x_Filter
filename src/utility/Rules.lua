@@ -24,8 +24,8 @@ else
     boostMax = math.random(boostMin + 9, 100)
 end
 
-local yinMin = math.random(0, 90)
-local yinMax = yinMin + 8
+local yinMin = math.random(2, 93)
+local yinMax = yinMin + 6
 
 -- Playstate assumes that no_speed comes before half_speed
 local rules = {
