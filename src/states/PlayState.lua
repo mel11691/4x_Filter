@@ -1,43 +1,22 @@
 PlayState = Class{__includes = BaseState}
 
+function PlayState:init()
+    self.turn = 1
+
+    self.sideBar = SideBar()
+    self.map = Map(self.sideBar)
+
+    self.camX = 0
+    self.camY = MAP_HEIGHT - WindowHeight
+end
+
 function PlayState:enter(params)
     self.level = params.level
 
     package.loaded['src.utility.Rules'] = nil
     self.rules = require 'src.utility.Rules'
 
-    self.enemies = {}
-    for i = 1, self.level * 2 + 1 do
-        local x = math.random(1100, MAP_WIDTH)
-        local y = math.random(0, MAP_HEIGHT)
-        self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
-    end
-
-    
-
-    self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
-
-
-
-end
-
-function PlayState:init()
-    self.turn = 1
-
-    self.rules = require 'src.utility.Rules'
     self.aStar = AStar(self.rules)
-
-
-    self.sideBar = SideBar()
-    self.map = Map(self.sideBar)
-
-    -- Assign sidebar inputs to map after both exist (Not Needed?)
-    --self.map.upperInput = self.sideBar.upperInput
-    --self.map.lowerInput = self.sideBar.lowerInput
-
-    -- put camera in center of map
-    self.camX = 0
-    self.camY = MAP_HEIGHT - WindowHeight
 
     self.player = Player(400, MAP_HEIGHT - 400, PLAYER_SIZE, self)
 
@@ -87,10 +66,10 @@ function PlayState:init()
         self.scrolls[1].metaText = scrollsText[1]
         self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
             self.scrolls[1].selected = false
-            self.closeButton = nil -- Remove close button after clicking
+            self.closeButton = nil
         end)
     end)
-    self.scrolls[1].activated = true
+    self.scrolls[1].activated = false
 
     for i = 2, 5 do
         local x = math.random(1100, MAP_WIDTH - 600)
@@ -102,17 +81,39 @@ function PlayState:init()
             self.scrolls[i].metaText = scrollsText[i]
             self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
                 self.scrolls[i].selected = false
-                self.closeButton = nil -- Remove close button after clicking
+                self.closeButton = nil
             end)
         end)
-        self.scrolls[i].activated = true
+        self.scrolls[i].activated = false
     end
 
-        --self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
-        self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self.player)
-    
-end
+        self.goal = Goal(MAP_WIDTH - 500, 100, 80, 80, self.player)
+        --self.goal = Goal(self.player.x + 100, self.player.y + 100, 80, 80, self.player)
 
+    print('Yang ranges:')
+    for _, range in ipairs(self.rules.YangRanges) do
+    print(string.format('Min: %d, Max: %d, Speed: %.1f', range.min, range.max, range.speed))
+    end
+
+    print('Yin ranges:')
+    for _, range in ipairs(self.rules.YinRanges) do
+        print(string.format('Min: %d, Max: %d, Speed: %.1f', range.min, range.max, range.speed))
+    end
+
+    self.enemies = {}
+
+    --self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
+    for i = 1, self.level * 2 + 1 do
+        local x = math.random(1100, MAP_WIDTH)
+        local y = math.random(0, MAP_HEIGHT)
+        self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
+    end
+
+    self.timeline = Timeline(20, WindowHeight - 60, WindowWidth * 0.75, 20, self)
+
+    self.playerCaught = false
+
+end
 
 function PlayState:update(dt)
 
@@ -162,6 +163,15 @@ function PlayState:update(dt)
 
     self.sideBar:update(dt, mouseX, mouseY)
     self.timeline:update(dt, mouseX, mouseY)
+
+    if self.playerCaught then
+        self.restartButton = Button(WindowWidth / 2 - 175, WindowHeight / 2, 200, 50, 'Restart', function()
+            gStateMachine:change('play', {
+                level = 1,
+            })
+        end)
+        self.restartButton:update(dt, mouseX, mouseY)
+    end
 
     if self.goal.goalReached then
         self.nextLevelButton = Button(WindowWidth / 2 - 175, WindowHeight / 2, 200, 50, 'Next Level', function()
@@ -222,6 +232,10 @@ function PlayState:mousepressed(x, y, button)
 
     if self.closeButton then
         self.closeButton:mousepressed(x, y, button)
+    end
+
+    if self.restartButton then
+        self.restartButton:mousepressed(x, y, button)
     end
 
     if self.nextLevelButton then
@@ -296,15 +310,17 @@ function PlayState:render()
         self.closeButton:render()
     end
 
-    for _, enemy in ipairs(self.enemies) do
-        if enemy.caught then
-            love.graphics.setColor(1, 0, 0, 1) -- Red color for caught message
-        love.graphics.printf("Enemy caught you!", 0, WindowHeight / 2 - 20, WindowWidth, 'center')
-        end
-    end
 
     if self.nextLevelButton then
         self.nextLevelButton:render()
+    end
+
+    if self.playerCaught then
+        love.graphics.setColor(1, 0, 0, 1) -- Red color for caught message
+        self.restartButton:render()
+        love.graphics.setFont(gFonts['large'])
+        love.graphics.setColor(1, 0, 0, 1)
+        love.graphics.printf("Enemy caught you!", 0, 50, WindowWidth - 75, 'center')
     end
 
     love.graphics.setFont(gFonts['large'])

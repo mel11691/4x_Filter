@@ -21,7 +21,7 @@ function Enemy:init(x, y, size, playState)
     self.historyIndex = 1
 
     self.willCatch = false
-    self.caught = false
+    self.playState = playState
 
 end
 
@@ -48,7 +48,7 @@ function Enemy:update(dt)
 
             --Alternate realtime collision detection
             if self.playerDistance + 2 <= self.size + self.player.size then
-                self.caught = true
+                self.playState.playerCaught = true
                 print("Enemy caught the player live!" .. love.timer.getTime())
                 self.playState.timeline.start = false
             end
@@ -107,6 +107,7 @@ function Enemy:preCalcHistory()
             if #self.history >= #self.player.history then
                 -- end pathfinding
                 timer = TIMER_LENGTH
+                print("Enemy history index" .. #self.history)
             --[[
                 THIS WHOLE LINE IF NEEDED, WILL NEED SOME WORK
 
@@ -181,5 +182,6 @@ function Enemy:preCalcHistory()
                 end
             end
         end
+        print("Enemy history precalced with " .. #self.history .. " positions.")
     end
 end
