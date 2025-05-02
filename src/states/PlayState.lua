@@ -39,7 +39,7 @@ function PlayState:enter(params)
     end
 
     for _, range in ipairs(self.rules.YinRanges) do
-        if range.speed == MovementSpeed.no_speed then
+        if range.speed == MovementSpeed.half_speed then
             yinMin = range.min
             yinMax = range.max
         end
@@ -103,8 +103,8 @@ function PlayState:enter(params)
     self.enemies = {}
 
     --self.enemies[1] = Enemy(self.camX + WindowWidth / 2 + 800, self.camY + WindowHeight / 2 - 800, PLAYER_SIZE, self)
-    for i = 1, self.level * 2 + 1 do
-        local x = math.random(1100, MAP_WIDTH)
+    for i = 1, (self.level * 2 + 1) do
+        local x = math.random(1200, MAP_WIDTH)
         local y = math.random(0, MAP_HEIGHT)
         self.enemies[i] = Enemy(x, y, PLAYER_SIZE, self)
     end
