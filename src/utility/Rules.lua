@@ -36,7 +36,7 @@ local rules = {
     },
 
     YinRanges = {
-        {min = yinMin, max = yinMax, speed = MovementSpeed.no_speed}
+        {min = yinMin, max = yinMax, speed = MovementSpeed.half_speed}
     }
 }
 
