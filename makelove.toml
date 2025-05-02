@@ -1,0 +1,8 @@
+name = "Filter Garden"
+default_targets = ["win32", "win64", "lovejs"]
+build_directory = "C:/Users/Meggs/Desktop/Builds"
+
+love_files = [
+    "::git-ls-tree::",
+    "-*/.*",
+]

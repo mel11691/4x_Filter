@@ -44,6 +44,11 @@ function Timeline:init(x, y, width, height, playState)
     end)
     self.slider = Slider(x + 235, y, (WindowWidth > 1220) and (width * 0.7) or (WindowWidth - 575), height, 0, 100)
 
+    self.centerButton = Button(self.x + 20, self.y - 150, 65, 50, ':)', function()
+        self.playState.camX = math.min(math.max((self.player.x - WindowWidth / 2 + self.player.size), 0), MAP_WIDTH - WindowWidth)
+        self.playState.camY = math.min(math.max((self.player.y - WindowHeight / 2 + self.player.size), 0), MAP_HEIGHT - WindowHeight)
+    end)
+
 end
 
 function Timeline:update(dt , mouseX, mouseY)
@@ -77,6 +82,8 @@ function Timeline:update(dt , mouseX, mouseY)
         self.isPlaying = false
     end
 
+    self.centerButton:update(dt, mouseX, mouseY)
+
 end
 
 function Timeline:resize(w, h)
@@ -89,6 +96,8 @@ function Timeline:resize(w, h)
     self.slider.x = self.x + 235
     self.slider.y = self.y
     self.slider.width = (WindowWidth > 1220) and (self.width * 0.7) or (WindowWidth - 575)
+    self.centerButton.x = self.x + 20
+    self.centerButton.y = self.y - 150
 end
 
 function Timeline:mousepressed(x, y, button)
@@ -97,6 +106,7 @@ function Timeline:mousepressed(x, y, button)
     self.pauseButton:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
+    self.centerButton:mousepressed(x, y, button)
 end
 
 function Timeline:mousereleased(x, y, button)
@@ -124,4 +134,6 @@ function Timeline:render()
     love.graphics.setColor(.1, .1, 1, 1)
     love.graphics.setFont(gFonts['large'])
     love.graphics.printf(string.format(self.playState.turn), self.x + 20, self.y - 75, 65, 'center')
+    love.graphics.setColor(1, 1, 0, 1)
+    self.centerButton:render()
 end
