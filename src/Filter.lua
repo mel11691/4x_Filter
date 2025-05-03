@@ -31,10 +31,20 @@ function Filter:init(x, y, width, height, sideBar)
 
 
     -- Toggle Filter
-    self.onButton = Button(x + 135, y + 50, 20, 40,  function(isActive)
-
+    self.onButton = Button(x + 135, y + 50, 50, 20, 'ON', function()
+        self.onButton.selected = true
+        self.offButton.selected = false
+        self.isActive = true
     end)
     
+    self.offButton = Button(x + 135, y + 80, 50, 20, 'OFF', function()
+        self.onButton.selected = false
+        self.offButton.selected = true
+        self.isActive = false
+    end)
+
+    self.offButton.selected = true
+    self.isActive = false
 
     -- RGB Input Boxes
     self.rInput = math.random(0, 100)
@@ -67,8 +77,10 @@ function Filter:update(dt, mouseX, mouseY)
      self.slider.y = self.y + 80
      self.dropdown.x = self.x + 20
      self.dropdown.y = self.y + 10
-     self.toggleButton.x = self.x + 135
-     self.toggleButton.y = self.y + 50
+     self.onButton.x = self.x + 135
+     self.onButton.y = self.y + 50
+     self.offButton.x = self.x + 135
+     self.offButton.y = self.y + 80
      self.rInputBox.x = self.x + 20
      self.rInputBox.y = self.y + 120
      self.gInputBox.x = self.x + 80
@@ -77,6 +89,7 @@ function Filter:update(dt, mouseX, mouseY)
      self.bInputBox.y = self.y + 120
      self.removeButton.x = self.x + 160
      self.removeButton.y = self.y + 10
+
 
     self.slider:update(dt, mouseX, mouseY)
     self.removeButton:update(dt, mouseX, mouseY)
@@ -87,7 +100,8 @@ function Filter:mousepressed(x, y, button)
     self.upperInputBox:mousepressed(x, y, button)
     self.slider:mousepressed(x, y, button)
     self.dropdown:mousepressed(x, y, button)
-    self.toggleButton:mousepressed(x, y, button)
+    self.onButton:mousepressed(x, y, button)
+    self.offButton:mousepressed(x, y, button)
     self.rInputBox:mousepressed(x, y, button)
     self.gInputBox:mousepressed(x, y, button)
     self.bInputBox:mousepressed(x, y, button)
@@ -120,7 +134,10 @@ function Filter:render()
     self.upperInputBox:render()
     self.slider:render()
     self.dropdown:render()
-    self.toggleButton:render()
+    love.graphics.setColor(0, .8, 0, 1)
+    self.onButton:render()
+    love.graphics.setColor(.8, 0, 0, 1)
+    self.offButton:render()
 
     love.graphics.setColor(1, 0, 0, 1)
     self.removeButton:render()
