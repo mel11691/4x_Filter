@@ -31,10 +31,10 @@ function Filter:init(x, y, width, height, sideBar)
 
 
     -- Toggle Filter
-    self.toggleButton = ToggleButton(x + 135, y + 50, 20, 24, function(isActive)
-        self.isActive = isActive
+    self.onButton = Button(x + 135, y + 50, 20, 40,  function(isActive)
+
     end)
-    self.isActive = false
+    
 
     -- RGB Input Boxes
     self.rInput = math.random(0, 100)
