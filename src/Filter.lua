@@ -93,6 +93,8 @@ function Filter:update(dt, mouseX, mouseY)
 
     self.slider:update(dt, mouseX, mouseY)
     self.removeButton:update(dt, mouseX, mouseY)
+    self.onButton:update(dt, mouseX, mouseY)
+    self.offButton:update(dt, mouseX, mouseY)
 end
 
 function Filter:mousepressed(x, y, button)
