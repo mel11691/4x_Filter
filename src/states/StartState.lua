@@ -95,7 +95,7 @@ function StartState:render()
             Reach your ENLIGHTMENT by going to the top right.
 
             
-            Avoid the ENEMIES!
+            Avoid the little RED men!
             ]],
             0, 200, WindowWidth, 'left')
     end
