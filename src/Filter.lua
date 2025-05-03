@@ -138,7 +138,7 @@ function Filter:render()
     self.dropdown:render()
     love.graphics.setColor(0, .8, 0, 1)
     self.onButton:render()
-    love.graphics.setColor(.8, 0, 0, 1)
+    love.graphics.setColor(.9, 0, 0, 1)
     self.offButton:render()
 
     love.graphics.setColor(1, 0, 0, 1)

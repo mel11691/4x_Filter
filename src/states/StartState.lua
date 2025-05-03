@@ -59,7 +59,7 @@ end
 function StartState:render()
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.setFont(gFonts['large'])
-    love.graphics.printf('4X Filter', 0, WindowHeight / 2 - 100, WindowWidth, 'center')
+    love.graphics.printf('FILTER GARDEN', 0, WindowHeight / 2 - 100, WindowWidth, 'center')
     
     love.graphics.setColor(1, 1, 1, 1)
     self.button:render()

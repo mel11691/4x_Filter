@@ -21,7 +21,7 @@ math.randomseed(os.time())
 require 'src/utility/Dependencies'
 
 -- FPS limit
-local FPS_CAP = 300
+local FPS_CAP = 60
 local min_dt = 1 / FPS_CAP
 local accumulator = 0
 
@@ -99,7 +99,7 @@ end
 
 function love.draw()
     gStateMachine:render()
-    displayFPS()
+    --displayFPS()
 end
 
 function displayFPS()
