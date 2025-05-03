@@ -15,7 +15,16 @@ end
 
 function InputBox:mousepressed(x, y, button)
     if button == 1 then
-        self.active = x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height
+        if x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height then
+            self.active = true
+            self.text = ''
+        elseif self.active then
+            if self.text == '' then
+                self.text = '0'
+            end
+            self.onSubmit(self.text)
+            self.active = false
+        end
     end
 end
 
