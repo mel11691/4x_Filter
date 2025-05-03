@@ -128,8 +128,11 @@ function PlayState:update(dt)
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
     logToFile('Update: ' .. love.timer.getTime())
     self.player:update(dt)
-    for _, enemy in ipairs(self.enemies) do
-        enemy:update(dt)
+
+    if not self.goal.goalReached then
+        for _, enemy in ipairs(self.enemies) do
+            enemy:update(dt)
+        end
     end
     if self.player.path then
         self.player.path:update(dt, self.mouseX, self.mouseY)
@@ -312,6 +315,7 @@ function PlayState:render()
 
 
     if self.nextLevelButton then
+        love.graphics.setColor(0, 1, 0, 1)
         self.nextLevelButton:render()
     end
 
