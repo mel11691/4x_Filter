@@ -330,4 +330,43 @@ function PlayState:render()
     love.graphics.setFont(gFonts['large'])
     love.graphics.setColor(0, 0, 0, 1)
     love.graphics.printf('Level: ' .. self.level, 0, 10, WindowWidth - 75, 'center')
+
+    if self.sideBar.viewInstructions then
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.rectangle('fill', 40, 40, WindowWidth - 80, WindowHeight - 80)
+        love.graphics.setColor(0, 0, 0, 1)
+        love.graphics.rectangle('line', 40, 40, WindowWidth - 80, WindowHeight - 80)
+        love.graphics.setFont(gFonts['medium'])
+        love.graphics.printf(
+            [[
+            Click the PLAYER and then the map to set out a PATH. Click the PLAYER again to reset the PATH.
+            
+            
+            Click on the WAYPOINT on the PATH to add another WAYPOINT. While the WAYPOINT is selected, hit delete to delete it.
+
+
+            Hit START to start the simulation. The PLAYER will follow the PATH you set out.
+
+
+            Move the camera with WASD.
+
+
+            Activate the SCROLLS by having the PLAYER touch them. The SCROLLS will give you knowledge.
+
+
+            Use your knowledge to filter the world, by YANG, and by YIN.
+
+
+            Reach your ENLIGHTMENT by going to the top right.
+
+            
+            Avoid the little RED men!
+            ]],
+            0, 200, WindowWidth, 'left')
+    end
+
+    if self.sideBar.closeButton then
+        love.graphics.setColor(1, 0, 0, 1)
+        self.sideBar.closeButton:render()
+    end
 end

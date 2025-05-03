@@ -66,6 +66,8 @@ function StartState:render()
     love.graphics.setColor(1, 1, 1, 1)
     self.instructions:render()
     
+
+    --If you change here, change in src/SideBar.lua too
     if self.viewInstructions then
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.rectangle('fill', 40, 40, WindowWidth - 80, WindowHeight - 80)

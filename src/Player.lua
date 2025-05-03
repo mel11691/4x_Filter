@@ -113,7 +113,11 @@ end
 
 function Player:render()
     -- Draw the face
-    love.graphics.setColor(1, 1, 0, 1) -- Yellow color
+    if self.selected then
+        love.graphics.setColor(.5, .5, 0, 1)
+    else
+        love.graphics.setColor(1, 1, 0, 1) -- Yellow color
+    end
     love.graphics.circle('fill', self.x, self.y, self.size)
     love.graphics.setColor(0, 0, 0, 1) -- Black color
     love.graphics.circle('line', self.x, self.y, self.size)

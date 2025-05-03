@@ -19,6 +19,14 @@ function SideBar:init()
         table.insert(self.filters, newFilter)
         self:updateScrollLimits()
     end)
+
+    self.instructions = Button(WindowWidth - 120, 10, 100, 40, "Instructions", function()
+        self.closeButton = Button(WindowWidth - 80, 60, 20, 20, 'X', function()
+            self.closeButton = nil
+            self.viewInstructions = false
+        end)
+        self.viewInstructions = true
+    end)
 end
 
 function SideBar:updateScrollLimits()
@@ -44,13 +52,15 @@ function SideBar:removeFilter(filter)
 end
 
 function SideBar:update(dt, mouseX, mouseY)
-
-
-self.mouseX = mouseX
+    self.mouseX = mouseX
     self.mouseY = mouseY
     self.addButton:update(dt, mouseX, mouseY)
     for _, filter in ipairs(self.filters) do
         filter:update(dt, mouseX, mouseY)
+    end
+    self.instructions:update(dt, mouseX, mouseY)
+    if self.viewInstructions and self.closeButton then
+        self.closeButton:update(dt, mouseX, mouseY)
     end
 end
 
@@ -65,6 +75,8 @@ function SideBar:resize(w, h)
 
     self.addButton.x = w - 280
     self.addButton.y = h - 50
+    self.instructions.x = w - 120
+    self.instructions.y = 10
 end
 
 function SideBar:mousepressed(x, y, button)
@@ -72,6 +84,10 @@ function SideBar:mousepressed(x, y, button)
         for _, filter in ipairs(self.filters) do
             filter:mousepressed(x, y, button)
         end
+    end
+    self.instructions:mousepressed(x, y, button)
+    if self.viewInstructions and self.closeButton then
+        self.closeButton:mousepressed(x, y, button)
     end
 end
 
@@ -117,4 +133,8 @@ function SideBar:render()
 
     love.graphics.setColor(1, 1, 1, 1)
     self.addButton:render()
+    love.graphics.setColor(1, 1, 1, 1)
+    self.instructions:render()
+    
+    --If you change here, change in StartState.lua too 
 end
