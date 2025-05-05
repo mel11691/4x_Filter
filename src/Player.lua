@@ -57,7 +57,6 @@ function Player:update(dt)
             self.x = self.history[self.historyIndex][1]
             self.y = self.history[self.historyIndex][2]
             if self.historyIndex >= #self.history then
-                print("End of history reached")
                 self.playState.timeline.start = false
                 self.playState.timeline.preCalced = false
             end
@@ -201,9 +200,7 @@ function Player:preCalcHistory()
                 timer = timer + HISTORY_INTERVAL
                 
             end
-            print("Reached end. History size: " .. #self.history)
             break
         end
     end
-    print("Player History Index:" .. #self.history)
 end

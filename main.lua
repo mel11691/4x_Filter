@@ -54,7 +54,6 @@ function love.resize(w, h)
     end
 
     gStateMachine:resize(WindowWidth, WindowHeight)
-    print('Window resized to: ' .. WindowWidth .. 'x' .. WindowHeight)
 end
 
 

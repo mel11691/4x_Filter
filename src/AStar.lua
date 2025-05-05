@@ -1,3 +1,5 @@
+-- Built by GitHub Copilot, modified by Max Long
+
 AStar = Class{}
 
 function AStar:init(rules)
@@ -37,7 +39,6 @@ function AStar:findPath(startX, startY, targetX, targetY, map, partial)
 
         -- Terminate if target reached or depth limit reached:
         if (current.x == targetNode.x and current.y == targetNode.y) or partial and current.depth >= ASTAR_RADIUS then
-            logToFile("Path found2!")
             return self:reconstructPath(cameFrom, current)
         end
 
@@ -59,8 +60,6 @@ function AStar:findPath(startX, startY, targetX, targetY, map, partial)
             end
         end
     end
-
-    print("No path found2.")
     return nil
 end
 

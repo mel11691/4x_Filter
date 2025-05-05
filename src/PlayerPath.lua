@@ -7,7 +7,6 @@ function PlayerPath:init(line)
     self.line[2] = {x = line[3], y = line[4]}
 
     self.endNode = #self.line
-    print("line length: " .. #self.line)
     self.buttonActive = false -- Add a flag to control button activation
 
     self.waypoint = Button(math.abs(5 - self.line[2].x), math.abs(5 -self.line[2].y), 15, 15, '', function() 

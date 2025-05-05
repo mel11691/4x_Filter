@@ -6,6 +6,7 @@ function PlayState:init()
     self.sideBar = SideBar()
     self.map = Map(self.sideBar)
 
+    --set camera bottom left
     self.camX = 0
     self.camY = MAP_HEIGHT - WindowHeight
 end
@@ -13,6 +14,7 @@ end
 function PlayState:enter(params)
     self.level = params.level
 
+    -- randomizes rules
     package.loaded['src.utility.Rules'] = nil
     self.rules = require 'src.utility.Rules'
 
@@ -22,6 +24,7 @@ function PlayState:enter(params)
 
     self.scrolls = {}
 
+    -- collects rules values for scrolls
     local noSpeedMin
     local halfSpeedMin, halfSpeedMax
     local boostMin, boostMax
@@ -60,8 +63,9 @@ function PlayState:enter(params)
         'You may want to venture into the SHALLOWS of the MIRE\n\n\nYang: ' .. halfSpeedMin,
     }
 
+
+    --intro scroll
     self.scrolls[1] = Button(500, MAP_HEIGHT - 500, 55, 65, 'Scroll', function()
-        print('Scroll button clicked')
         self.scrolls[1].selected = true
         self.scrolls[1].metaText = scrollsText[1]
         self.closeButton = Button(WindowWidth - 370, 50, 20, 20, 'X', function()
@@ -71,11 +75,11 @@ function PlayState:enter(params)
     end)
     self.scrolls[1].activated = false
 
+    --other scrolls
     for i = 2, 5 do
         local x = math.random(1100, MAP_WIDTH - 600)
         local y = math.random(0, MAP_HEIGHT - 100)
         self.scrolls[i] = Button(x, y, 55, 65, 'Scroll', function()
-            print('Scroll button clicked')
             self.scrolls[i].selected = true
             -- in util/text
             self.scrolls[i].metaText = scrollsText[i]
@@ -117,7 +121,6 @@ end
 
 function PlayState:update(dt)
 
-    -- translate mouse position to camera
     local mouseX, mouseY = love.mouse.getPosition()
     -- translate mouse position to camera
     self.mouseX = mouseX + self.camX
@@ -126,7 +129,7 @@ function PlayState:update(dt)
     self.mouseOverPlayer = math.sqrt((self.mouseX - self.player.x) ^ 2 + (self.mouseY - self.player.y) ^ 2)
 
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
-    logToFile('Update: ' .. love.timer.getTime())
+    --logToFile('Update: ' .. love.timer.getTime())
     self.player:update(dt)
 
     if not self.goal.goalReached then
@@ -272,7 +275,7 @@ function PlayState:render()
     love.graphics.translate(-math.floor(self.camX), -math.floor(self.camY))
 
     self.map:render(self.camX, self.camY)
-    logToFile('Render: ' .. love.timer.getTime())
+    --logToFile('Render: ' .. love.timer.getTime())
 
     for _, scroll in ipairs(self.scrolls) do
         love.graphics.setColor(0.8, 0.52, 0.25, 1) -- Light brown color
@@ -320,7 +323,7 @@ function PlayState:render()
     end
 
     if self.playerCaught then
-        love.graphics.setColor(1, 0, 0, 1) -- Red color for caught message
+        love.graphics.setColor(1, 0, 0, 1)
         self.restartButton:render()
         love.graphics.setFont(gFonts['large'])
         love.graphics.setColor(1, 0, 0, 1)
