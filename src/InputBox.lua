@@ -17,8 +17,12 @@ function InputBox:mousepressed(x, y, button)
     if button == 1 then
         if x >= self.x and x <= self.x + self.width and y >= self.y and y <= self.y + self.height then
             self.active = true
+            -- Deletes text for fresh input
             self.text = ''
+
+        -- Input's data if clicked off
         elseif self.active then
+            -- overwrites improper input's
             if self.text == '' then
                 self.text = '0'
             end
@@ -50,8 +54,12 @@ end
 
 function InputBox:textinput(t)
     if self.active then
-        self.text = self.text .. t
-        self:updateOffset()
+        if t:match("%d") then
+            self.text = self.text .. t
+            self:updateOffset()
+        else
+            self.text = '0'
+        end
     end
 end
 
