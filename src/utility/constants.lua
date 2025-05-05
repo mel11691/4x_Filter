@@ -18,5 +18,6 @@ HISTORY_INTERVAL = 0.005
 -- mult by 2 since that's fastest speed
 PLAYER_RANGE = TIMER_LENGTH * PLAYER_SPEED * 2
 
+--AStar Node Size
 NODE_SIZE = 2
 ASTAR_RADIUS = 5

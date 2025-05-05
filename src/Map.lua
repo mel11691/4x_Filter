@@ -66,7 +66,7 @@ function Map:render(camX, camY)
                 local r, g, b = 0, 0, 0
                 local activeFilters = 0
 
-                -- Blend colors based on active filters
+                -- Blend colors based on active filters, Copilot made this logic
                 for _, filter in pairs(self.sideBar.filters) do
                     local selected = filter.selected
                     if filter.isActive then

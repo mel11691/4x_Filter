@@ -10,7 +10,7 @@ function Goal:init(x, y, width, height, player)
 end
 
 function Goal:update(dt)
-    -- Check for player collision with the goal area
+    -- Check for player collision with the goal area, used Copilot for this
     local closestX = math.max(self.x, math.min(self.player.x, self.x + self.width))
     local closestY = math.max(self.y, math.min(self.player.y, self.y + self.height))
 
@@ -24,11 +24,9 @@ function Goal:update(dt)
 end
 
 function Goal:render()
-    -- Draw the goal area as a rectangle
-    love.graphics.setColor(0, 1, 0, 0.5) -- Semi-transparent green
+    love.graphics.setColor(0, 1, 0, 0.5)
     love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
     
-    -- Optionally draw the outline of the goal area
     love.graphics.setColor(0, 0, 0, 1)
     love.graphics.rectangle("line", self.x, self.y, self.width, self.height)
 

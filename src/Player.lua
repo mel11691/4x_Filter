@@ -18,7 +18,7 @@ function Player:init(x, y, size, playState)
 
     self.playState = playState
     self.rules = playState.rules
-    self:spawnCheck() -- Check if player is on no move speed
+    self:spawnCheck()
 
 end
 

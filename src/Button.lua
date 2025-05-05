@@ -1,4 +1,5 @@
 Button = Class{}
+--Button color is set in render function wherever object is called
 
 function Button:init(x, y, width, height, text, callback)
     self.x = x
@@ -10,6 +11,7 @@ function Button:init(x, y, width, height, text, callback)
 
     self.isHovering = false
     self.selected = false
+
     self.activated = true
 end
 

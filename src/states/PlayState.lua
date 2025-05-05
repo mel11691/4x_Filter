@@ -126,6 +126,7 @@ function PlayState:update(dt)
     self.mouseX = mouseX + self.camX
     self.mouseY = mouseY + self.camY
 
+    -- for conflicts in player click and scroll click
     self.mouseOverPlayer = math.sqrt((self.mouseX - self.player.x) ^ 2 + (self.mouseY - self.player.y) ^ 2)
 
     self.map:update(dt, self.mouseX, self.mouseY, self.camX, self.camY)
@@ -141,6 +142,7 @@ function PlayState:update(dt)
         self.player.path:update(dt, self.mouseX, self.mouseY)
     end
 
+    --Copilot came up with this logic to make sure scroll isn't active when mouse is over player
     for _, scroll in ipairs(self.scrolls) do
         scroll:update(dt, self.mouseX, self.mouseY)
         local closestX = math.max(scroll.x, math.min(self.player.x, scroll.x + scroll.width))
@@ -334,6 +336,7 @@ function PlayState:render()
     love.graphics.setColor(0, 0, 0, 1)
     love.graphics.printf('Level: ' .. self.level, 0, 10, WindowWidth - 75, 'center')
 
+    -- Change instructions in StartState if changed here
     if self.sideBar.viewInstructions then
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.rectangle('fill', 40, 40, WindowWidth - 80, WindowHeight - 80)

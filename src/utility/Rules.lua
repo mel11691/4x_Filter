@@ -2,6 +2,7 @@
 
 MovementSpeed = {
     double_speed = 2,
+    --normal speed not generally used because it's default
     normal_speed = 1,
     half_speed = 0.5,
     no_speed = .1

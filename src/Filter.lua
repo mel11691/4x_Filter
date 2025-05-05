@@ -13,7 +13,7 @@ function Filter:init(x, y, width, height, sideBar)
     self.maxValue = 100
 
     -- Filter target
-    self.selected = "yang" -- Default selected value
+    self.selected = "yang"
 
     self.lowerInputBox = InputBox(x + 20, y + 40, 40, 24, self.lowerInput, self.minValue, self.maxValue, function(text)
         self.lowerInput = tonumber(text)
@@ -24,7 +24,6 @@ function Filter:init(x, y, width, height, sideBar)
 
     self.slider = Slider(x + 30, y + 80, 65, 24, self.lowerInput, self.upperInput, true, self, 2)
     
-    -- Menu selection of filter target
     self.dropdown = Dropdown(x + 20, y + 10, 90, 24, {"yang", "yin"}, function(selected)
         self.selected = selected
     end)
@@ -68,7 +67,7 @@ function Filter:init(x, y, width, height, sideBar)
 end
 
 function Filter:update(dt, mouseX, mouseY)
-     -- Update positions of components based on the filter's current position
+     -- Update positions from filters moving
      self.lowerInputBox.x = self.x + 20
      self.lowerInputBox.y = self.y + 40
      self.upperInputBox.x = self.x + 70
@@ -144,7 +143,6 @@ function Filter:render()
     love.graphics.setColor(1, 0, 0, 1)
     self.removeButton:render()
 
-    -- Render RGB Input Boxes and Labels
     love.graphics.setColor(0, 0, 0, 1)
     love.graphics.print("R:", self.x + 5, self.y + 125)
     self.rInputBox:render()

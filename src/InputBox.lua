@@ -22,7 +22,7 @@ function InputBox:mousepressed(x, y, button)
 
         -- Input's data if clicked off
         elseif self.active then
-            -- overwrites improper input's
+            -- overwrites no input
             if self.text == '' then
                 self.text = '0'
             end
@@ -54,6 +54,7 @@ end
 
 function InputBox:textinput(t)
     if self.active then
+        -- checks if digit
         if t:match("%d") then
             self.text = self.text .. t
             self:updateOffset()
@@ -80,7 +81,7 @@ function InputBox:render()
     end
     love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
 
-    -- Set scissor to restrict drawing to the input box area
+    -- Set scissor to restrict drawing to the input box area, used Copilot to figure out
     love.graphics.setScissor(self.x, self.y, self.width, self.height)
 
     love.graphics.setColor(0, 0, 0, 1)
