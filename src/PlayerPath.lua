@@ -7,7 +7,7 @@ function PlayerPath:init(line)
     self.line[2] = {x = line[3], y = line[4]}
 
     self.endNode = #self.line
-    self.buttonActive = false -- Add a flag to control button activation
+    self.buttonActive = false
 
     self.waypoint = Button(math.abs(5 - self.line[2].x), math.abs(5 -self.line[2].y), 15, 15, '', function() 
         if self.waypoint.selected then
@@ -17,8 +17,8 @@ function PlayerPath:init(line)
         end
     end)
 
-    -- Enable the button after a delay (e.g., 1 second)
-    self.enableButtonTimer = .1 -- Delay in seconds
+    -- Enable the button after a delay
+    self.enableButtonTimer = .1
 end
 
 function PlayerPath:update(dt, mouseX, mouseY)

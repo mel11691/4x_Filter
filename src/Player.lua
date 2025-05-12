@@ -24,7 +24,7 @@ end
 
 
 function Player:spawnCheck()
-    -- Check if player is on no move speed
+    -- Check if player is on no move speed, and move them if they are
     local tile = self.playState.map.tiles[math.floor(self.y / TILE_SIZE)][math.floor(self.x / TILE_SIZE)]
     if tile then
         for _, rule in ipairs(self.rules.YangRanges) do
@@ -65,15 +65,12 @@ function Player:update(dt)
     --Update the player position based on the slider value
     elseif not self.playState.timeline.start then
         if self.history and #self.history > 0 then
-            -- Calculate how much of the timer length has been used based on recorded history
+            -- Calculate how much of the timer length has been used. Was important before when all of timer wasn't used in preCalc
+            -- Can be cut if needed, but provides some redundancy for now.
             local usedTime = #self.history * HISTORY_INTERVAL
-            -- Maximum slider value (0-100) corresponding to the used time
             local maxSliderValue = (usedTime / TIMER_LENGTH) * 100
         
-            -- Clamp the current slider value so it doesn't exceed the used portion of the timer length
             local sliderValue = math.min(self.playState.timeline.slider.value1, maxSliderValue)
-            
-            -- Convert the slider value back into an absolute time value within TIMER_LENGTH
             local timeAtSlider = (sliderValue / 100) * TIMER_LENGTH
         
             -- Calculate the corresponding index in the history based on the time
@@ -111,18 +108,20 @@ function Player:mousepressed(x, y, button)
 end
 
 function Player:render()
-    -- Draw the face
+    -- Fade color if selected
     if self.selected then
         love.graphics.setColor(.5, .5, 0, 1)
     else
         love.graphics.setColor(1, 1, 0, 1) -- Yellow color
     end
+
+    -- Created with Copilot
     love.graphics.circle('fill', self.x, self.y, self.size)
-    love.graphics.setColor(0, 0, 0, 1) -- Black color
+    love.graphics.setColor(0, 0, 0, 1)
     love.graphics.circle('line', self.x, self.y, self.size)
 
     -- Draw the eyes
-    love.graphics.setColor(0, 0, 0, 1) -- Black color
+    love.graphics.setColor(0, 0, 0, 1)
     local eyeOffsetX = self.size / 2.5
     local eyeOffsetY = self.size / 3
     local eyeSize = self.size / 8
@@ -195,7 +194,7 @@ function Player:preCalcHistory()
             endNodeY = self.path.line[self.lineIndex].y
         else
             while timer < TIMER_LENGTH do
-                -- If we reach the end of the path, keep the last position
+                -- If we reach the end of the path, keep updating the last position into history till end of Timer
                 table.insert(self.history, {playerX, playerY})
                 timer = timer + HISTORY_INTERVAL
                 
