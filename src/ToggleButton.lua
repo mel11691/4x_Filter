@@ -1,5 +1,9 @@
 ToggleButton = Class{}
 
+--[[
+ NOT NEEDED CURRENTLY
+]]
+
 function ToggleButton:init(x, y, width, height, callback)
     self.x = x
     self.y = y
@@ -17,9 +21,9 @@ function ToggleButton:mousepressed(x, y, button)
 end
 
 function ToggleButton:render()
-    love.graphics.setColor(1, 1, 1, 1) -- white background
+    love.graphics.setColor(1, 1, 1, 1)
     love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
-    love.graphics.setColor(0, 0, 0, 1) -- black text
+    love.graphics.setColor(0, 0, 0, 1)
     if self.isActive then
         love.graphics.print("X", self.x + self.width / 2 - 6, self.y + self.height / 2 - 8)
     end

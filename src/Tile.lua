@@ -41,10 +41,7 @@ function Tile:render(r, g, b)
         love.graphics.setColor(r, g, b, 1)
     end
 
-    -- Draw filled rectangle
     love.graphics.rectangle('fill', self.x, self.y, self.width, self.height)
-
-    -- Draw black outline
     love.graphics.setColor(0, 0, 0, .1)
     --love.graphics.rectangle('line', self.x, self.y, self.width, self.height)
 

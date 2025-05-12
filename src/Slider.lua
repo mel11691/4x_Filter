@@ -78,14 +78,12 @@ function Slider:keypressed(key)
         if self.selected1 then
             self.value1 = math.min(self.maxValue, self.value1 + 1)
             if self.filter then
-                -- upper input effects map, text effects input box
                 self.filter.lowerInput = self.value1
                 self.filter.lowerInputBox.text = tostring(self.value1)
             end
         elseif self.amountOfKnobs == 2 and self.selected2 then
             self.value2 = math.min(self.maxValue, self.value2 + 1)
             if self.filter then
-                -- upper input effects map, text effects input box
                 self.filter.upperInput = self.value2
                 self.filter.upperInputBox.text = tostring(self.value2)
             end
@@ -128,14 +126,12 @@ function Slider:updateValue(mouseX, knob)
     if knob == 1 then
         self.value1 = self.amountOfKnobs == 2 and math.min(value, self.value2) or value
         if self.filter then
-            -- upper input effects map, text effects input box
             self.filter.lowerInput = self.value1
             self.filter.lowerInputBox.text = tostring(self.value1)
         end
     elseif self.amountOfKnobs == 2 then
         self.value2 = math.max(value, self.value1)
         if self.filter then
-            -- upper input effects map, text effects input box
             self.filter.upperInput = self.value2
             self.filter.upperInputBox.text = tostring(self.value2)
         end
