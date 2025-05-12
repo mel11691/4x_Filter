@@ -1,7 +1,8 @@
 # FILTER GARDEN
 ### Made as a final project for CS50 2024
-#### Itch.io link: 
-#### Video Demo:
+#### Itch.io link: https://bababoooooey.itch.io/filter-garden-00001?secret=L5Fho4TZPELqBaz3LrftZHR8jU
+#### Video Demo: https://youtu.be/h54R0S_WzVE
+
 #### Description:
 Filter Garden is a turn-based adventure game prototype made in Love2d. The goal of the game is to move the player character to the literal goal in a top-down view of the play-space. The speed of the player is determined by parameters of each tile, with the parameters labeled as Yang and Yin. What parameters determine what speed however is not completely known to the player. From the start the player can move to a nearby scroll, which tells the player what part of the map will generally slow it down. It is then up to the player to navigate to the other side of the level while avoiding enemies which can pathfind around the map often finding the quickest route to the player.
 
@@ -9,10 +10,10 @@ Each turn plays out over a certain amount of time, currently 2 seconds. The play
 
 In practice, the player simply applies the first hint given to the filter. Then they will use that hint to avoid all the generally slow spots and move towards the goal. The player can collect more cryptic hints to apply to the filters, but they aren't really needed. This is partially by design. I didn't want to overwhelm the player with the need for analysis, and just wanted them to start playing the game. Ideally when the rubber hits the road is when an enemy starts chasing the player, and then it is imperative to lock in and make the quickest escape to the goal. Even the enemy can be checked through the timeline for speedups or slowdowns. However, I don't think quite enough incentive is built up to get the player to invest time into going deeper with more fine grained analysis of maps parameters. They will typically just run with their first hint until they get bored with the game. More incentive is something I think progression and more dynamic challenges can provide, but for now I'm very happy with the fundamental mechanics of the game.
 
-####Code:
+#### Code:
 In addition to the CS50 classes, I also "took" the retried CS50g classes up to Mario in order to learn Love2d. I copied CS50g's state machine and used a classes library used by CS50g. I borrowed a lot of organizational ideas from that class, and honestly started getting lazier with the architecture as the project was taking longer than I thought. But thankfully setting up a nice hierarchy of objects to start was very helpful as I kept going. 
 
 Instead of looking for libraries to use, like an AStar path-finding library, I used GitHub Copilot to make them. I think this direction had advantages and drawbacks. A major drawback I think was not learning how to search for needed libraries. Also following peoples expertise with the problems their libraries tried to solve might have imparted some wisdom in how to think of the problems. I believe in some ways having AI give me a "library" though meant more buy-in from me in how to solve its problems. The class library from CS50g I honestly barely looked at, but i didn't need to because it solved my problem very well. The AStar file though I modified heavily, often breaking it, and through breaking it learning more in how it works. It's still not something I completely understand, but I think it's less of a black-box than if i just looked for a path-finding library that could meet all my needs: could do a limited search and convert tiles to larger nodes for performance reasons.
 
-####Future:
+#### Future:
 I plan to try to recreate/port this to Godot. I've enjoyed learning how to build a game straight from code, but ultimately I'm just using code as a means to an end. And from there hopefully expand on this game, maybe into a 4X game, either in Godot or Love2d or maybe another coding framework.
