@@ -345,6 +345,8 @@ function PlayState:render()
         love.graphics.setFont(gFonts['medium'])
         love.graphics.printf(
             [[
+            If on Mac, go fullscreen with bottom right button, not the Go Fullscreen button.
+
             Click the PLAYER and then the map to set out a PATH. Click the PLAYER again to reset the PATH.
             
             

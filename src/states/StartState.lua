@@ -67,7 +67,7 @@ function StartState:render()
     self.instructions:render()
     
 
-    --If you change here, change in src/SideBar.lua too
+    --If you change here, change in PlayState too
     if self.viewInstructions then
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.rectangle('fill', 40, 40, WindowWidth - 80, WindowHeight - 80)
@@ -76,6 +76,8 @@ function StartState:render()
         love.graphics.setFont(gFonts['medium'])
         love.graphics.printf(
             [[
+            If on Mac, go fullscreen with bottom right button, not the Go Fullscreen button.
+
             Click the PLAYER and then the map to set out a PATH. Click the PLAYER again to reset the PATH.
             
             

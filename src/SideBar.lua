@@ -134,7 +134,5 @@ function SideBar:render()
     love.graphics.setColor(1, 1, 1, 1)
     self.addButton:render()
     love.graphics.setColor(1, 1, 1, 1)
-    self.instructions:render()
-    
-    --If you change here, change in StartState.lua too 
+    self.instructions:render() 
 end
