@@ -91,7 +91,7 @@ function Player:mousepressed(x, y, button)
         if distanceSquared <= self.size * self.size then
             self.selected = true
             if self.path then
-                self.path.selected = false
+                self.path = nil
             end
             -- reset player to end of history if selected
             self.playState.timeline.slider.value1 = 100

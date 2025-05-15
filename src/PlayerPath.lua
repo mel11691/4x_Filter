@@ -40,13 +40,18 @@ function PlayerPath:update(dt, mouseX, mouseY)
 end
 
 function PlayerPath:keypressed(key)
-    if self.waypoint.selected and self.endNode > 2 then
+    if self.waypoint.selected then
         if key == 'delete' or key == 'backspace' then
             table.remove(self.line, self.endNode)
             self.endNode = #self.line
-            self.waypoint.x = math.abs(5 - self.line[self.endNode].x)
-            self.waypoint.y = math.abs(5 - self.line[self.endNode].y)
-            self.waypoint.selected = false
+            if self.endNode > 1 then
+                self.waypoint.x = math.abs(5 - self.line[self.endNode].x)
+                self.waypoint.y = math.abs(5 - self.line[self.endNode].y)
+                self.waypoint.selected = false
+            else
+                self.buttonActive = false
+                self.waypoint = nil
+            end
         end
     end
 end
@@ -78,6 +83,8 @@ function PlayerPath:render()
     
     --light yellow
     love.graphics.setColor(1, 1, 0, 1)
-    self.waypoint:render()
+    if self.waypoint then
+        self.waypoint:render()
+    end
 
 end
