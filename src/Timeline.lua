@@ -17,25 +17,27 @@ function Timeline:init(x, y, width, height, playState)
     self.isPlaying = false
 
     self.startButton = Button(x, y - 10, 150, 50, 'Start', function()
-        if self.player.path and #self.player.path.line > 1 then
-            self.player.lastHistoryTime = love.timer.getTime()
-            if #self.player.history > 1 then
-                self.player.x = self.player.history[#self.player.history][1]
-                self.player.y = self.player.history[#self.player.history][2]
-            end
-            self.start = true
-            self.player:preCalcHistory()
-            self.playState.turn = self.playState.turn + 1
-
-            for _, enemy in ipairs(self.enemies) do
-                if enemy.playerDistance < PLAYER_RANGE then
-                    enemy.lastHistoryTime = love.timer.getTime()
-                    enemy.history = {}
-                    enemy.timer = 0
-                    enemy:preCalcHistory()
+        if self.start == false then
+            if self.player.path and #self.player.path.line > 1 then
+                self.player.lastHistoryTime = love.timer.getTime()
+                if #self.player.history > 1 then
+                    self.player.x = self.player.history[#self.player.history][1]
+                    self.player.y = self.player.history[#self.player.history][2]
                 end
+                self.start = true
+                self.player:preCalcHistory()
+                self.playState.turn = self.playState.turn + 1
+
+                for _, enemy in ipairs(self.enemies) do
+                    if enemy.playerDistance < PLAYER_RANGE then
+                        enemy.lastHistoryTime = love.timer.getTime()
+                        enemy.history = {}
+                        enemy.timer = 0
+                        enemy:preCalcHistory()
+                    end
+                end
+                self.preCalced = true
             end
-            self.preCalced = true
         end
     end)
 
