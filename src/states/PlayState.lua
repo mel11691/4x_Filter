@@ -262,6 +262,11 @@ function PlayState:keypressed(key)
     if self.player.path then
         self.player.path:keypressed(key)
     end
+    if key == "space" then
+        if self.timeline.startButton then
+            self.timeline.startButton.callback()
+        end
+    end
 end
 
 function PlayState:textinput(t)
