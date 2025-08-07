@@ -173,9 +173,9 @@ function PlayState:update(dt)
     self.timeline:update(dt, mouseX, mouseY)
 
     if self.playerCaught then
-        self.restartButton = Button(WindowWidth / 2 - 175, WindowHeight / 2, 200, 50, 'Restart', function()
+        self.restartButton = Button(WindowWidth / 2 - 175, WindowHeight / 2, 200, 50, 'Fall', function()
             gStateMachine:change('play', {
-                level = 1,
+                level = math.max(self.level - 1, 1),
             })
         end)
         self.restartButton:update(dt, mouseX, mouseY)
@@ -329,7 +329,7 @@ function PlayState:render()
         self.restartButton:render()
         love.graphics.setFont(gFonts['large'])
         love.graphics.setColor(1, 0, 0, 1)
-        love.graphics.printf("Enemy caught you!", 0, 50, WindowWidth - 75, 'center')
+        love.graphics.printf("Enemy caught you! Go back one Plane.", 0, 50, WindowWidth - 75, 'center')
     end
 
     love.graphics.setFont(gFonts['large'])
